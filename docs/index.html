@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SI Space: neonowe wizualizacje na stronę</title>
+<meta name="description" content="Sześć interaktywnych, neonowych wizualizacji, które reagują na mysz i dotyk. Pobierz jeden plik i dodaj go do swojej strony.">
+<meta name="theme-color" content="#070512">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="./en/">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="home" style="--glow:#38C6FF">
+<a class="skip" href="#content">Przejdź do treści</a>
+<header class="top"><a class="brand" href="./">SI Space</a><nav><a href="./en/" lang="en" hreflang="en">English</a></nav></header>
+<div class="stage" style="--bg:#03071c">
+  <div class="viz" data-si-viz="storm"></div>
+  <div class="stage-text">
+    <h1>Neonowe tła, które reagują na każdy ruch</h1>
+    <p>Sześć animacji do Twojej strony. Porusz kursorem albo dotknij ekranu.</p>
+    <div class="row"><a class="btn" href="#content">Zobacz wizualizacje</a><button class="btn line" type="button" id="pause" data-pause="Zatrzymaj animacje" data-resume="Wznów animacje">Zatrzymaj animacje</button></div>
+  </div>
+</div>
+<main>
+  <section class="why">
+    <div><h2>Co to jest</h2><p>Zestaw gotowych wizualizacji rysowanych na żywo w przeglądarce. To nie są filmy, więc każdy odwiedzający widzi trochę inny obraz i sam na niego wpływa.</p></div>
+    <div><h2>Dla kogo</h2><p>Dla właścicieli stron, projektantów i agencji, którzy chcą mocnego pierwszego ekranu na stronie firmy, wydarzenia, produktu albo kampanii.</p></div>
+    <div><h2>Po co</h2><p>Ruch przyciąga wzrok, a reakcja na dłoń zatrzymuje na dłużej. Każda wizualizacja to jeden plik bez dodatkowych bibliotek, więc strona nie musi pobierać ciężkiego wideo.</p></div>
+  </section>
+  <section class="pick" id="content">
+    <h2>Wybierz wizualizację</h2>
+    <ul class="cards">
+      <li><a class="card" href="storm/" style="--glow:#38C6FF;--bg:#03071c">
+        <div class="viz" data-si-viz="storm" data-preview></div>
+        <h3>Burza</h3>
+        <p>Pioruny przeskakują do kursora, a dotknięcie sprowadza uderzenie z nieba.</p>
+      </a></li>
+      <li><a class="card" href="hive/" style="--glow:#5CFF3B;--bg:#02120c">
+        <div class="viz" data-si-viz="hive" data-preview></div>
+        <h3>Ul</h3>
+        <p>Sześciokątne kolumny wyrastają pod palcem, a po krawędziach plastra biegnie prąd.</p>
+      </a></li>
+      <li><a class="card" href="prism/" style="--glow:#C41BFF;--bg:#0d0221">
+        <div class="viz" data-si-viz="prism" data-preview></div>
+        <h3>Pryzmat</h3>
+        <p>Tafla z trójkątów ugina się pod kursorem i rozpryskuje po kliknięciu.</p>
+      </a></li>
+      <li><a class="card" href="strings/" style="--glow:#FF8A1F;--bg:#0b0716">
+        <div class="viz" data-si-viz="strings" data-preview></div>
+        <h3>Struny</h3>
+        <p>Harfa ze światła. Przeciągnij po niej, a każda struna zadrży w swoim kolorze.</p>
+      </a></li>
+      <li><a class="card" href="warp/" style="--glow:#FF5A1F;--bg:#170308">
+        <div class="viz" data-si-viz="warp" data-preview></div>
+        <h3>Tunel</h3>
+        <p>Lot przez rozżarzone bramy. Kursor steruje, a dotknięcie włącza dopalacz.</p>
+      </a></li>
+      <li><a class="card" href="orbit/" style="--glow:#1FFFE0;--bg:#02100f">
+        <div class="viz" data-si-viz="orbit" data-preview></div>
+        <h3>Orbita</h3>
+        <p>Planeta z punktów, którą można zakręcić. Dotknięcie wysyła wyładowania przez cały glob.</p>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer><a href="https://silabsdigital.com">Projekt SI Labs Digital</a></footer>
+<script src="./download/si-storm.js"></script>
+<script src="./download/si-hive.js"></script>
+<script src="./download/si-prism.js"></script>
+<script src="./download/si-strings.js"></script>
+<script src="./download/si-warp.js"></script>
+<script src="./download/si-orbit.js"></script>
+<script src="./page.js"></script>
+</body>
+</html>

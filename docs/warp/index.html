@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tunel | SI Space</title>
+<meta name="description" content="Lot przez rozżarzone bramy. Kursor steruje, a dotknięcie włącza dopalacz.">
+<meta name="theme-color" content="#070512">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/warp/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="one" style="--glow:#FF5A1F">
+<a class="skip" href="#content">Przejdź do treści</a>
+<header class="top"><a class="brand" href="../">SI Space</a><nav><a href="../#content">Wszystkie wizualizacje</a><a href="../en/warp/" lang="en" hreflang="en" aria-label="English">EN</a></nav></header>
+<div class="stage" style="--bg:#170308">
+  <div class="viz" data-si-viz="warp"><noscript>Ta wizualizacja wymaga włączonego JavaScriptu.</noscript></div>
+  <div class="stage-text">
+    <h1>Tunel</h1>
+    <p>Lot przez rozżarzone bramy. Kursor steruje, a dotknięcie włącza dopalacz.</p>
+    <div class="row"><a class="btn" href="../download/si-warp.html" download="si-warp.html" data-html>Pobierz</a><a class="btn line" href="#add">Jak dodać do strony</a><button class="btn line" type="button" id="pause" data-pause="Zatrzymaj" data-resume="Wznów">Zatrzymaj</button></div>
+  </div>
+</div>
+<main id="content">
+  <section class="about">
+    <div><h2>Co to jest</h2><p>Kwadratowe bramy wyłaniają się z rozgrzanego wnętrza i mijają widza, a po narożnikach tunelu biegną wyładowania. Daje mocne poczucie ruchu do przodu. Pasuje do gier, sportu, motoryzacji i startów kampanii.</p></div>
+    <div><h2>Jak reaguje</h2>
+      <dl><dt>Ruch myszy lub palca</dt><dd>Koniec tunelu podąża za kursorem, a szybki ruch go obraca.</dd><dt>Kliknięcie lub dotknięcie</dt><dd>Lot przyspiesza, iskry się wydłużają, wyładowań przybywa.</dd><dt>Gdy nikt nie dotyka</dt><dd>Tunel skręca łagodnie i co jakiś czas przyspiesza.</dd></dl></div>
+  </section>
+  <section class="tune">
+    <h2>Dopasuj kolory</h2>
+    <p>Zmianę od razu widać na górze strony i w kodzie do wklejenia. Pobrana strona HTML też będzie miała Twoje kolory.</p>
+    <form class="swatches" id="colours" autocomplete="off">
+      <label>Kolor 1<input type="color" data-tone value="#ff1f4b"></label>
+      <label>Kolor 2<input type="color" data-tone value="#ff5a1f"></label>
+      <label>Kolor 3<input type="color" data-tone value="#ffb01f"></label>
+      <label>Tło<input type="color" data-back value="#170308"></label>
+      <button class="btn line" type="reset">Przywróć kolory</button>
+    </form>
+  </section>
+  <section id="add">
+    <h2>Dodaj do swojej strony</h2>
+    <ol class="steps">
+      <li>Pobierz skrypt i wgraj go na swój serwer.<br><a class="btn" href="../download/si-warp.js" download="si-warp.js">Pobierz skrypt JS</a></li>
+      <li>Wklej ten kod tam, gdzie ma być animacja. Popraw ścieżkę do pliku, jeśli leży w innym folderze.
+        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;warp&quot; style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;si-warp.js&quot;&gt;&lt;/script&gt;</code></pre><button type="button" data-copy="snippet" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div></li>
+      <li>Ustaw wysokość elementu. Animacja sama wypełni całe miejsce.</li>
+    </ol>
+    <div class="frame"><p>Twój kreator stron nie przyjmuje skryptów? Pobierz stronę HTML, wgraj ją na serwer i osadź w ramce:</p>
+      <div class="code"><pre tabindex="0"><code id="frame">&lt;iframe src=&quot;si-warp.html&quot; title=&quot;Tunel&quot; style=&quot;width:100%;height:100vh;border:0&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="frame" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div>
+      <a class="btn line" href="../download/si-warp.html" download="si-warp.html" data-html>Pobierz stronę HTML</a></div>
+    <p class="notes">Animacja zatrzymuje się, gdy nie widać jej na ekranie. U osób, które w systemie ograniczyły ruch, pokazuje nieruchomy obraz i porusza się tylko w odpowiedzi na dotyk. Tekst i przyciski możesz umieścić nad animacją, nadal będą działać.</p>
+  </section>
+  <section class="others">
+    <h2>Zobacz pozostałe</h2>
+    <ul><li><a href="../storm/" style="--glow:#38C6FF">Burza</a></li><li><a href="../hive/" style="--glow:#5CFF3B">Ul</a></li><li><a href="../prism/" style="--glow:#C41BFF">Pryzmat</a></li><li><a href="../strings/" style="--glow:#FF8A1F">Struny</a></li><li><a href="../orbit/" style="--glow:#1FFFE0">Orbita</a></li></ul>
+  </section>
+</main>
+<footer><a href="https://silabsdigital.com">Projekt SI Labs Digital</a></footer>
+<script src="../download/si-warp.js"></script>
+<script src="../page.js"></script>
+</body>
+</html>
