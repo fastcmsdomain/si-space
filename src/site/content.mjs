@@ -179,6 +179,96 @@ export const visuals = [
       move: 'A hill of water with a sparkling crest rises under the cursor.', tap: 'A meteor drops into the ocean, a column of light bursts out and rings spread.', idle: 'The ocean rolls, and a meteor falls every few seconds.',
       sound: 'Moving lifts the surf and shakes off drops of glass. A click is a whistle, a splash and a bell from the deep.'
     }
+  },
+  {
+    id: 'metropolis',
+    pl: {
+      name: 'Metropolia', line: 'Nieskończone miasto nocą. Wieżowce rosną pod palcem, a dotknięcie odcina prąd.',
+      about: 'Trójwymiarowe miasto przesuwa się bez końca: bryły z oknami, ulice z ruchem i maszty z czerwonymi światłami. Pasuje do nieruchomości, budownictwa, inteligentnych miast, transportu i fintechu.',
+      move: 'Reflektor podąża za kursorem, a budynki pod nim rosną i zapalają okna.', tap: 'Piorun gasi miasto falą, po czym światła wracają dzielnica po dzielnicy.', idle: 'Miasto płynie, samochody jeżdżą, a prąd czasem znika.',
+      sound: 'Ruch gra linię basu, nuta po nucie. Kliknięcie to awaria zasilania i powrót całej sieci.'
+    },
+    en: {
+      name: 'Metropolis', line: 'An endless city at night. Towers rise under your finger, and a tap cuts the power.',
+      about: 'A three-dimensional city glides past without end: solid towers with windows, streets with traffic and masts with beacons. It suits property, construction, smart cities, transport and fintech.',
+      move: 'A searchlight follows the cursor, and the buildings below it grow and light up.', tap: 'Lightning blacks out the city in a wave, then the lights return block by block.', idle: 'The city glides by, cars drive, and now and then the power fails.',
+      sound: 'Moving plays a bass line, note by note. A click is a power cut and the whole grid coming back.'
+    }
+  },
+  {
+    id: 'cipher',
+    pl: {
+      name: 'Szyfr', line: 'Zamek obcej cywilizacji. Obracaj pierścienie ręką, a dotknięcie otworzy bramę.',
+      about: 'Sześć pierścieni z wymyślonym alfabetem unosi się na różnych głębokościach wokół oka, które na Ciebie patrzy. Po każdym otwarciu powstają nowe znaki. Pasuje do cyberbezpieczeństwa, gier, escape roomów, muzeów i AI.',
+      move: 'Pierścień pod kursorem obraca się razem z Twoją ręką, jak tarcza sejfu.', tap: 'Pierścienie blokują się po kolei, brama się otwiera, a znaki lecą w Twoją stronę.', idle: 'Mechanizm przestawia się sam, ząb po zębie.',
+      sound: 'Każdy ząb to tyknięcie, inne na każdym pierścieniu. Kliknięcie to sześć rygli i śpiew bramy.'
+    },
+    en: {
+      name: 'Cipher', line: 'A lock from another civilisation. Turn its rings by hand, and a tap opens the gate.',
+      about: 'Six rings carrying an invented alphabet float at different depths around an eye that watches you. New letters are created after every opening. It suits cybersecurity, games, escape rooms, museums and AI.',
+      move: 'The ring under the cursor turns with your hand, like the dial of a safe.', tap: 'The rings lock one after another, the gate opens and letters fly towards you.', idle: 'The mechanism shifts by itself, notch by notch.',
+      sound: 'Every notch is a tick, different on each ring. A click is six bolts and the singing of the gate.'
+    }
+  },
+  {
+    id: 'kaleido',
+    pl: {
+      name: 'Kalejdoskop', line: 'Ty malujesz, szesnaście luster powtarza. Każdy ruch tworzy mandalę.',
+      about: 'Obraz powstaje z Twoich ruchów i cały czas zapada się w głąb, więc nigdy nie wygląda dwa razy tak samo. Pasuje do sztuki, mody, festiwali, jogi i produktów dla dzieci.',
+      move: 'Kursor jest pędzlem. Szybszy ruch daje grubszą linię.', tap: 'W szesnastu miejscach naraz rozkwita wzór i zmienia się kierunek obrotu.', idle: 'Sześć niewidzialnych pędzli maluje samo.',
+      sound: 'Każda nuta ma lustrzane odbicie po drugiej stronie. Kliknięcie gra melodię w górę i w dół naraz.'
+    },
+    en: {
+      name: 'Kaleido', line: 'You paint and sixteen mirrors repeat. Every move makes a mandala.',
+      about: 'The picture is made from your movements and keeps sinking into the depth, so it never looks the same twice. It suits art, fashion, festivals, yoga and products for children.',
+      move: 'The cursor is a brush. A faster move gives a thicker line.', tap: 'A pattern blooms in sixteen places at once and the rotation changes direction.', idle: 'Six invisible brushes paint by themselves.',
+      sound: 'Every note has a reflection on the other side. A click plays a tune up and down at once.'
+    }
+  },
+  {
+    id: 'ink',
+    pl: {
+      name: 'Atrament', line: 'Fluorescencyjny barwnik w ciemnej wodzie. Zamieszaj go palcem.',
+      about: 'To prawdziwa symulacja cieczy: barwniki mieszają się, zawijają w wiry i lśnią jak farba. Pasuje do kosmetyków, drukarni, sztuki, napojów i marek, które chcą miękkiego, luksusowego tła.',
+      move: 'Ręka porusza wodę i zostawia smugę koloru.', tap: 'Kapsuła barwnika wybucha i rozchodzi się w wirach.', idle: 'Pięć źródeł powoli dosypuje koloru.',
+      sound: 'Ruch brzmi jak palec na brzegu kieliszka. Kliknięcie to łyk głębokiej wody i obłok oddechu.'
+    },
+    en: {
+      name: 'Ink', line: 'Fluorescent dye in dark water. Stir it with your finger.',
+      about: 'This is a real fluid simulation: dyes mix, curl into whirls and shine like wet paint. It suits beauty, printing, art, drinks and brands that want a soft, luxurious background.',
+      move: 'Your hand moves the water and leaves a trail of colour.', tap: 'A capsule of dye bursts and spreads in whirls.', idle: 'Five springs slowly feed in colour.',
+      sound: 'Moving sounds like a finger on the rim of a glass. A click is a gulp of deep water and a cloud of breath.'
+    }
+  },
+  {
+    id: 'cranes',
+    pl: {
+      name: 'Żurawie', line: 'Papierowy świat o zmierzchu. Stado origami leci za Twoją ręką.',
+      about: 'Góry z dartego papieru stoją w pięciu warstwach, a między nimi latają złożone żurawie, na których zmienia się światło. Spokojniejsza niż reszta. Pasuje do turystyki, wydawnictw, fundacji, edukacji i hoteli.',
+      move: 'Stado leci za kursorem, a warstwy krajobrazu przesuwają się w głąb.', tap: 'Garść papieru leci w górę i sama składa się w nowe ptaki.', idle: 'Żurawie krążą nad górami.',
+      sound: 'Ruch trąca struny w japońskiej skali i porusza skrzydłami. Kliknięcie to szelest papieru i flet.'
+    },
+    en: {
+      name: 'Cranes', line: 'A paper world at dusk. A flock of origami follows your hand.',
+      about: 'Mountains of torn paper stand in five layers, and folded cranes fly between them, catching the light as they turn. It is calmer than the rest. It suits tourism, publishers, charities, education and hotels.',
+      move: 'The flock follows the cursor while the layers of the landscape shift in depth.', tap: 'A handful of paper flies up and folds itself into new birds.', idle: 'The cranes circle over the mountains.',
+      sound: 'Moving plucks strings in a Japanese scale and stirs the wings. A click is a rustle of paper and a flute.'
+    }
+  },
+  {
+    id: 'marbles',
+    pl: {
+      name: 'Kule', line: 'Błyszczące planety z prawdziwą wagą. Każde zderzenie gra nutę.',
+      about: 'Lakierowane, szklane i pasiaste kule skupiają się wokół Twojego światła, zderzają i toczą po sobie zgodnie z fizyką. Pasuje do zabawek, słodyczy, sklepów, aplikacji i wesołych marek.',
+      move: 'Kursor jest lampą i magnesem: oświetla kule i rozpycha je na boki.', tap: 'Wybuch rozrzuca kule po ekranie i dokłada trzy nowe.', idle: 'Kule krążą za powoli wędrującym światłem.',
+      sound: 'Melodię tworzą zderzenia: małe kule brzmią wysoko, duże nisko. Kliknięcie to huk i deszcz nut.'
+    },
+    en: {
+      name: 'Marbles', line: 'Polished planets with real weight. Every knock plays a note.',
+      about: 'Lacquered, glass and striped balls gather around your light, collide and roll over one another by the laws of physics. It suits toys, sweets, shops, apps and cheerful brands.',
+      move: 'The cursor is a lamp and a magnet: it lights the balls and pushes them aside.', tap: 'A blast scatters the balls across the screen and adds three new ones.', idle: 'The balls drift after a slowly wandering light.',
+      sound: 'The collisions make the music: small balls ring high, large ones low. A click is a boom and a shower of notes.'
+    }
   }
 ];
 
@@ -186,10 +276,10 @@ export const ui = {
   pl: {
     lang: 'pl', other: 'en', otherLabel: 'English', otherShort: 'EN',
     title: 'SI Space: neonowe wizualizacje na stronę',
-    description: 'Dwanaście interaktywnych, neonowych wizualizacji z dźwiękiem, które reagują na mysz i dotyk. Pobierz jeden plik i dodaj go do swojej strony.',
+    description: 'Osiemnaście interaktywnych, neonowych wizualizacji z dźwiękiem, które reagują na mysz i dotyk. Pobierz jeden plik i dodaj go do swojej strony.',
     skip: 'Przejdź do treści', all: 'Wszystkie wizualizacje',
     h1: 'Neonowe tła, które reagują na każdy ruch',
-    intro: 'Dwanaście animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
+    intro: 'Osiemnaście animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
     cta: 'Zobacz wizualizacje', pause: 'Zatrzymaj animacje', resume: 'Wznów animacje', pauseOne: 'Zatrzymaj', resumeOne: 'Wznów',
     what: 'Co to jest', whatText: 'Zestaw gotowych wizualizacji rysowanych na żywo w przeglądarce. To nie są filmy, więc każdy odwiedzający widzi trochę inny obraz i sam na niego wpływa.',
     who: 'Dla kogo', whoText: 'Dla właścicieli stron, projektantów i agencji, którzy chcą mocnego pierwszego ekranu na stronie firmy, wydarzenia, produktu albo kampanii.',
@@ -209,10 +299,10 @@ export const ui = {
   en: {
     lang: 'en', other: 'pl', otherLabel: 'Polski', otherShort: 'PL',
     title: 'SI Space: neon visualisations for your website',
-    description: 'Twelve interactive neon visualisations with sound that react to mouse and touch. Download one file and add it to your website.',
+    description: 'Eighteen interactive neon visualisations with sound that react to mouse and touch. Download one file and add it to your website.',
     skip: 'Skip to content', all: 'All visualisations',
     h1: 'Neon backgrounds that react to every move',
-    intro: 'Twelve animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
+    intro: 'Eighteen animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
     cta: 'See the visualisations', pause: 'Pause animations', resume: 'Resume animations', pauseOne: 'Pause', resumeOne: 'Resume',
     what: 'What it is', whatText: 'A set of ready-made visualisations drawn live in the browser. They are not videos, so every visitor sees a slightly different picture and can change it.',
     who: 'Who it is for', whoText: 'For site owners, designers and agencies who want a strong first screen for a company, an event, a product or a campaign.',

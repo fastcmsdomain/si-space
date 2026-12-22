@@ -63,7 +63,7 @@ function mount(host, options) {
   host.style.overflow = 'hidden';
   host.insertBefore(canvas, host.firstChild);
 
-  var colors = [], bg = null, quality = 1, space = null, wantSpace = (options.space || data.space) !== 'off';
+  var colors = [], bg = null, quality = 1, space = null, wantSpace = !VIZ.flat && (options.space || data.space) !== 'off';
 
   var S = {
     g: g, W: 0, H: 0, t: 0, preview: preview, calm: reduce.matches,
@@ -100,6 +100,7 @@ function mount(host, options) {
     var ok = (typeof list === 'string' ? list.split(',') : list || []).map(parseHex).filter(Boolean);
     colors = ok.length ? ok : VIZ.colors.map(parseHex);
     if (space) space.paint();
+    if (VIZ.paint && S.W) VIZ.paint(S);   // pictures prepared in the old colours
   }
   setColors(options.colors || data.colors);
   bg = options.bg || data.bg || VIZ.bg;
@@ -146,7 +147,7 @@ function mount(host, options) {
       up.g.drawImage(blur[i].c, 0, 0, up.c.width, up.c.height);
     }
     out.globalCompositeOperation = 'lighter';
-    out.globalAlpha = 0.75;
+    out.globalAlpha = VIZ.glow || 0.75;
     out.drawImage(blur[0].c, 0, 0, w, h);
     out.globalAlpha = 1;
   }

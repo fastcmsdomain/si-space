@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metropolia | SI Space</title>
+<meta name="description" content="Nieskończone miasto nocą. Wieżowce rosną pod palcem, a dotknięcie odcina prąd.">
+<meta name="theme-color" content="#070512">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/metropolis/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="one" style="--glow:#FF2FA0">
+<a class="skip" href="#content">Przejdź do treści</a>
+<header class="top"><a class="brand" href="../">SI Space</a><nav><a href="../#content">Wszystkie wizualizacje</a><a href="../en/metropolis/" lang="en" hreflang="en" aria-label="English">EN</a></nav></header>
+<div class="stage" style="--bg:#05030f">
+  <div class="viz" data-si-viz="metropolis"><noscript>Ta wizualizacja wymaga włączonego JavaScriptu.</noscript></div>
+  <div class="stage-text">
+    <h1>Metropolia</h1>
+    <p>Nieskończone miasto nocą. Wieżowce rosną pod palcem, a dotknięcie odcina prąd.</p>
+    <div class="row"><a class="btn" href="../download/si-metropolis.html" download="si-metropolis.html" data-html>Pobierz</a><button class="btn line" type="button" id="sound" aria-pressed="false" data-on="Wyłącz dźwięk" data-off="Włącz dźwięk">Włącz dźwięk</button><a class="btn line" href="#add">Jak dodać do strony</a><button class="btn line" type="button" id="pause" data-pause="Zatrzymaj" data-resume="Wznów">Zatrzymaj</button></div>
+  </div>
+</div>
+<main id="content">
+  <section class="about">
+    <div><h2>Co to jest</h2><p>Trójwymiarowe miasto przesuwa się bez końca: bryły z oknami, ulice z ruchem i maszty z czerwonymi światłami. Pasuje do nieruchomości, budownictwa, inteligentnych miast, transportu i fintechu.</p></div>
+    <div><h2>Jak reaguje</h2>
+      <dl><dt>Ruch myszy lub palca</dt><dd>Reflektor podąża za kursorem, a budynki pod nim rosną i zapalają okna.</dd><dt>Kliknięcie lub dotknięcie</dt><dd>Piorun gasi miasto falą, po czym światła wracają dzielnica po dzielnicy.</dd><dt>Gdy nikt nie dotyka</dt><dd>Miasto płynie, samochody jeżdżą, a prąd czasem znika.</dd><dt>Dźwięk</dt><dd>Ruch gra linię basu, nuta po nucie. Kliknięcie to awaria zasilania i powrót całej sieci.</dd></dl></div>
+  </section>
+  <section class="tune">
+    <h2>Dopasuj kolory</h2>
+    <p>Zmianę od razu widać na górze strony i w kodzie do wklejenia. Pobrana strona HTML też będzie miała Twoje kolory.</p>
+    <form class="swatches" id="colours" autocomplete="off">
+      <label>Kolor 1<input type="color" data-tone value="#00e5ff"></label>
+      <label>Kolor 2<input type="color" data-tone value="#ff2fa0"></label>
+      <label>Kolor 3<input type="color" data-tone value="#ffc24b"></label>
+      <label>Tło<input type="color" data-back value="#05030f"></label>
+      <button class="btn line" type="reset">Przywróć kolory</button>
+    </form>
+  </section>
+  <section id="add">
+    <h2>Dodaj do swojej strony</h2>
+    <ol class="steps">
+      <li>Pobierz skrypt i wgraj go na swój serwer.<br><a class="btn" href="../download/si-metropolis.js" download="si-metropolis.js">Pobierz skrypt JS</a></li>
+      <li>Wklej ten kod tam, gdzie ma być animacja. Popraw ścieżkę do pliku, jeśli leży w innym folderze.
+        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;metropolis&quot; data-sound style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;si-metropolis.js&quot;&gt;&lt;/script&gt;</code></pre><button type="button" data-copy="snippet" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div></li>
+      <li>Ustaw wysokość elementu. Animacja sama wypełni całe miejsce. Jeśli nie chcesz przycisku dźwięku, usuń z kodu data-sound.</li>
+    </ol>
+    <div class="frame"><p>Twój kreator stron nie przyjmuje skryptów? Pobierz stronę HTML, wgraj ją na serwer i osadź w ramce:</p>
+      <div class="code"><pre tabindex="0"><code id="frame">&lt;iframe src=&quot;si-metropolis.html&quot; title=&quot;Metropolia&quot; style=&quot;width:100%;height:100vh;border:0&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="frame" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div>
+      <a class="btn line" href="../download/si-metropolis.html" download="si-metropolis.html" data-html>Pobierz stronę HTML</a></div>
+    <p class="notes">Dźwięk jest zawsze wyłączony, dopóki odwiedzający sam go nie włączy. Animacja zatrzymuje się, gdy nie widać jej na ekranie. U osób, które w systemie ograniczyły ruch, pokazuje nieruchomy obraz i porusza się tylko w odpowiedzi na dotyk. Tekst i przyciski możesz umieścić nad animacją, nadal będą działać.</p>
+  </section>
+  <section class="others">
+    <h2>Zobacz pozostałe</h2>
+    <ul><li><a href="../storm/" style="--glow:#38C6FF">Burza</a></li><li><a href="../hive/" style="--glow:#5CFF3B">Ul</a></li><li><a href="../prism/" style="--glow:#C41BFF">Pryzmat</a></li><li><a href="../strings/" style="--glow:#FF8A1F">Struny</a></li><li><a href="../warp/" style="--glow:#FF5A1F">Tunel</a></li><li><a href="../orbit/" style="--glow:#1FFFE0">Orbita</a></li><li><a href="../medusa/" style="--glow:#FF5EA8">Meduza</a></li><li><a href="../horizon/" style="--glow:#8E5BFF">Horyzont</a></li><li><a href="../plasma/" style="--glow:#4D6BFF">Plazma</a></li><li><a href="../flora/" style="--glow:#FF4D9D">Flora</a></li><li><a href="../tesseract/" style="--glow:#FFD500">Tesserakt</a></li><li><a href="../tide/" style="--glow:#FF9BF5">Przypływ</a></li><li><a href="../cipher/" style="--glow:#7CC4FF">Szyfr</a></li><li><a href="../kaleido/" style="--glow:#FFB52D">Kalejdoskop</a></li><li><a href="../ink/" style="--glow:#1F6BFF">Atrament</a></li><li><a href="../cranes/" style="--glow:#A32C8F">Żurawie</a></li><li><a href="../marbles/" style="--glow:#FFB800">Kule</a></li></ul>
+  </section>
+</main>
+<footer><a href="https://silabsdigital.com">Projekt SI Labs Digital</a></footer>
+<script src="../download/si-metropolis.js"></script>
+<script src="../page.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # SI Space
 
-Dwanaście neonowych, interaktywnych wizualizacji z dźwiękiem na strony WWW: Burza, Ul, Pryzmat, Struny, Tunel, Orbita, Meduza, Horyzont, Plazma, Flora, Tesserakt i Przypływ. Reagują na mysz i dotyk. Każda to jeden plik bez zależności.
+Osiemnaście neonowych, interaktywnych wizualizacji z dźwiękiem na strony WWW: Burza, Ul, Pryzmat, Struny, Tunel, Orbita, Meduza, Horyzont, Plazma, Flora, Tesserakt, Przypływ, Metropolia, Szyfr, Kalejdoskop, Atrament, Żurawie i Kule. Reagują na mysz i dotyk. Każda to jeden plik bez zależności.
 
 ## Uruchomienie
 
@@ -34,11 +34,11 @@ Każdy push do `main` publikuje `docs/` na https://space.silabsdigital.com (`.gi
 
 | Atrybut | Znaczenie |
 | --- | --- |
-| `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit`, `medusa`, `horizon`, `plasma`, `flora`, `tesseract`, `tide` |
+| `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit`, `medusa`, `horizon`, `plasma`, `flora`, `tesseract`, `tide`, `metropolis`, `cipher`, `kaleido`, `ink`, `cranes`, `marbles` |
 | `data-colors` | kolory po przecinku, np. `#ff00ff,#38c6ff` |
 | `data-sound` | pokazuje przycisk dźwięku (dźwięk zawsze startuje wyłączony) |
 | `data-space` | `off` wyłącza galaktykę w tle |
-| `data-bg` | kolor tła albo `transparent` (na ciemną stronę) |
+| `data-bg` | kolor tła albo `transparent` (na ciemną stronę) (Żurawie mają własne niebo i nie zmieniają tła) |
 
 Z kodu: `SiViz.storm.mount(element, { colors, bg })` zwraca `{ sound, set, pause, play, destroy }`.
 
