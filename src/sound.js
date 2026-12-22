@@ -46,6 +46,9 @@ function makeSound(spec) {
   var ctx = hub.ctx, live = 0, nodes = [];
   var bus = ctx.createGain(), send = ctx.createGain(), repeat = ctx.createGain();
   bus.gain.value = send.gain.value = repeat.gain.value = 0;
+  // Everything that should breathe with the kick drum goes through here.
+  var pump = ctx.createGain(), most = spec.step ? 46 : 28;
+  pump.connect(bus);
   bus.connect(hub.out); send.connect(hub.hall); repeat.connect(hub.echo);
 
   function chain(src, o, end) {
@@ -54,6 +57,12 @@ function makeSound(spec) {
     f.type = o.filter || 'lowpass'; f.Q.value = o.q || 0.7;
     f.frequency.setValueAtTime(o.cut || 9000, now);
     if (o.cutTo) f.frequency.exponentialRampToValueAtTime(o.cutTo, now + a + d);
+    if (o.wob) {
+      // The dubstep wobble: a slow oscillator turning the filter knob.
+      var lfo = ctx.createOscillator(), deep = ctx.createGain();
+      lfo.frequency.value = o.wob; deep.gain.value = (o.cut || 900) * 0.85;
+      lfo.connect(deep); deep.connect(f.frequency); lfo.start(now); lfo.stop(now + a + d + 0.05);
+    }
     g.gain.setValueAtTime(0.0001, now);
     g.gain.exponentialRampToValueAtTime(level, now + a);
     g.gain.exponentialRampToValueAtTime(0.0001, now + a + d);
@@ -61,7 +70,7 @@ function makeSound(spec) {
     var tail = g;
     if (ctx.createStereoPanner) { tail = ctx.createStereoPanner(); tail.pan.value = clamp(o.pan || 0, -0.9, 0.9); g.connect(tail); }
     var dry = ctx.createGain(); dry.gain.value = o.dry === undefined ? 0.7 : o.dry;
-    tail.connect(dry); dry.connect(bus);
+    tail.connect(dry); dry.connect(o.pump ? pump : bus);
     if (o.hall !== 0) { var h = ctx.createGain(); h.gain.value = o.hall || 0.5; tail.connect(h); h.connect(send); }
     if (o.echo) { var e = ctx.createGain(); e.gain.value = o.echo; tail.connect(e); e.connect(repeat); }
     live++;
@@ -72,9 +81,10 @@ function makeSound(spec) {
   var A = {
     /* A pitched note. "to" glides it; "fm" adds a metallic, glassy edge. */
     tone: function (hz, o) {
-      if (live > 28) return;
+      if (live > most) return;
       var osc = ctx.createOscillator(), now = ctx.currentTime + (o.wait || 0), span = (o.attack || 0.005) + (o.decay || 0.5), mod;
       osc.type = o.type || 'sine';
+      if (o.detune) osc.detune.value = o.detune;
       osc.frequency.setValueAtTime(hz, now);
       if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, now + span * (o.glide || 1));
       if (o.fm) {
@@ -88,10 +98,34 @@ function makeSound(spec) {
     },
     /* Filtered noise: crackle, thunder, wind, splinters. */
     noise: function (o) {
-      if (live > 28) return;
+      if (live > most) return;
       var src = ctx.createBufferSource();
       src.buffer = hub.noise; src.loop = true; src.loopStart = Math.random() * 2;
       chain(src, o);
+    },
+    /* Drum machine. w is the wait in seconds, v the strength. The kick pushes everything marked "pump" down for a moment. */
+    kick: function (w, v, hz) {
+      var at = ctx.currentTime + (w || 0), g = pump.gain;
+      A.tone(hz || 175, { to: 44, glide: 0.22, attack: 0.002, decay: 0.34, gain: 0.95 * (v || 1), wait: w, dry: 1, hall: 0 });
+      A.noise({ cut: 3200, attack: 0.001, decay: 0.016, gain: 0.3 * (v || 1), wait: w, hall: 0 });
+      g.cancelScheduledValues(at); g.setValueAtTime(0.22, at); g.linearRampToValueAtTime(1, at + 0.26);
+    },
+    snare: function (w, v, hz) {
+      A.noise({ filter: 'highpass', cut: 1500, attack: 0.001, decay: 0.17, gain: 0.42 * (v || 1), wait: w, hall: 0.12 });
+      A.tone(hz || 220, { to: 130, glide: 0.4, type: 'triangle', attack: 0.001, decay: 0.12, gain: 0.4 * (v || 1), wait: w, hall: 0 });
+    },
+    clap: function (w, v) {
+      [0, 0.011, 0.023].forEach(function (d, i) { A.noise({ filter: 'bandpass', cut: 1700, q: 1.3, attack: 0.001, decay: i === 2 ? 0.18 : 0.02, gain: 0.55 * (v || 1), wait: w + d, hall: 0.25 }); });
+    },
+    hat: function (w, v, open) { A.noise({ filter: 'highpass', cut: 8200, attack: 0.001, decay: open ? 0.17 : 0.035, gain: 0.2 * (v || 1), wait: w, pan: 0.15, hall: 0.05 }); },
+    /* A wide synth chord: every note is two saws, slightly out of tune with each other. */
+    chord: function (list, o) {
+      list.forEach(function (hz, i) {
+        [-1, 1].forEach(function (side) {
+          var q = {}; for (var k in o) q[k] = o[k];
+          q.type = o.type || 'sawtooth'; q.detune = side * (o.fat || 11); q.pan = side * 0.5 + i * 0.08; A.tone(hz, q);
+        });
+      });
     },
     /* Called every frame: brightness 0..1 opens the drone, bend shifts its pitch. */
     shape: function (bright, bend) {
@@ -101,6 +135,7 @@ function makeSound(spec) {
     },
     /* How loud the drone is, driven by the visitor's hand. */
     swell: function (v) { bed.gain.setTargetAtTime(spec.drone.gain * v, ctx.currentTime, 0.1); },
+    now: function () { return ctx.currentTime; },
     volume: function (v, time) {
       [bus, send, repeat].forEach(function (g) { g.gain.setTargetAtTime(v, ctx.currentTime, time || 0.25); });
       if (v > 0 && ctx.state !== 'running') ctx.resume();
@@ -109,7 +144,7 @@ function makeSound(spec) {
       A.volume(0, 0.08);
       setTimeout(function () {
         nodes.forEach(function (n) { n.osc.stop(); });
-        [bus, send, repeat, filter].forEach(function (n) { n.disconnect(); });
+        [bus, send, repeat, filter, pump].forEach(function (n) { n.disconnect(); });
       }, 700);
     }
   };
@@ -117,7 +152,7 @@ function makeSound(spec) {
   var filter = ctx.createBiquadFilter(), bed = ctx.createGain(), wash = ctx.createGain();
   filter.type = 'lowpass'; filter.frequency.value = spec.drone.cut; filter.Q.value = spec.drone.q || 1.5;
   bed.gain.value = spec.drone.gain; wash.gain.value = 0.7;
-  filter.connect(bed); bed.connect(bus); bed.connect(wash); wash.connect(send);
+  filter.connect(bed); bed.connect(pump); bed.connect(wash); wash.connect(send);
   spec.drone.notes.forEach(function (hz, i) {
     // Two slightly detuned oscillators per note, each fading in and out at its own slow pace.
     [-1, 1].forEach(function (side) {

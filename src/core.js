@@ -81,6 +81,8 @@ function mount(host, options) {
     },
     pan: function (x) { return (x / S.W * 2 - 1) * 0.8; },
     snd: null, energy: 0,
+    // Beat: step counts sixteenth notes, pulse jumps to 1 on every quarter and falls back.
+    step: 0, pulse: 0,
     /* True once for every px of distance the visitor's pointer has covered: notes follow the hand, not a timer. */
     every: function (px) {
       if (S.p.auto || (S.path || 0) < px) return false;
@@ -147,14 +149,34 @@ function mount(host, options) {
       up.g.drawImage(blur[i].c, 0, 0, up.c.width, up.c.height);
     }
     out.globalCompositeOperation = 'lighter';
-    out.globalAlpha = VIZ.glow || 0.75;
-    out.drawImage(blur[0].c, 0, 0, w, h);
+    out.globalAlpha = VIZ.glow === undefined ? 0.75 : VIZ.glow;
+    if (out.globalAlpha) out.drawImage(blur[0].c, 0, 0, w, h);
     out.globalAlpha = 1;
   }
 
   var autoSeed = rand(0, 100), nextAuto = 1.2;
 
+  /* The groove. Visualisations with a "step" function are played like a drum machine: it runs while the hand moves
+     and a moment longer, and stops with it. Steps are booked a little ahead on the audio clock, so the rhythm is steady. */
+  var next = 0, going = 0, clock = null;
+  function groove(dt, speed) {
+    var spec = VIZ.sound;
+    S.pulse *= Math.exp(-dt * 7);
+    if (!spec.bpm) return;
+    var loud = S.snd && !S.p.auto, now = loud ? S.snd.now() : S.t, idle = going <= 0;
+    going = S.p.auto || speed > 0.035 ? 1 : going - dt;
+    if (going <= 0) return;
+    if (idle || clock !== !!loud || now - next > 0.3) { clock = !!loud; next = now; S.step = Math.ceil(S.step / 16) * 16; }
+    while (next < now + (loud ? 0.09 : 0)) {
+      if (S.step % 4 === 0) S.pulse = 1;
+      if (loud) spec.step(S.snd, S, S.step, Math.max(0, next - now));
+      if (VIZ.beat) VIZ.beat(S, S.step);
+      S.step++; next += 15 / spec.bpm;
+    }
+  }
+
   function hit(x, y) {
+    if (VIZ.sound.bpm) going = Math.max(going, 2);
     VIZ.tap(S, x, y);
     if (S.snd && !S.p.auto) VIZ.sound.tap(S.snd, S, S.pan(x));
   }
@@ -177,6 +199,7 @@ function mount(host, options) {
     p.power += ((p.auto ? 0.6 : 1) - p.power) * (1 - Math.exp(-dt * 5));
     g.globalCompositeOperation = 'source-over';
     g.globalAlpha = 1;
+    groove(dt, S.p.auto ? 0 : Math.min(1, Math.hypot(p.vx, p.vy) / 1200));
     if (S.snd) {
       // The visitor plays the sound: speed swells it, movement triggers notes. Untouched, only a faint hum is left.
       var speed = p.auto ? 0 : Math.min(1, Math.hypot(p.vx, p.vy) / 1200);

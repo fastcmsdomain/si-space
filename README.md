@@ -1,6 +1,6 @@
 # SI Space
 
-Osiemnaście neonowych, interaktywnych wizualizacji z dźwiękiem na strony WWW: Burza, Ul, Pryzmat, Struny, Tunel, Orbita, Meduza, Horyzont, Plazma, Flora, Tesserakt, Przypływ, Metropolia, Szyfr, Kalejdoskop, Atrament, Żurawie i Kule. Reagują na mysz i dotyk. Każda to jeden plik bez zależności.
+Dwadzieścia osiem interaktywnych wizualizacji z dźwiękiem na strony WWW: Burza, Ul, Pryzmat, Struny, Tunel, Orbita, Meduza, Horyzont, Plazma, Flora, Tesserakt, Przypływ, Metropolia, Szyfr, Kalejdoskop, Atrament, Żurawie, Kule, Rave, Usterka, Acid, Winyl, Krzyk, Zderzacz, Koral, Automat, Oczy i Makaron. Reagują na mysz i dotyk. Każda to jeden plik bez zależności.
 
 ## Uruchomienie
 
@@ -34,7 +34,7 @@ Każdy push do `main` publikuje `docs/` na https://space.silabsdigital.com (`.gi
 
 | Atrybut | Znaczenie |
 | --- | --- |
-| `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit`, `medusa`, `horizon`, `plasma`, `flora`, `tesseract`, `tide`, `metropolis`, `cipher`, `kaleido`, `ink`, `cranes`, `marbles` |
+| `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit`, `medusa`, `horizon`, `plasma`, `flora`, `tesseract`, `tide`, `metropolis`, `cipher`, `kaleido`, `ink`, `cranes`, `marbles`, `rave`, `glitch`, `acid`, `vinyl`, `riot`, `collider`, `coral`, `arcade`, `eyes`, `noodles` |
 | `data-colors` | kolory po przecinku, np. `#ff00ff,#38c6ff` |
 | `data-sound` | pokazuje przycisk dźwięku (dźwięk zawsze startuje wyłączony) |
 | `data-space` | `off` wyłącza galaktykę w tle |

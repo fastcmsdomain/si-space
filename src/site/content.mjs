@@ -269,6 +269,156 @@ export const visuals = [
       move: 'The cursor is a lamp and a magnet: it lights the balls and pushes them aside.', tap: 'A blast scatters the balls across the screen and adds three new ones.', idle: 'The balls drift after a slowly wandering light.',
       sound: 'The collisions make the music: small balls ring high, large ones low. A click is a boom and a shower of notes.'
     }
+  },
+  {
+    id: 'rave',
+    pl: {
+      name: 'Rave', line: 'Hala o czwartej rano. Lasery gonią Twoją rękę, a tłum skacze do stopy.',
+      about: 'Siedem projektorów, ściana świateł, dym i trzy rzędy ludzi z rękami w górze. Układ laserów zmienia się co kilka taktów. Pasuje do klubów, festiwali, premier i wydarzeń.',
+      move: 'Lasery celują w kursor, a ludzie pod nim skaczą wyżej.', tap: 'Narastający szum i drop: snop świateł, zimny dym i konfetti.', idle: 'Lasery przeczesują halę same.',
+      sound: 'Techno, 132 uderzenia na minutę. Wysokość ręki otwiera filtr syntezatora.'
+    },
+    en: {
+      name: 'Rave', line: 'A warehouse at four in the morning. Lasers chase your hand and the crowd jumps to the kick.',
+      about: 'Seven projectors, a wall of lights, smoke and three rows of people with their hands up. The laser pattern changes every few bars. It suits clubs, festivals, launches and events.',
+      move: 'The lasers aim at the cursor and the people below it jump higher.', tap: 'A riser and a drop: a burst of light, cold smoke and confetti.', idle: 'The lasers sweep the hall by themselves.',
+      sound: 'Techno at 132 beats per minute. The height of your hand opens the synth filter.'
+    }
+  },
+  {
+    id: 'glitch',
+    pl: {
+      name: 'Usterka', line: 'Obraz kontrolny, który rozrywasz ręką. Próbuje się naprawić, ale mu nie pozwalasz.',
+      about: 'Telewizyjna plansza rozpada się na bloki, paski i osobne kolory, a potem powoli wraca do siebie. Pasuje do gier, mody ulicznej, agencji kreatywnych i stron z błędem 404.',
+      move: 'Ciągniesz za sobą kawałki obrazu i rozmazujesz je po ekranie.', tap: 'Całkowita awaria: pasy uciekają na boki, a dane wysypują się na zewnątrz.', idle: 'Obraz drży i rwie się w rytmie.',
+      sound: 'Połamana elektronika, 140 uderzeń na minutę. Każdy takt jest inny.'
+    },
+    en: {
+      name: 'Glitch', line: 'A test card you tear apart by hand. It tries to heal, but you never let it.',
+      about: 'A television test card breaks into blocks, bands and separate colours, then slowly recovers. It suits games, streetwear, creative agencies and 404 pages.',
+      move: 'You drag pieces of the picture along and smear them across the screen.', tap: 'A full crash: bands slide sideways and raw data spills out.', idle: 'The picture shivers and tears in rhythm.',
+      sound: 'Broken electronica at 140 beats per minute. No two bars are the same.'
+    }
+  },
+  {
+    id: 'acid',
+    pl: {
+      name: 'Acid', line: 'Szachownica, która nie chce leżeć płasko, i zdecydowanie za dużo uśmiechów.',
+      about: 'Podłoga wybrzusza się pod kursorem, a buźki skaczą, topią się i wodzą za Tobą wzrokiem. Pasuje do barów, napojów, muzyki, naklejek i marek z poczuciem humoru.',
+      move: 'Podłoga puchnie pod ręką i odpycha buźki.', tap: 'Fala biegnie przez szachownicę i wyskakuje sześć nowych twarzy.', idle: 'Buźki odbijają się bez przerwy.',
+      sound: 'Acid house, 124 uderzenia na minutę. Ręka kręci dwiema gałkami: w górę i w dół to filtr, na boki rezonans.'
+    },
+    en: {
+      name: 'Acid', line: 'A chequered floor that refuses to lie flat, and far too many smiles.',
+      about: 'The floor bulges under the cursor while the faces bounce, melt and follow you with their eyes. It suits bars, drinks, music, stickers and brands with a sense of humour.',
+      move: 'The floor swells under your hand and shoves the faces away.', tap: 'A wave runs through the squares and six new faces jump out.', idle: 'The faces never stop bouncing.',
+      sound: 'Acid house at 124 beats per minute. Your hand turns two knobs: up and down is the filter, sideways is the resonance.'
+    }
+  },
+  {
+    id: 'vinyl',
+    pl: {
+      name: 'Winyl', line: 'Ogromna płyta do skreczowania i cały sklep innych, które latają dookoła.',
+      about: 'Dźwięk wyrasta z rowków w postaci słupków, a kolorowe płyty koziołkują w powietrzu. Pasuje do sklepów muzycznych, radia, DJ-ów, kawiarni i marek w stylu retro.',
+      move: 'Kręcisz płytą ręką, do przodu i do tyłu.', tap: 'Siedem płyt wylatuje spod palca, a główna rusza w drugą stronę.', idle: 'Płyta gra spokojnie, a pozostałe dryfują.',
+      sound: 'Breakbeat, 104 uderzenia na minutę. Skrecz piszczy tym wyżej, im szybciej kręcisz.'
+    },
+    en: {
+      name: 'Vinyl', line: 'One enormous record to scratch, and a whole shop of others flying around it.',
+      about: 'Sound rises from the grooves as coloured bars while other records tumble through the air. It suits record shops, radio, DJs, cafés and brands with a retro feel.',
+      move: 'You turn the record by hand, forwards and backwards.', tap: 'Seven records fly out from under your finger and the big one spins the other way.', idle: 'The record plays calmly and the others drift.',
+      sound: 'Breakbeat at 104 beats per minute. The faster you turn, the higher the scratch squeals.'
+    }
+  },
+  {
+    id: 'riot',
+    pl: {
+      name: 'Krzyk', line: 'Plakat, który wrzeszczy. Wielkie litery rozpychają się w stronę Twojej ręki.',
+      about: 'Rzędy słów pędzą w przeciwne strony, a ich wysokość skacze z każdym uderzeniem. Same litery, żadnych obrazków. Pasuje do kampanii, koncertów, portfolio i odważnych marek.',
+      move: 'Rząd pod kursorem rośnie i zabiera miejsce innym.', tap: 'Dziura w plakacie, wstrząs i litery lecące na wszystkie strony.', idle: 'Słowa pędzą i zmieniają się co kilka uderzeń.',
+      sound: 'Drum and bass, 174 uderzenia na minutę. Ręka wykręca bas, a kliknięcie cofa płytę.'
+    },
+    en: {
+      name: 'Riot', line: 'A poster that shouts. Giant letters shove their way towards your hand.',
+      about: 'Rows of words race in opposite directions and change height on every beat. Only type, no pictures. It suits campaigns, concerts, portfolios and brave brands.',
+      move: 'The row under the cursor grows and takes room from the others.', tap: 'A hole in the poster, a shake and letters flying everywhere.', idle: 'The words race on and change every few beats.',
+      sound: 'Drum and bass at 174 beats per minute. Your hand bends the bass and a click rewinds the record.'
+    }
+  },
+  {
+    id: 'collider',
+    pl: {
+      name: 'Zderzacz', line: 'Atrament na białym papierze. Cząstki kręcą spirale i zostawiają ślady.',
+      about: 'Jedyna jasna wizualizacja w zestawie, zbudowana jak wykres z laboratorium fizyki. Pasuje do nauki, uczelni, badań, technologii i stron z białym tłem.',
+      move: 'Każdy ruch wyrzuca kolejne cząstki, a szybszy ruch wyrzuca je dalej.', tap: 'Zderzenie: dziewięćdziesiąt śladów naraz i słupki energii na pierścieniu.', idle: 'Detektor obraca się i łapie pojedyncze cząstki.',
+      sound: 'Psytrance, 145 uderzeń na minutę. Bas galopuje, a melodia wspina się razem z ręką.'
+    },
+    en: {
+      name: 'Collider', line: 'Ink on white paper. Particles curl into spirals and leave their tracks behind.',
+      about: 'The only light one in the set, drawn like a chart from a physics laboratory. It suits science, universities, research, technology and sites with a white background.',
+      move: 'Every move throws out more particles, and a faster move throws them further.', tap: 'A collision: ninety tracks at once and bars of energy around the ring.', idle: 'The detector turns and catches single particles.',
+      sound: 'Psytrance at 145 beats per minute. The bass gallops and the melody climbs with your hand.'
+    }
+  },
+  {
+    id: 'coral',
+    pl: {
+      name: 'Koral', line: 'Chemia, która rośnie. Karmisz ją ręką, a ona rysuje żywe labirynty.',
+      about: 'To symulacja reakcji dwóch substancji, takiej samej, jaka rysuje cętki i paski na skórze zwierząt. Wzór nigdy się nie powtarza. Pasuje do biotechnologii, kosmetyków, zdrowia i sztuki.',
+      move: 'Pod kursorem kiełkują nowe kształty i pada światło.', tap: 'Wypalasz dziurę, która zarasta od środka.', idle: 'Labirynt powoli rośnie i pełznie.',
+      sound: 'Dub techno, 118 uderzeń na minutę. Jeden głęboki akord ginie w niekończącym się echu.'
+    },
+    en: {
+      name: 'Coral', line: 'Chemistry that grows. You feed it by hand and it draws living mazes.',
+      about: 'This simulates two reacting substances, the same process that draws spots and stripes on animal skin. The pattern never repeats. It suits biotech, beauty, health and art.',
+      move: 'New shapes sprout under the cursor and light falls on them.', tap: 'You burn a hole that grows back from the middle.', idle: 'The maze slowly grows and creeps.',
+      sound: 'Dub techno at 118 beats per minute. One deep chord disappears into an endless echo.'
+    }
+  },
+  {
+    id: 'arcade',
+    pl: {
+      name: 'Automat', line: 'Wojna na monety w wielkich pikselach. Twoja ręka jest statkiem.',
+      about: 'Prawdziwa mała gra: fale najeźdźców, bossowie, punkty i seria trafień. Pasuje do gier, konkursów, stron 404, programistów i każdego, kto pamięta salony gier.',
+      move: 'Statek leci za kursorem i strzela do rytmu.', tap: 'Superbomba czyści ekran i sypie punktami.', idle: 'Statek gra sam ze sobą.',
+      sound: 'Chiptune, 150 uderzeń na minutę, trzy głosy starej konsoli. Wysokość ręki wybiera melodię.'
+    },
+    en: {
+      name: 'Arcade', line: 'A coin-operated war in big square pixels. Your hand is the ship.',
+      about: 'A real little game: waves of invaders, bosses, points and a hit streak. It suits games, competitions, 404 pages, developers and anyone who remembers arcades.',
+      move: 'The ship follows the cursor and fires to the beat.', tap: 'A smart bomb clears the screen and showers you with points.', idle: 'The ship plays by itself.',
+      sound: 'Chiptune at 150 beats per minute, three voices of an old console. The height of your hand picks the tune.'
+    }
+  },
+  {
+    id: 'eyes',
+    pl: {
+      name: 'Oczy', line: 'Cała ściana oczu i każde patrzy na Ciebie.',
+      about: 'Duże, małe, kocie i podwójne. Mrugają do rytmu, a źrenice pulsują z basem. Pasuje do optyków, sztuki, dziecięcych marek, festiwali i Halloween.',
+      move: 'Wszystkie śledzą kursor, a najbliższe otwierają się szeroko.', tap: 'Strach rozchodzi się falą: mrugnięcie, przekrwienie i panika.', idle: 'Oczy rozglądają się i mrugają.',
+      sound: 'Dubstep, 140 uderzeń na minutę. Im dalej w prawo, tym szybciej faluje bas.'
+    },
+    en: {
+      name: 'Eyes', line: 'A whole wall of eyes, and every one is looking at you.',
+      about: 'Big, small, catlike and doubled. They blink in time and their pupils pulse with the bass. It suits opticians, art, children’s brands, festivals and Halloween.',
+      move: 'They all follow the cursor, and the nearest open wide.', tap: 'Fright spreads in a wave: a blink, red veins and panic.', idle: 'The eyes look around and blink.',
+      sound: 'Dubstep at 140 beats per minute. The further right you go, the faster the bass wobbles.'
+    }
+  },
+  {
+    id: 'noodles',
+    pl: {
+      name: 'Makaron', line: 'Błyszczące rurki, które wiją się bez końca i nie zostawiają wolnego miejsca.',
+      about: 'Paski, gradienty i koraliki układają się warstwa na warstwie, a każda rurka ma oczy. Pasuje do jedzenia, zabawek, aplikacji, mody i wesołych sklepów.',
+      move: 'Rurki pełzną do kursora i owijają się wokół niego.', tap: 'Trzynaście nowych rurek wyskakuje z jednego miejsca.', idle: 'Rurki wędrują i zamalowują ekran.',
+      sound: 'Future bass, 150 uderzeń na minutę. Szerokie akordy łapią oddech z każdym uderzeniem stopy.'
+    },
+    en: {
+      name: 'Noodles', line: 'Glossy tubes that wriggle without end and leave no empty space.',
+      about: 'Stripes, gradients and beads pile up layer on layer, and every tube has eyes. It suits food, toys, apps, fashion and cheerful shops.',
+      move: 'The tubes crawl to the cursor and wind around it.', tap: 'Thirteen new tubes burst out of one spot.', idle: 'The tubes wander and paint over the screen.',
+      sound: 'Future bass at 150 beats per minute. Wide chords gasp with every kick.'
+    }
   }
 ];
 
@@ -276,10 +426,10 @@ export const ui = {
   pl: {
     lang: 'pl', other: 'en', otherLabel: 'English', otherShort: 'EN',
     title: 'SI Space: neonowe wizualizacje na stronę',
-    description: 'Osiemnaście interaktywnych, neonowych wizualizacji z dźwiękiem, które reagują na mysz i dotyk. Pobierz jeden plik i dodaj go do swojej strony.',
+    description: 'Dwadzieścia osiem interaktywnych, neonowych wizualizacji z dźwiękiem, które reagują na mysz i dotyk. Pobierz jeden plik i dodaj go do swojej strony.',
     skip: 'Przejdź do treści', all: 'Wszystkie wizualizacje',
     h1: 'Neonowe tła, które reagują na każdy ruch',
-    intro: 'Osiemnaście animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
+    intro: 'Dwadzieścia osiem animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
     cta: 'Zobacz wizualizacje', pause: 'Zatrzymaj animacje', resume: 'Wznów animacje', pauseOne: 'Zatrzymaj', resumeOne: 'Wznów',
     what: 'Co to jest', whatText: 'Zestaw gotowych wizualizacji rysowanych na żywo w przeglądarce. To nie są filmy, więc każdy odwiedzający widzi trochę inny obraz i sam na niego wpływa.',
     who: 'Dla kogo', whoText: 'Dla właścicieli stron, projektantów i agencji, którzy chcą mocnego pierwszego ekranu na stronie firmy, wydarzenia, produktu albo kampanii.',
@@ -299,10 +449,10 @@ export const ui = {
   en: {
     lang: 'en', other: 'pl', otherLabel: 'Polski', otherShort: 'PL',
     title: 'SI Space: neon visualisations for your website',
-    description: 'Eighteen interactive neon visualisations with sound that react to mouse and touch. Download one file and add it to your website.',
+    description: 'Twenty-eight interactive neon visualisations with sound that react to mouse and touch. Download one file and add it to your website.',
     skip: 'Skip to content', all: 'All visualisations',
     h1: 'Neon backgrounds that react to every move',
-    intro: 'Eighteen animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
+    intro: 'Twenty-eight animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
     cta: 'See the visualisations', pause: 'Pause animations', resume: 'Resume animations', pauseOne: 'Pause', resumeOne: 'Resume',
     what: 'What it is', whatText: 'A set of ready-made visualisations drawn live in the browser. They are not videos, so every visitor sees a slightly different picture and can change it.',
     who: 'Who it is for', whoText: 'For site owners, designers and agencies who want a strong first screen for a company, an event, a product or a campaign.',
