@@ -18,6 +18,34 @@
     sound.textContent = on ? sound.dataset.on : sound.dataset.off;
   });
 
+  // Hand control: everything heavy is fetched only after this button is pressed. It needs https and a camera.
+  var hand = document.getElementById('hand'), note = document.getElementById('hand-note');
+  if (hand && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && /^http/.test(location.protocol)) {
+    var stopHand = null, turn = 0, base = document.currentScript.src;
+    var show = function (on, key) {
+      hand.setAttribute('aria-pressed', String(on));
+      hand.textContent = on ? hand.dataset.on : hand.dataset.off;
+      note.textContent = key ? note.dataset[key] : '';
+    };
+    hand.hidden = false;
+    hand.addEventListener('click', function () {
+      var mine = ++turn, el = document.querySelector('.stage .viz');
+      if (hand.getAttribute('aria-pressed') === 'true') { if (stopHand) stopHand(); stopHand = null; show(false); return; }
+      show(true, 'ask');
+      import(new URL('hand/hand.js', base).href).then(function (m) {
+        return m.start({
+          stage: el.parentNode, glow: getComputedStyle(document.body).getPropertyValue('--glow').trim(),
+          point: function (x, y, click) { if (el.__siViz) el.__siViz.point(x, y, click); },
+          say: function (key) { if (mine === turn) show(key !== 'ended', key); }
+        });
+      }).then(function (stop) {
+        if (mine === turn) stopHand = stop; else stop();       // switched off while it was still loading
+      }).catch(function (e) {
+        if (mine === turn) show(false, e && e.name === 'NotAllowedError' ? 'denied' : e && /NotFound|NotReadable|Overconstrained/.test(e.name) ? 'none' : 'fail');
+      });
+    });
+  }
+
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     var label = b.textContent;
     b.addEventListener('click', function () {

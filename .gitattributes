@@ -1,0 +1,2 @@
+src/hand/vendor/** linguist-vendored -text
+docs/hand/vendor/** linguist-generated -text

@@ -40,7 +40,11 @@ Każdy push do `main` publikuje `docs/` na https://space.silabsdigital.com (`.gi
 | `data-space` | `off` wyłącza galaktykę w tle |
 | `data-bg` | kolor tła albo `transparent` (na ciemną stronę) (Żurawie mają własne niebo i nie zmieniają tła) |
 
-Z kodu: `SiViz.storm.mount(element, { colors, bg })` zwraca `{ sound, set, pause, play, destroy }`.
+Z kodu: `SiViz.storm.mount(element, { colors, bg })` zwraca `{ sound, set, point, pause, play, destroy }`. `point(x, y, klik)` steruje obrazem z innego źródła niż mysz (x i y od 0 do 1), a `point(null)` puszcza.
+
+## Sterowanie ręką
+
+Na stronie każdej wizualizacji przycisk „Steruj ręką” włącza kamerę (`src/hand/hand.js`). Dłoń rozpoznaje MediaPipe z `src/hand/vendor` (około 22 MB, pobierane dopiero po kliknięciu), w całości w przeglądarce, bez wysyłania obrazu. Wymaga HTTPS. Pliki do pobrania dla innych stron tej funkcji nie zawierają.
 
 ## Struktura
 
