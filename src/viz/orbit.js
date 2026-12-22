@@ -2,6 +2,27 @@
 var VIZ = {
   colors: ['#00A7A0', '#1FFFE0', '#FFF04A'],
   bg: '#02100f',
+  galaxy: function (S) { return [S.W * 0.2, S.H * 0.26, Math.max(S.W, S.H) * 0.5, 0.75]; },
+
+  // Listening to a planet: a choir-like pad, sonar with a distant reply, and telemetry that answers the hand.
+  sound: {
+    drone: { notes: [65.4, 98, 146.8, 196, 293.7], type: 'triangle', cut: 340, open: 5, gain: 0.3 },
+    tap: function (A, S, pan) {
+      A.tone(1174.7, { to: 1108, decay: 1.6, gain: 0.3, pan: pan, hall: 1, echo: 0.7 });
+      A.tone(587.3, { decay: 1.1, gain: 0.16, pan: pan, hall: 0.8 });
+      A.tone(98, { to: 49, decay: 1.4, gain: 0.5, hall: 0.4 });
+      A.tone(880, { to: 830, decay: 1.8, gain: 0.1, wait: 1.15, pan: -pan, dry: 0.15, hall: 1, echo: 0.5 });
+    },
+    live: function (A, S) {
+      var spin = Math.min(1, Math.abs(S.wy) / 4);
+      A.shape(0.15 + spin * 0.4 + S.energy * 0.4, S.p.auto ? 1 : 1 + clamp(S.wy - 0.25, -4, 4) * 0.02);
+      if (S.every(110)) VIZ.sound.signal(A, S, S.p.x);
+    },
+    signal: function (A, S, x) {
+      var hz = [784, 880, 1174.7, 1318.5, 1568, 1760][clamp(Math.round((1 - S.p.y / S.H) * 5 + rand(-1, 1)), 0, 5)], pan = S.pan(x), n = 1 + (Math.random() * 3 | 0);
+      for (var i = 0; i < n; i++) A.tone(hz * (i % 2 ? 1.5 : 1), { attack: 0.004, decay: 0.09, gain: 0.08, wait: i * 0.085, pan: pan, hall: 0.7, echo: 0.4 });
+    }
+  },
 
   init: function (S) {
     var n = S.preview ? 520 : Math.round(clamp(S.W * S.H / 620, 650, 1500)), gold = Math.PI * (3 - Math.sqrt(5));

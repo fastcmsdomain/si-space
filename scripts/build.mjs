@@ -10,7 +10,7 @@ const write = (p, s) => { const f = join(root, 'docs', p); mkdirSync(dirname(f),
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 rmSync(join(root, 'docs'), { recursive: true, force: true });
-const core = read('src/core.js');
+const core = ['core', 'sound', 'space'].map(f => read(`src/${f}.js`)).join('\n');
 
 /* ---- one self-contained script and one self-contained page per visualisation ---- */
 for (const v of visuals) {
@@ -20,8 +20,9 @@ for (const v of visuals) {
   const script = `/* SI Space: ${v.en.name}. https://silabsdigital.com
    <div data-si-viz="${v.id}" style="height:100vh"></div>
    <script src="si-${v.id}.js"></script>
-   Options on the div: data-colors="#hex,#hex", data-bg="#hex" or data-bg="transparent".
-   From code: SiViz.${v.id}.mount(element, { colors, bg }) returns { set, pause, play, destroy }. */
+   Options on the div: data-colors="#hex,#hex", data-bg="#hex" or data-bg="transparent",
+   data-sound for a sound button, data-space="off" for no galaxy behind it.
+   From code: SiViz.${v.id}.mount(element, { colors, bg }) returns { sound, set, pause, play, destroy }. */
 (function () {
 'use strict';
 ${core}
@@ -44,7 +45,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <style>html,body{margin:0;height:100%;background:${bg}}[data-si-viz]{height:100vh;height:100dvh;touch-action:pan-y}</style>
 </head>
 <body>
-<div data-si-viz="${v.id}"></div>
+<div data-si-viz="${v.id}" data-sound></div>
 <script>
 ${script.replace(/<\/script>/g, '<\\/script>')}</script>
 </body>
@@ -77,6 +78,8 @@ ${scripts.map(s => `<script src="${up}${s}"></script>`).join('\n')}
 }
 const pauseButton = (t, pause, resume) => `<button class="btn line" type="button" id="pause" data-pause="${pause}" data-resume="${resume}">${pause}</button>`;
 
+const soundButton = t => `<button class="btn line" type="button" id="sound" aria-pressed="false" data-on="${t.soundOff}" data-off="${t.soundOn}">${t.soundOn}</button>`;
+
 for (const t of [ui.pl, ui.en]) {
   const L = t.lang, base = L === 'pl' ? '' : 'en/', otherBase = L === 'pl' ? 'en/' : '';
   const up = L === 'pl' ? './' : '../';
@@ -91,7 +94,7 @@ for (const t of [ui.pl, ui.en]) {
   <div class="stage-text">
     <h1>${t.h1}</h1>
     <p>${t.intro}</p>
-    <div class="row"><a class="btn" href="#content">${t.cta}</a>${pauseButton(t, t.pause, t.resume)}</div>
+    <div class="row"><a class="btn" href="#content">${t.cta}</a>${soundButton(t)}${pauseButton(t, t.pause, t.resume)}</div>
   </div>
 </div>
 <main>
@@ -115,7 +118,7 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
 
   for (const v of visuals) {
     const c = v[L], vup = `../${up === './' ? '' : up}`, dl = `${vup}download/si-${v.id}`;
-    const snippet = `<div data-si-viz="${v.id}" style="height:100vh"></div>\n<script src="si-${v.id}.js"></script>`;
+    const snippet = `<div data-si-viz="${v.id}" data-sound style="height:100vh"></div>\n<script src="si-${v.id}.js"></script>`;
     const frame = `<iframe src="si-${v.id}.html" title="${c.name}" style="width:100%;height:100vh;border:0"></iframe>`;
     const html = `<a class="btn" href="${dl}.html" download="si-${v.id}.html" data-html>`;
     write(`${base}${v.id}/index.html`, shell({
@@ -127,14 +130,14 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
   <div class="stage-text">
     <h1>${c.name}</h1>
     <p>${c.line}</p>
-    <div class="row">${html}${t.download}</a><a class="btn line" href="#add">${t.addLink}</a>${pauseButton(t, t.pauseOne, t.resumeOne)}</div>
+    <div class="row">${html}${t.download}</a>${soundButton(t)}<a class="btn line" href="#add">${t.addLink}</a>${pauseButton(t, t.pauseOne, t.resumeOne)}</div>
   </div>
 </div>
 <main id="content">
   <section class="about">
     <div><h2>${t.what}</h2><p>${c.about}</p></div>
     <div><h2>${t.reacts}</h2>
-      <dl><dt>${t.move}</dt><dd>${c.move}</dd><dt>${t.tap}</dt><dd>${c.tap}</dd><dt>${t.idle}</dt><dd>${c.idle}</dd></dl></div>
+      <dl><dt>${t.move}</dt><dd>${c.move}</dd><dt>${t.tap}</dt><dd>${c.tap}</dd><dt>${t.idle}</dt><dd>${c.idle}</dd><dt>${t.sound}</dt><dd>${c.sound}</dd></dl></div>
   </section>
   <section class="tune">
     <h2>${t.colours}</h2>

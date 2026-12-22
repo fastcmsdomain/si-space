@@ -22,14 +22,18 @@ python3 -m http.server 8000 -d docs         # podgląd: http://localhost:8000
 | --- | --- |
 | `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit` |
 | `data-colors` | kolory po przecinku, np. `#ff00ff,#38c6ff` |
+| `data-sound` | pokazuje przycisk dźwięku (dźwięk zawsze startuje wyłączony) |
+| `data-space` | `off` wyłącza galaktykę w tle |
 | `data-bg` | kolor tła albo `transparent` (na ciemną stronę) |
 
-Z kodu: `SiViz.storm.mount(element, { colors, bg })` zwraca `{ set, pause, play, destroy }`.
+Z kodu: `SiViz.storm.mount(element, { colors, bg })` zwraca `{ sound, set, pause, play, destroy }`.
 
 ## Struktura
 
 - `src/core.js`: płótno, poświata, mysz i dotyk, zatrzymywanie poza ekranem, `prefers-reduced-motion`
-- `src/viz/*.js`: po jednym pliku na wizualizację (`init`, `tap`, `frame`)
+- `src/sound.js`: synteza dźwięku (Web Audio), bez plików audio
+- `src/space.js`: mgławice, galaktyka i gwiazdy w tle
+- `src/viz/*.js`: po jednym pliku na wizualizację (`init`, `tap`, `frame`, `sound`, `galaxy`)
 - `src/site/content.mjs`: wszystkie teksty PL i EN oraz kolejność kart
 - `src/site/`: style i skrypt strony
 - `docs/`: wynik budowania, nie edytować ręcznie

@@ -2,6 +2,25 @@
 var VIZ = {
   colors: ['#5B1BFF', '#C41BFF', '#FF2BC2', '#FF9AE8'],
   bg: '#0d0221',
+  galaxy: function (S) { return [S.W * 0.5, S.H * 0.42, Math.max(S.W, S.H) * 0.8, 0.85]; },
+
+  // Crystal: a dreamy major-seventh pad, a scatter of splinters on impact, then a swell as the shards come home.
+  sound: {
+    drone: { notes: [92.5, 138.6, 174.6, 220, 349.2], cut: 260, open: 7, gain: 0.2 },
+    tap: function (A, S, pan) {
+      A.noise({ filter: 'highpass', cut: 5200, cutTo: 2200, attack: 0.001, decay: 0.3, gain: 0.4, pan: pan, hall: 0.8 });
+      A.tone(120, { to: 46, decay: 0.7, gain: 0.5, hall: 0.4 });
+      for (var i = 0; i < 12; i++) A.tone(rand(1500, 5200), { fm: 0.7, ratio: 2.76, decay: rand(0.25, 1.3), gain: rand(0.03, 0.1), wait: Math.pow(Math.random(), 2) * 0.55, pan: rand(-0.9, 0.9), hall: 0.9, echo: 0.2 });
+      [277.2, 349.2, 440, 554.4].forEach(function (hz) { A.tone(hz, { type: 'triangle', attack: 1.15, decay: 1.3, gain: 0.09, pan: rand(-0.5, 0.5), hall: 1 }); });
+    },
+    live: function (A, S) {
+      A.shape(0.2 + S.energy * 0.75);
+      if (S.every(64)) {
+        var chimes = [554.4, 698.5, 880, 1108.7, 1396.9, 1760, 2217.5, 2793.8];
+        A.tone(chimes[clamp(Math.round((1 - S.p.y / S.H) * 7 + rand(-1, 1)), 0, 7)], { fm: 0.5, ratio: 2.76, decay: rand(0.5, 1.2), gain: 0.07 + S.energy * 0.06, pan: S.pan(S.p.x), hall: 1, echo: 0.3 });
+      }
+    }
+  },
 
   init: function (S) {
     var cell = S.preview ? 52 : clamp(S.W / 17, 56, 96), row = cell * 0.86;

@@ -18,14 +18,14 @@
   <div class="stage-text">
     <h1>Burza</h1>
     <p>Pioruny przeskakują do kursora, a dotknięcie sprowadza uderzenie z nieba.</p>
-    <div class="row"><a class="btn" href="../download/si-storm.html" download="si-storm.html" data-html>Pobierz</a><a class="btn line" href="#add">Jak dodać do strony</a><button class="btn line" type="button" id="pause" data-pause="Zatrzymaj" data-resume="Wznów">Zatrzymaj</button></div>
+    <div class="row"><a class="btn" href="../download/si-storm.html" download="si-storm.html" data-html>Pobierz</a><button class="btn line" type="button" id="sound" aria-pressed="false" data-on="Wyłącz dźwięk" data-off="Włącz dźwięk">Włącz dźwięk</button><a class="btn line" href="#add">Jak dodać do strony</a><button class="btn line" type="button" id="pause" data-pause="Zatrzymaj" data-resume="Wznów">Zatrzymaj</button></div>
   </div>
 </div>
 <main id="content">
   <section class="about">
     <div><h2>Co to jest</h2><p>Pole małych przewodników czeka na ładunek. Najbliższe z nich wysyłają w stronę kursora trzaskające łuki elektryczne, a część łuków przeskakuje dalej, do sąsiadów. Dobrze wygląda za krótkim, mocnym nagłówkiem.</p></div>
     <div><h2>Jak reaguje</h2>
-      <dl><dt>Ruch myszy lub palca</dt><dd>Wyładowania podążają za kursorem i zapalają punkty wokół niego.</dd><dt>Kliknięcie lub dotknięcie</dt><dd>Piorun uderza w kliknięte miejsce, sypie iskrami i wysyła falę światła.</dd><dt>Gdy nikt nie dotyka</dt><dd>Łuki wędrują same, a co kilka sekund uderza piorun.</dd></dl></div>
+      <dl><dt>Ruch myszy lub palca</dt><dd>Wyładowania podążają za kursorem i zapalają punkty wokół niego.</dd><dt>Kliknięcie lub dotknięcie</dt><dd>Piorun uderza w kliknięte miejsce, sypie iskrami i wysyła falę światła.</dd><dt>Gdy nikt nie dotyka</dt><dd>Łuki wędrują same, a co kilka sekund uderza piorun.</dd><dt>Dźwięk</dt><dd>Ruch wywołuje trzaski i podnosi wiatr. Kliknięcie to huk i grzmot, który odtacza się w dal.</dd></dl></div>
   </section>
   <section class="tune">
     <h2>Dopasuj kolory</h2>
@@ -43,14 +43,14 @@
     <ol class="steps">
       <li>Pobierz skrypt i wgraj go na swój serwer.<br><a class="btn" href="../download/si-storm.js" download="si-storm.js">Pobierz skrypt JS</a></li>
       <li>Wklej ten kod tam, gdzie ma być animacja. Popraw ścieżkę do pliku, jeśli leży w innym folderze.
-        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;storm&quot; style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
+        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;storm&quot; data-sound style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
 &lt;script src=&quot;si-storm.js&quot;&gt;&lt;/script&gt;</code></pre><button type="button" data-copy="snippet" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div></li>
-      <li>Ustaw wysokość elementu. Animacja sama wypełni całe miejsce.</li>
+      <li>Ustaw wysokość elementu. Animacja sama wypełni całe miejsce. Jeśli nie chcesz przycisku dźwięku, usuń z kodu data-sound.</li>
     </ol>
     <div class="frame"><p>Twój kreator stron nie przyjmuje skryptów? Pobierz stronę HTML, wgraj ją na serwer i osadź w ramce:</p>
       <div class="code"><pre tabindex="0"><code id="frame">&lt;iframe src=&quot;si-storm.html&quot; title=&quot;Burza&quot; style=&quot;width:100%;height:100vh;border:0&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="frame" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div>
       <a class="btn line" href="../download/si-storm.html" download="si-storm.html" data-html>Pobierz stronę HTML</a></div>
-    <p class="notes">Animacja zatrzymuje się, gdy nie widać jej na ekranie. U osób, które w systemie ograniczyły ruch, pokazuje nieruchomy obraz i porusza się tylko w odpowiedzi na dotyk. Tekst i przyciski możesz umieścić nad animacją, nadal będą działać.</p>
+    <p class="notes">Dźwięk jest zawsze wyłączony, dopóki odwiedzający sam go nie włączy. Animacja zatrzymuje się, gdy nie widać jej na ekranie. U osób, które w systemie ograniczyły ruch, pokazuje nieruchomy obraz i porusza się tylko w odpowiedzi na dotyk. Tekst i przyciski możesz umieścić nad animacją, nadal będą działać.</p>
   </section>
   <section class="others">
     <h2>Zobacz pozostałe</h2>

@@ -1,5 +1,5 @@
 /* SI Space core: canvas, glow, pointer and lifecycle shared by every visualisation.
-   scripts/build.mjs wraps this file and one file from src/viz/ into a single
+   scripts/build.mjs wraps this file, sound.js, space.js and one file from src/viz/ into a single
    self-contained script, so nothing here may rely on anything outside it. */
 
 var TAU = Math.PI * 2;
@@ -63,7 +63,7 @@ function mount(host, options) {
   host.style.overflow = 'hidden';
   host.insertBefore(canvas, host.firstChild);
 
-  var colors = [], bg = null, quality = 1;
+  var colors = [], bg = null, quality = 1, space = null, wantSpace = (options.space || data.space) !== 'off';
 
   var S = {
     g: g, W: 0, H: 0, t: 0, preview: preview, calm: reduce.matches,
@@ -79,6 +79,14 @@ function mount(host, options) {
       var c = S.rgb(t), w = white || 0;
       return 'rgba(' + (mix(c[0], 255, w) | 0) + ',' + (mix(c[1], 255, w) | 0) + ',' + (mix(c[2], 255, w) | 0) + ',' + clamp(alpha, 0, 1).toFixed(3) + ')';
     },
+    pan: function (x) { return (x / S.W * 2 - 1) * 0.8; },
+    snd: null, energy: 0,
+    /* True once for every px of distance the visitor's pointer has covered: notes follow the hand, not a timer. */
+    every: function (px) {
+      if (S.p.auto || (S.path || 0) < px) return false;
+      S.path = 0;
+      return true;
+    },
     /* Lightning: a wide coloured stroke with a thin white-hot core. */
     bolt: function (pts, tone, alpha, width) {
       g.lineJoin = 'round'; g.lineCap = 'round';
@@ -91,6 +99,7 @@ function mount(host, options) {
   function setColors(list) {
     var ok = (typeof list === 'string' ? list.split(',') : list || []).map(parseHex).filter(Boolean);
     colors = ok.length ? ok : VIZ.colors.map(parseHex);
+    if (space) space.paint();
   }
   setColors(options.colors || data.colors);
   bg = options.bg || data.bg || VIZ.bg;
@@ -111,16 +120,19 @@ function mount(host, options) {
       S.W = W; S.H = H;
       S.p.x = S.p.tx = W / 2; S.p.y = S.p.ty = H / 2;
       VIZ.init(S);
+      if (wantSpace && !space) space = makeSpace(S, S.col);
     }
     still();
   }
 
   /* ---- draw ---- */
-  function compose() {
+  function compose(dt) {
     var w = canvas.width, h = canvas.height;
     out.globalCompositeOperation = 'source-over';
     out.clearRect(0, 0, w, h);
-    if (bg !== 'transparent') { out.fillStyle = bg; out.fillRect(0, 0, w, h); }
+    if (bg !== 'transparent') { out.fillStyle = bg; out.fillRect(0, 0, w, h); if (space) space.draw(out, dt || 0, w / S.W); }
+    out.globalAlpha = 1;
+    out.globalCompositeOperation = 'source-over';
     out.drawImage(layer, 0, 0);
     var src = layer;
     blur.forEach(function (b) {
@@ -141,6 +153,11 @@ function mount(host, options) {
 
   var autoSeed = rand(0, 100), nextAuto = 1.2;
 
+  function hit(x, y) {
+    VIZ.tap(S, x, y);
+    if (S.snd && !S.p.auto) VIZ.sound.tap(S.snd, S, S.pan(x));
+  }
+
   function advance(dt) {
     var p = S.p;
     S.t += dt;
@@ -150,7 +167,7 @@ function mount(host, options) {
       p.tx = S.W * (0.5 + 0.34 * Math.sin(a)); p.ty = S.H * (0.5 + 0.28 * Math.sin(a * 1.7 + 1));
       if (S.t > nextAuto) {
         nextAuto = S.t + rand(3.5, 6);
-        VIZ.tap(S, p.x, p.y);
+        hit(p.x, p.y);
       }
     }
     var ox = p.x, oy = p.y, k = 1 - Math.exp(-dt * (p.auto ? 3 : 16));
@@ -159,6 +176,14 @@ function mount(host, options) {
     p.power += ((p.auto ? 0.6 : 1) - p.power) * (1 - Math.exp(-dt * 5));
     g.globalCompositeOperation = 'source-over';
     g.globalAlpha = 1;
+    if (S.snd) {
+      // The visitor plays the sound: speed swells it, movement triggers notes. Untouched, only a faint hum is left.
+      var speed = p.auto ? 0 : Math.min(1, Math.hypot(p.vx, p.vy) / 1200);
+      S.energy = (S.energy || 0) + (speed - (S.energy || 0)) * (1 - Math.exp(-dt * (speed > (S.energy || 0) ? 14 : 2.5)));
+      S.snd.swell(0.22 + S.energy * 1.2);
+      if (!p.auto) S.path = (S.path || 0) + Math.hypot(p.x - ox, p.y - oy);
+      VIZ.sound.live(S.snd, S, dt);
+    }
     VIZ.frame(S, dt);
   }
 
@@ -169,8 +194,9 @@ function mount(host, options) {
     raf = 0;
     var gap = (now - last) / 1000;
     last = now;
-    advance(clamp(gap, 0.001, 0.034));
-    compose();
+    var dt = clamp(gap, 0.001, 0.034);
+    advance(dt);
+    compose(dt);
     // Slow device: drop the resolution once or twice rather than the frame rate.
     if (gap < 0.25) { frames++; if (gap > 0.026) slow++; }
     if (frames >= 90) {
@@ -180,12 +206,50 @@ function mount(host, options) {
     play();
   }
   function play() {
+    hear();
     var go = seen && !paused && !document.hidden && S.W && (!S.calm || performance.now() < burst);
     if (go && !raf) {
       if (performance.now() - last > 100) last = performance.now() - 16;
       raf = requestAnimationFrame(tick);
     } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
+  /* ---- sound: only for what is on screen; on a card, only while the pointer is over it ---- */
+  var wasLoud = null, button = null;
+  function hear() {
+    if (!S.snd) return;
+    var loud = seen && !paused && !document.hidden && !(preview && S.p.auto);
+    if (loud !== wasLoud) { wasLoud = loud; S.snd.volume(loud ? 1 : 0); }
+  }
+  function sound(on) {
+    if (on && !S.snd) { S.snd = makeSound(VIZ.sound); wasLoud = null; hear(); }
+    else if (!on && S.snd) { S.snd.stop(); S.snd = null; }
+    if (button) {
+      button.setAttribute('aria-pressed', String(!!S.snd));
+      button.style.opacity = S.snd ? '1' : '0.7';
+      button.firstChild.lastChild.style.display = S.snd ? '' : 'none';
+    }
+    return !!S.snd;
+  }
+  // Browsers allow sound only after a click, so an embedded visualisation with data-sound brings its own button.
+  if (options.sound || data.sound !== undefined) {
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '22'); svg.setAttribute('height', '22'); svg.setAttribute('aria-hidden', 'true');
+    ['M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z', 'M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'].forEach(function (d) {
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d); path.setAttribute('fill', 'none'); path.setAttribute('stroke', 'currentColor');
+      path.setAttribute('stroke-width', '1.8'); path.setAttribute('stroke-linecap', 'round'); path.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(path);
+    });
+    button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', data.sound || (/^pl/i.test(document.documentElement.lang) ? 'Dźwięk' : 'Sound'));
+    button.style.cssText = 'position:absolute;right:16px;bottom:16px;z-index:2;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(5,4,16,.6);color:#fff;cursor:pointer';
+    button.appendChild(svg);
+    button.addEventListener('click', function () { sound(!S.snd); });
+    host.appendChild(button);
+    sound(false);
+  }
+
   function still() {
     // A composed frame for visitors who prefer reduced motion, and for a resize while paused.
     if (!S.W || raf || !(S.calm || paused)) return;
@@ -202,14 +266,14 @@ function mount(host, options) {
   }
   function release(ms) {
     clearTimeout(leave);
-    leave = setTimeout(function () { S.p.auto = true; }, ms);
+    leave = setTimeout(function () { S.p.auto = true; hear(); }, ms);
   }
   function move(x, y) {
     if (!seen) return;
     var q = at(x, y), p = S.p;
     if (!q) { if (!p.auto) release(250); return; }
     clearTimeout(leave);
-    if (p.auto) { p.x = q.x; p.y = q.y; p.auto = false; }
+    if (p.auto) { p.x = q.x; p.y = q.y; p.auto = false; hear(); }
     p.tx = q.x; p.ty = q.y;
     if (S.calm) wake();
   }
@@ -218,7 +282,7 @@ function mount(host, options) {
     var q = at(x, y);
     if (!q) return;
     move(x, y);
-    VIZ.tap(S, q.x, q.y);
+    hit(q.x, q.y);
   }
   // Touch has its own passive listeners: they keep reporting while the page scrolls, pointer events do not.
   var listeners = [
@@ -242,6 +306,7 @@ function mount(host, options) {
   io.observe(host);
 
   var api = {
+    sound: sound,
     pause: function () { paused = true; play(); },
     play: function () { paused = false; play(); },
     set: function (o) {
@@ -250,7 +315,8 @@ function mount(host, options) {
       if (!raf) { advance(0.016); compose(); }
     },
     destroy: function () {
-      paused = true; play();
+      paused = true; play(); sound(false);
+      if (button) button.remove();
       clearTimeout(leave);
       ro.disconnect(); io.disconnect();
       if (reduce.removeEventListener) reduce.removeEventListener('change', onReduce);

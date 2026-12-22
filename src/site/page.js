@@ -1,4 +1,4 @@
-/* Page controls: pause, colours, copying the code and downloading it with the visitor's colours. */
+/* Page controls: sound, pause, colours, copying the code and downloading it with the visitor's colours. */
 (function () {
   var all = Array.prototype.slice.call(document.querySelectorAll('[data-si-viz]'));
 
@@ -8,6 +8,14 @@
     pause.dataset.stopped = stopped ? '1' : '';
     pause.textContent = stopped ? pause.dataset.resume : pause.dataset.pause;
     all.forEach(function (el) { if (el.__siViz) el.__siViz[stopped ? 'pause' : 'play'](); });
+  });
+
+  var sound = document.getElementById('sound');
+  if (sound) sound.addEventListener('click', function () {
+    var on = sound.getAttribute('aria-pressed') !== 'true';
+    all.forEach(function (el) { if (el.__siViz) el.__siViz.sound(on); });
+    sound.setAttribute('aria-pressed', String(on));
+    sound.textContent = on ? sound.dataset.on : sound.dataset.off;
   });
 
   document.querySelectorAll('[data-copy]').forEach(function (b) {

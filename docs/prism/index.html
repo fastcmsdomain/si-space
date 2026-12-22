@@ -18,14 +18,14 @@
   <div class="stage-text">
     <h1>Pryzmat</h1>
     <p>Tafla z trójkątów ugina się pod kursorem i rozpryskuje po kliknięciu.</p>
-    <div class="row"><a class="btn" href="../download/si-prism.html" download="si-prism.html" data-html>Pobierz</a><a class="btn line" href="#add">Jak dodać do strony</a><button class="btn line" type="button" id="pause" data-pause="Zatrzymaj" data-resume="Wznów">Zatrzymaj</button></div>
+    <div class="row"><a class="btn" href="../download/si-prism.html" download="si-prism.html" data-html>Pobierz</a><button class="btn line" type="button" id="sound" aria-pressed="false" data-on="Wyłącz dźwięk" data-off="Włącz dźwięk">Włącz dźwięk</button><a class="btn line" href="#add">Jak dodać do strony</a><button class="btn line" type="button" id="pause" data-pause="Zatrzymaj" data-resume="Wznów">Zatrzymaj</button></div>
   </div>
 </div>
 <main id="content">
   <section class="about">
     <div><h2>Co to jest</h2><p>Sieć trójkątów zawieszona na sprężynach. Światło przesuwa się po niej powoli, a każda ścianka łapie je pod innym kątem. Po rozbiciu odłamki wracają na swoje miejsca. Pasuje do mody, muzyki i premier produktów.</p></div>
     <div><h2>Jak reaguje</h2>
-      <dl><dt>Ruch myszy lub palca</dt><dd>Tafla rozstępuje się przed kursorem, a między wierzchołkami strzelają łuki.</dd><dt>Kliknięcie lub dotknięcie</dt><dd>Trójkąty rozlatują się na boki, obracają i wracają na miejsce.</dd><dt>Gdy nikt nie dotyka</dt><dd>Światło płynie po tafli, która co jakiś czas pęka i składa się na nowo.</dd></dl></div>
+      <dl><dt>Ruch myszy lub palca</dt><dd>Tafla rozstępuje się przed kursorem, a między wierzchołkami strzelają łuki.</dd><dt>Kliknięcie lub dotknięcie</dt><dd>Trójkąty rozlatują się na boki, obracają i wracają na miejsce.</dd><dt>Gdy nikt nie dotyka</dt><dd>Światło płynie po tafli, która co jakiś czas pęka i składa się na nowo.</dd><dt>Dźwięk</dt><dd>Ruch potrąca kryształowe dzwonki. Kliknięcie to brzęk pękającego szkła i narastający akord, gdy odłamki wracają.</dd></dl></div>
   </section>
   <section class="tune">
     <h2>Dopasuj kolory</h2>
@@ -44,14 +44,14 @@
     <ol class="steps">
       <li>Pobierz skrypt i wgraj go na swój serwer.<br><a class="btn" href="../download/si-prism.js" download="si-prism.js">Pobierz skrypt JS</a></li>
       <li>Wklej ten kod tam, gdzie ma być animacja. Popraw ścieżkę do pliku, jeśli leży w innym folderze.
-        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;prism&quot; style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
+        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;prism&quot; data-sound style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
 &lt;script src=&quot;si-prism.js&quot;&gt;&lt;/script&gt;</code></pre><button type="button" data-copy="snippet" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div></li>
-      <li>Ustaw wysokość elementu. Animacja sama wypełni całe miejsce.</li>
+      <li>Ustaw wysokość elementu. Animacja sama wypełni całe miejsce. Jeśli nie chcesz przycisku dźwięku, usuń z kodu data-sound.</li>
     </ol>
     <div class="frame"><p>Twój kreator stron nie przyjmuje skryptów? Pobierz stronę HTML, wgraj ją na serwer i osadź w ramce:</p>
       <div class="code"><pre tabindex="0"><code id="frame">&lt;iframe src=&quot;si-prism.html&quot; title=&quot;Pryzmat&quot; style=&quot;width:100%;height:100vh;border:0&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="frame" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div>
       <a class="btn line" href="../download/si-prism.html" download="si-prism.html" data-html>Pobierz stronę HTML</a></div>
-    <p class="notes">Animacja zatrzymuje się, gdy nie widać jej na ekranie. U osób, które w systemie ograniczyły ruch, pokazuje nieruchomy obraz i porusza się tylko w odpowiedzi na dotyk. Tekst i przyciski możesz umieścić nad animacją, nadal będą działać.</p>
+    <p class="notes">Dźwięk jest zawsze wyłączony, dopóki odwiedzający sam go nie włączy. Animacja zatrzymuje się, gdy nie widać jej na ekranie. U osób, które w systemie ograniczyły ruch, pokazuje nieruchomy obraz i porusza się tylko w odpowiedzi na dotyk. Tekst i przyciski możesz umieścić nad animacją, nadal będą działać.</p>
   </section>
   <section class="others">
     <h2>Zobacz pozostałe</h2>

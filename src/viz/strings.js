@@ -1,7 +1,29 @@
 /* Strings: a harp of light. Cross a string and it rings; two loud neighbours throw a spark between them. */
+function pluckTone(snd, hz, v, pan, bright) {
+  snd.tone(hz, { type: 'sawtooth', cut: Math.min(12000, hz * bright), cutTo: hz * 1.1, attack: 0.003, decay: 2.1 - hz / 1400, gain: 0.2 * v, pan: pan, hall: 0.6, echo: 0.22 });
+  snd.tone(hz * 2.003, { attack: 0.002, decay: 0.9, gain: 0.07 * v, pan: pan, hall: 0.9 });
+}
+
 var VIZ = {
   colors: ['#FF2E63', '#FF8A1F', '#FFE93B', '#2BFFB1', '#22B8FF', '#A24BFF'],
   bg: '#0b0716',
+  galaxy: function (S) { return [S.W * 0.5, S.H * 0.3, Math.max(S.W, S.H) * 0.66, 0.75]; },
+
+  // A real instrument: every string has its own note, low on the left, high on the right, in one Lydian-flavoured scale.
+  scale: [0, 2, 4, 7, 9, 11],
+  note: function (S, s, y, force) {
+    if (!S.snd || S.p.auto || S.t - (s.rang || -1) < 0.09) return;
+    s.rang = S.t;
+    var n = Math.round(s.k * 23), hz = 87.3 * Math.pow(2, (Math.floor(n / 6) * 12 + VIZ.scale[n % 6]) / 12), v = clamp(Math.abs(force), 0.15, 1);
+    var pan = (s.k * 2 - 1) * 0.8;
+    // Plucked near the end a string sounds thin, in the middle round.
+    pluckTone(S.snd, hz, v, pan, mix(5.5, 13, Math.abs(y / S.H - 0.5) * 2));
+  },
+  sound: {
+    drone: { notes: [43.7, 65.4, 87.3, 130.8, 164.8], type: 'triangle', cut: 190, open: 5, gain: 0.3 },
+    tap: function (A) { A.tone(87.3, { to: 43.6, decay: 1.6, gain: 0.45, hall: 0.6 }); },
+    live: function (A, S) { A.shape(0.2 + S.energy * 0.6); }
+  },
 
   init: function (S) {
     var n = Math.round(clamp(S.W / (S.preview ? 17 : 30), 15, 52));
@@ -19,6 +41,7 @@ var VIZ = {
     // Where a string is touched decides its overtones, as on a real one.
     for (var m = 0; m < 4; m++) s.modes[m] = clamp(s.modes[m] + force * Math.sin((m + 1) * Math.PI * u) / (m + 1), -1.2, 1.2);
     s.loud = Math.min(1, s.loud + Math.abs(force));
+    VIZ.note(S, s, y, force);
   },
 
   tap: function (S, x, y) { S.waves.push({ x: x, y: y, age: 0, done: {} }); },

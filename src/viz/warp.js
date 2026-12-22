@@ -2,6 +2,27 @@
 var VIZ = {
   colors: ['#FF1F4B', '#FF5A1F', '#FFB01F'],
   bg: '#170308',
+  haze: 0.8,
+  galaxy: function (S) { return [S.vx, S.vy, Math.max(S.W, S.H) * 0.7, 0.8]; },
+
+  // An engine whose pitch and brightness are tied to the real speed of the flight; a tap is a riser, a boom and a fly-by.
+  sound: {
+    drone: { notes: [41.2, 61.7, 82.4], cut: 120, open: 16, gain: 0.3, q: 4, wind: 0.07 },
+    tap: function (A, S, pan) {
+      A.tone(48, { to: 190, type: 'sawtooth', cut: 200, cutTo: 3800, attack: 0.5, decay: 1.4, gain: 0.2, q: 5, pan: pan * 0.4, hall: 0.6 });
+      A.tone(110, { to: 27, decay: 1.8, glide: 0.5, gain: 0.8, hall: 0.4 });
+      A.noise({ filter: 'bandpass', cut: 260, cutTo: 5200, q: 1.6, attack: 0.45, decay: 0.8, gain: 0.6, pan: -0.7, hall: 0.6 });
+      A.noise({ filter: 'bandpass', cut: 4200, cutTo: 160, q: 1.6, attack: 0.1, decay: 2.2, gain: 0.5, wait: 0.75, pan: 0.7, hall: 0.8 });
+    },
+    live: function (A, S, dt) {
+      var rush = S.p.auto ? 0 : clamp((S.speed - 0.13) / 0.6, 0, 1);
+      A.shape(0.1 + rush * 0.7 + S.energy * 0.45, 1 + rush * 0.75 + S.energy * 0.3);
+      if (S.every(240) || Math.random() < dt * rush * 7) {
+        // Steering throws the gates past on the side you came from.
+        A.noise({ filter: 'bandpass', cut: rand(500, 1100), cutTo: 180, q: 2.5, attack: 0.07, decay: 0.4, gain: 0.25 + rush * 0.2, pan: S.p.vx > 0 ? -0.8 : 0.8, hall: 0.5 });
+      }
+    }
+  },
 
   init: function (S) {
     var i;

@@ -23,6 +23,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid transparent;background:var(--text);color:var(--ink);font:600 1rem/1.2 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;transition:box-shadow .2s,border-color .2s}
 .btn:hover{box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--glow),0 0 34px var(--glow)}
 .btn.line{background:color-mix(in srgb,var(--ink) 72%,transparent);color:var(--text);border-color:color-mix(in srgb,var(--text) 45%,transparent)}
+.btn[aria-pressed=true]{border-color:var(--glow);box-shadow:0 0 24px color-mix(in srgb,var(--glow) 55%,transparent)}
 .btn.line:hover{box-shadow:none;border-color:var(--glow)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 

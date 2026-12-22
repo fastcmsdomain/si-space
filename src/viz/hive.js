@@ -2,6 +2,26 @@
 var VIZ = {
   colors: ['#00B86B', '#5CFF3B', '#E9FF3D'],
   bg: '#02120c',
+  haze: 0.7,
+  galaxy: function (S) { return [S.W * 0.24, S.H * 0.3, Math.max(S.W, S.H) * 0.56, 0.6]; },
+
+  // A machine thinking: glassy notes on a pentatonic scale, one for each cell you cross, and a rising run when a wave is sent.
+  scale: [220, 261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3, 784, 880, 1046.5],
+  sound: {
+    drone: { notes: [55, 82.4, 110, 164.8], type: 'square', cut: 110, open: 7, gain: 0.17, q: 5 },
+    tap: function (A, S, pan) {
+      A.tone(70, { to: 38, decay: 0.9, gain: 0.6, hall: 0.4 });
+      for (var i = 0; i < 8; i++) A.tone(VIZ.scale[i + 3], { fm: 1.4, ratio: 2, decay: 0.5 + i * 0.06, gain: 0.13, wait: i * 0.062, pan: pan + (i % 2 ? 0.1 : -0.1) * i, hall: 0.7, echo: 0.45 });
+    },
+    live: function (A, S) {
+      A.shape(0.15 + S.energy * 0.75);
+      // Every new cell under the pointer plays its own note: up is higher, left and right move it in space.
+      if (S.every(S.R * 1.5)) {
+        var n = clamp(Math.round((1 - S.p.y / S.H) * 11), 0, 11);
+        A.tone(VIZ.scale[n] * (Math.random() < 0.2 ? 2 : 1), { fm: 2.2, ratio: 1.41, decay: rand(0.12, 0.3), gain: 0.1 + S.energy * 0.09, pan: S.pan(S.p.x), hall: 0.5, echo: 0.35 });
+      }
+    }
+  },
 
   init: function (S) {
     var R = S.preview ? 25 : clamp(S.W / 30, 27, 44);

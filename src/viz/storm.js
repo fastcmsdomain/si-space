@@ -2,6 +2,24 @@
 var VIZ = {
   colors: ['#2F5BFF', '#38C6FF', '#A6F6FF'],
   bg: '#03071c',
+  galaxy: function (S) { return [S.W * 0.74, S.H * 0.34, Math.max(S.W, S.H) * 0.62, 0.7]; },
+
+  // Low D under a wind; static that follows the hand; a strike is a crack, a sub drop and thunder rolling away.
+  sound: {
+    drone: { notes: [36.7, 55, 73.4, 110.3], cut: 130, open: 5, gain: 0.34, wind: 0.05 },
+    tap: function (A, S, pan) {
+      A.noise({ filter: 'highpass', cut: 2400, cutTo: 700, attack: 0.002, decay: 0.16, gain: 0.55, pan: pan, hall: 0.7, echo: 0.25 });
+      A.tone(150, { to: 28, attack: 0.004, decay: 1.5, glide: 0.4, gain: 0.75, pan: pan * 0.4, hall: 0.35 });
+      A.noise({ cut: 900, cutTo: 55, attack: 0.05, decay: 3.4, gain: 0.8, q: 1.2, pan: pan * 0.5, hall: 0.9 });
+      A.noise({ cut: 300, cutTo: 60, attack: 0.35, decay: 2.6, gain: 0.6, wait: 0.55, pan: -pan, hall: 0.9 });
+    },
+    live: function (A, S, dt) {
+      A.shape(0.1 + S.energy * 0.8);
+      if (!S.p.auto && Math.random() < dt * (3 + S.energy * 45)) {
+        A.noise({ filter: 'bandpass', cut: rand(1800, 7500), q: rand(2, 9), attack: 0.001, decay: rand(0.012, 0.07), gain: rand(0.1, 0.42), pan: S.pan(S.p.x) + rand(-0.3, 0.3), hall: 0.35 });
+      }
+    }
+  },
 
   init: function (S) {
     var pitch = S.preview ? 34 : clamp(S.W / 26, 34, 54);
