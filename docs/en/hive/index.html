@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hive | SI Space</title>
+<meta name="description" content="Hexagonal columns rise under your finger while current runs along the comb.">
+<meta name="theme-color" content="#070512">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pl" href="../../hive/">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="one" style="--glow:#5CFF3B">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="../">SI Space</a><nav><a href="../#content">All visualisations</a><a href="../../hive/" lang="pl" hreflang="pl" aria-label="Polski">PL</a></nav></header>
+<div class="stage" style="--bg:#02120c">
+  <div class="viz" data-si-viz="hive"><noscript>This visualisation needs JavaScript turned on.</noscript></div>
+  <div class="stage-text">
+    <h1>Hive</h1>
+    <p>Hexagonal columns rise under your finger while current runs along the comb.</p>
+    <div class="row"><a class="btn" href="../../download/si-hive.html" download="si-hive.html" data-html>Download</a><button class="btn line" type="button" id="sound" aria-pressed="false" data-on="Turn sound off" data-off="Turn sound on">Turn sound on</button><a class="btn line" href="#add">How to add it</a><button class="btn line" type="button" id="pause" data-pause="Pause" data-resume="Resume">Pause</button></div>
+  </div>
+</div>
+<main id="content">
+  <section class="about">
+    <div><h2>What it is</h2><p>A flat honeycomb turns into a three-dimensional landscape wherever the cursor is. Pulses travel exactly along the cell edges, like tracks on a circuit board. It suits technology, data and energy.</p></div>
+    <div><h2>How it reacts</h2>
+      <dl><dt>Moving the mouse or a finger</dt><dd>Columns under the cursor grow and glow, then slowly sink behind it.</dd><dt>A click or a tap</dt><dd>A wave lifts ring after ring of columns and releases a burst of pulses.</dd><dt>When nobody touches it</dt><dd>The hill walks across the comb and new pulses keep appearing.</dd><dt>Sound</dt><dd>The cells you cross play glassy notes: higher on the screen means a higher note. A click plays a rising run.</dd></dl></div>
+  </section>
+  <section class="tune">
+    <h2>Match your colours</h2>
+    <p>Changes show at the top of this page and in the code below straight away. The HTML page you download will use your colours too.</p>
+    <form class="swatches" id="colours" autocomplete="off">
+      <label>Colour 1<input type="color" data-tone value="#00b86b"></label>
+      <label>Colour 2<input type="color" data-tone value="#5cff3b"></label>
+      <label>Colour 3<input type="color" data-tone value="#e9ff3d"></label>
+      <label>Background<input type="color" data-back value="#02120c"></label>
+      <button class="btn line" type="reset">Reset colours</button>
+    </form>
+  </section>
+  <section id="add">
+    <h2>Add it to your website</h2>
+    <ol class="steps">
+      <li>Download the script and upload it to your server.<br><a class="btn" href="../../download/si-hive.js" download="si-hive.js">Download JS script</a></li>
+      <li>Paste this code where the animation should appear. Change the file path if it sits in another folder.
+        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;hive&quot; data-sound style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;si-hive.js&quot;&gt;&lt;/script&gt;</code></pre><button type="button" data-copy="snippet" data-done="Copied" data-fail="Select the code and copy it by hand">Copy code</button></div></li>
+      <li>Set the height of the element. The animation fills all of it. If you do not want the sound button, remove data-sound from the code.</li>
+    </ol>
+    <div class="frame"><p>Does your site builder block scripts? Download the HTML page, upload it to your server and embed it in a frame:</p>
+      <div class="code"><pre tabindex="0"><code id="frame">&lt;iframe src=&quot;si-hive.html&quot; title=&quot;Hive&quot; style=&quot;width:100%;height:100vh;border:0&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="frame" data-done="Copied" data-fail="Select the code and copy it by hand">Copy code</button></div>
+      <a class="btn line" href="../../download/si-hive.html" download="si-hive.html" data-html>Download HTML page</a></div>
+    <p class="notes">Sound is always off until the visitor turns it on. The animation stops when it is off screen. For people who have reduced motion turned on, it shows a still picture and moves only in response to touch. You can place text and buttons over it and they will keep working.</p>
+  </section>
+  <section class="others">
+    <h2>See the others</h2>
+    <ul><li><a href="../storm/" style="--glow:#38C6FF">Storm</a></li><li><a href="../prism/" style="--glow:#C41BFF">Prism</a></li><li><a href="../strings/" style="--glow:#FF8A1F">Strings</a></li><li><a href="../warp/" style="--glow:#FF5A1F">Warp</a></li><li><a href="../orbit/" style="--glow:#1FFFE0">Orbit</a></li><li><a href="../medusa/" style="--glow:#FF5EA8">Medusa</a></li><li><a href="../horizon/" style="--glow:#8E5BFF">Horizon</a></li><li><a href="../plasma/" style="--glow:#4D6BFF">Plasma</a></li><li><a href="../flora/" style="--glow:#FF4D9D">Flora</a></li><li><a href="../tesseract/" style="--glow:#FFD500">Tesseract</a></li><li><a href="../tide/" style="--glow:#FF9BF5">Tide</a></li><li><a href="../metropolis/" style="--glow:#FF2FA0">Metropolis</a></li><li><a href="../cipher/" style="--glow:#7CC4FF">Cipher</a></li><li><a href="../kaleido/" style="--glow:#FFB52D">Kaleido</a></li><li><a href="../ink/" style="--glow:#1F6BFF">Ink</a></li><li><a href="../cranes/" style="--glow:#A32C8F">Cranes</a></li><li><a href="../marbles/" style="--glow:#FFB800">Marbles</a></li><li><a href="../rave/" style="--glow:#00C2FF">Rave</a></li><li><a href="../glitch/" style="--glow:#FFE800">Glitch</a></li><li><a href="../acid/" style="--glow:#FF4FC3">Acid</a></li><li><a href="../vinyl/" style="--glow:#FFC52E">Vinyl</a></li><li><a href="../riot/" style="--glow:#FFF6E5">Riot</a></li><li><a href="../collider/" style="--glow:#FF2B4E">Collider</a></li><li><a href="../coral/" style="--glow:#C2185B">Coral</a></li><li><a href="../arcade/" style="--glow:#FFD23D">Arcade</a></li><li><a href="../eyes/" style="--glow:#FFC145">Eyes</a></li><li><a href="../noodles/" style="--glow:#FF9F45">Noodles</a></li></ul>
+  </section>
+</main>
+<footer><a href="https://silabsdigital.com">Made by SI Labs Digital</a></footer>
+<script src="../../download/si-hive.js"></script>
+<script src="../../page.js"></script>
+</body>
+</html>

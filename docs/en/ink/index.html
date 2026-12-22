@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink | SI Space</title>
+<meta name="description" content="Fluorescent dye in dark water. Stir it with your finger.">
+<meta name="theme-color" content="#070512">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pl" href="../../ink/">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="one" style="--glow:#1F6BFF">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="../">SI Space</a><nav><a href="../#content">All visualisations</a><a href="../../ink/" lang="pl" hreflang="pl" aria-label="Polski">PL</a></nav></header>
+<div class="stage" style="--bg:#04040f">
+  <div class="viz" data-si-viz="ink"><noscript>This visualisation needs JavaScript turned on.</noscript></div>
+  <div class="stage-text">
+    <h1>Ink</h1>
+    <p>Fluorescent dye in dark water. Stir it with your finger.</p>
+    <div class="row"><a class="btn" href="../../download/si-ink.html" download="si-ink.html" data-html>Download</a><button class="btn line" type="button" id="sound" aria-pressed="false" data-on="Turn sound off" data-off="Turn sound on">Turn sound on</button><a class="btn line" href="#add">How to add it</a><button class="btn line" type="button" id="pause" data-pause="Pause" data-resume="Resume">Pause</button></div>
+  </div>
+</div>
+<main id="content">
+  <section class="about">
+    <div><h2>What it is</h2><p>This is a real fluid simulation: dyes mix, curl into whirls and shine like wet paint. It suits beauty, printing, art, drinks and brands that want a soft, luxurious background.</p></div>
+    <div><h2>How it reacts</h2>
+      <dl><dt>Moving the mouse or a finger</dt><dd>Your hand moves the water and leaves a trail of colour.</dd><dt>A click or a tap</dt><dd>A capsule of dye bursts and spreads in whirls.</dd><dt>When nobody touches it</dt><dd>Five springs slowly feed in colour.</dd><dt>Sound</dt><dd>Moving sounds like a finger on the rim of a glass. A click is a gulp of deep water and a cloud of breath.</dd></dl></div>
+  </section>
+  <section class="tune">
+    <h2>Match your colours</h2>
+    <p>Changes show at the top of this page and in the code below straight away. The HTML page you download will use your colours too.</p>
+    <form class="swatches" id="colours" autocomplete="off">
+      <label>Colour 1<input type="color" data-tone value="#00ffd1"></label>
+      <label>Colour 2<input type="color" data-tone value="#1f6bff"></label>
+      <label>Colour 3<input type="color" data-tone value="#c02bff"></label>
+      <label>Colour 4<input type="color" data-tone value="#ff2b8a"></label>
+      <label>Colour 5<input type="color" data-tone value="#ff9a3d"></label>
+      <label>Colour 6<input type="color" data-tone value="#00ffd1"></label>
+      <label>Background<input type="color" data-back value="#04040f"></label>
+      <button class="btn line" type="reset">Reset colours</button>
+    </form>
+  </section>
+  <section id="add">
+    <h2>Add it to your website</h2>
+    <ol class="steps">
+      <li>Download the script and upload it to your server.<br><a class="btn" href="../../download/si-ink.js" download="si-ink.js">Download JS script</a></li>
+      <li>Paste this code where the animation should appear. Change the file path if it sits in another folder.
+        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;ink&quot; data-sound style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;si-ink.js&quot;&gt;&lt;/script&gt;</code></pre><button type="button" data-copy="snippet" data-done="Copied" data-fail="Select the code and copy it by hand">Copy code</button></div></li>
+      <li>Set the height of the element. The animation fills all of it. If you do not want the sound button, remove data-sound from the code.</li>
+    </ol>
+    <div class="frame"><p>Does your site builder block scripts? Download the HTML page, upload it to your server and embed it in a frame:</p>
+      <div class="code"><pre tabindex="0"><code id="frame">&lt;iframe src=&quot;si-ink.html&quot; title=&quot;Ink&quot; style=&quot;width:100%;height:100vh;border:0&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="frame" data-done="Copied" data-fail="Select the code and copy it by hand">Copy code</button></div>
+      <a class="btn line" href="../../download/si-ink.html" download="si-ink.html" data-html>Download HTML page</a></div>
+    <p class="notes">Sound is always off until the visitor turns it on. The animation stops when it is off screen. For people who have reduced motion turned on, it shows a still picture and moves only in response to touch. You can place text and buttons over it and they will keep working.</p>
+  </section>
+  <section class="others">
+    <h2>See the others</h2>
+    <ul><li><a href="../storm/" style="--glow:#38C6FF">Storm</a></li><li><a href="../hive/" style="--glow:#5CFF3B">Hive</a></li><li><a href="../prism/" style="--glow:#C41BFF">Prism</a></li><li><a href="../strings/" style="--glow:#FF8A1F">Strings</a></li><li><a href="../warp/" style="--glow:#FF5A1F">Warp</a></li><li><a href="../orbit/" style="--glow:#1FFFE0">Orbit</a></li><li><a href="../medusa/" style="--glow:#FF5EA8">Medusa</a></li><li><a href="../horizon/" style="--glow:#8E5BFF">Horizon</a></li><li><a href="../plasma/" style="--glow:#4D6BFF">Plasma</a></li><li><a href="../flora/" style="--glow:#FF4D9D">Flora</a></li><li><a href="../tesseract/" style="--glow:#FFD500">Tesseract</a></li><li><a href="../tide/" style="--glow:#FF9BF5">Tide</a></li><li><a href="../metropolis/" style="--glow:#FF2FA0">Metropolis</a></li><li><a href="../cipher/" style="--glow:#7CC4FF">Cipher</a></li><li><a href="../kaleido/" style="--glow:#FFB52D">Kaleido</a></li><li><a href="../cranes/" style="--glow:#A32C8F">Cranes</a></li><li><a href="../marbles/" style="--glow:#FFB800">Marbles</a></li><li><a href="../rave/" style="--glow:#00C2FF">Rave</a></li><li><a href="../glitch/" style="--glow:#FFE800">Glitch</a></li><li><a href="../acid/" style="--glow:#FF4FC3">Acid</a></li><li><a href="../vinyl/" style="--glow:#FFC52E">Vinyl</a></li><li><a href="../riot/" style="--glow:#FFF6E5">Riot</a></li><li><a href="../collider/" style="--glow:#FF2B4E">Collider</a></li><li><a href="../coral/" style="--glow:#C2185B">Coral</a></li><li><a href="../arcade/" style="--glow:#FFD23D">Arcade</a></li><li><a href="../eyes/" style="--glow:#FFC145">Eyes</a></li><li><a href="../noodles/" style="--glow:#FF9F45">Noodles</a></li></ul>
+  </section>
+</main>
+<footer><a href="https://silabsdigital.com">Made by SI Labs Digital</a></footer>
+<script src="../../download/si-ink.js"></script>
+<script src="../../page.js"></script>
+</body>
+</html>

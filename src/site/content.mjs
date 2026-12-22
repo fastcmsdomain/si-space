@@ -1,0 +1,472 @@
+/* Every text on the site, in Polish and English. The order here is the order of the cards. */
+export const visuals = [
+  {
+    id: 'storm',
+    pl: {
+      name: 'Burza', line: 'Pioruny przeskakują do kursora, a dotknięcie sprowadza uderzenie z nieba.',
+      about: 'Pole małych przewodników czeka na ładunek. Najbliższe z nich wysyłają w stronę kursora trzaskające łuki elektryczne, a część łuków przeskakuje dalej, do sąsiadów. Dobrze wygląda za krótkim, mocnym nagłówkiem.',
+      move: 'Wyładowania podążają za kursorem i zapalają punkty wokół niego.', tap: 'Piorun uderza w kliknięte miejsce, sypie iskrami i wysyła falę światła.', idle: 'Łuki wędrują same, a co kilka sekund uderza piorun.',
+      sound: 'Ruch wywołuje trzaski i podnosi wiatr. Kliknięcie to huk i grzmot, który odtacza się w dal.'
+    },
+    en: {
+      name: 'Storm', line: 'Lightning jumps to the cursor, and a tap brings a strike down from the sky.',
+      about: 'A field of small conductors waits for a charge. The nearest ones send crackling arcs towards the cursor, and some of those arcs hop on to their neighbours. It works well behind a short, strong headline.',
+      move: 'The discharges follow the cursor and light the points around it.', tap: 'A bolt hits the spot you clicked, throws sparks and sends out a wave of light.', idle: 'The arcs wander on their own, and a bolt strikes every few seconds.',
+      sound: 'Moving sets off static and lifts the wind. A click is a crack with thunder rolling away.'
+    }
+  },
+  {
+    id: 'hive',
+    pl: {
+      name: 'Ul', line: 'Sześciokątne kolumny wyrastają pod palcem, a po krawędziach plastra biegnie prąd.',
+      about: 'Płaski plaster miodu zamienia się w trójwymiarowy krajobraz tam, gdzie jest kursor. Impulsy biegną dokładnie po krawędziach komórek, jak po ścieżkach układu scalonego. Pasuje do technologii, danych i energetyki.',
+      move: 'Kolumny pod kursorem rosną i świecą, a za nim powoli opadają.', tap: 'Fala podnosi kolejne kręgi kolumn i wypuszcza serię impulsów.', idle: 'Wzniesienie spaceruje po plastrze, a impulsy pojawiają się co chwilę.',
+      sound: 'Kolejne komórki pod kursorem grają szklane nuty: wyżej na ekranie to wyższy dźwięk. Kliknięcie gra wznoszącą się melodię.'
+    },
+    en: {
+      name: 'Hive', line: 'Hexagonal columns rise under your finger while current runs along the comb.',
+      about: 'A flat honeycomb turns into a three-dimensional landscape wherever the cursor is. Pulses travel exactly along the cell edges, like tracks on a circuit board. It suits technology, data and energy.',
+      move: 'Columns under the cursor grow and glow, then slowly sink behind it.', tap: 'A wave lifts ring after ring of columns and releases a burst of pulses.', idle: 'The hill walks across the comb and new pulses keep appearing.',
+      sound: 'The cells you cross play glassy notes: higher on the screen means a higher note. A click plays a rising run.'
+    }
+  },
+  {
+    id: 'prism',
+    pl: {
+      name: 'Pryzmat', line: 'Tafla z trójkątów ugina się pod kursorem i rozpryskuje po kliknięciu.',
+      about: 'Sieć trójkątów zawieszona na sprężynach. Światło przesuwa się po niej powoli, a każda ścianka łapie je pod innym kątem. Po rozbiciu odłamki wracają na swoje miejsca. Pasuje do mody, muzyki i premier produktów.',
+      move: 'Tafla rozstępuje się przed kursorem, a między wierzchołkami strzelają łuki.', tap: 'Trójkąty rozlatują się na boki, obracają i wracają na miejsce.', idle: 'Światło płynie po tafli, która co jakiś czas pęka i składa się na nowo.',
+      sound: 'Ruch potrąca kryształowe dzwonki. Kliknięcie to brzęk pękającego szkła i narastający akord, gdy odłamki wracają.'
+    },
+    en: {
+      name: 'Prism', line: 'A sheet of triangles bends under the cursor and shatters when you click.',
+      about: 'A mesh of triangles hung on springs. Light moves across it slowly, and each facet catches it at its own angle. After it breaks, the shards return to their places. It suits fashion, music and product launches.',
+      move: 'The sheet parts in front of the cursor and arcs fire between its corners.', tap: 'Triangles fly apart, spin and come back into place.', idle: 'Light flows over the sheet, which breaks and mends itself from time to time.',
+      sound: 'Moving brushes crystal chimes. A click is the ring of breaking glass and a chord that swells as the shards return.'
+    }
+  },
+  {
+    id: 'strings',
+    pl: {
+      name: 'Struny', line: 'Harfa ze światła. Przeciągnij po niej, a każda struna zadrży w swoim kolorze.',
+      about: 'Każda struna drga jak prawdziwa: miejsce szarpnięcia decyduje o kształcie fali, a drgania stopniowo cichną. Gdy dwie sąsiednie struny brzmią mocno, przeskakuje między nimi iskra. Pasuje do muzyki, wydarzeń i kultury.',
+      move: 'Kursor szarpie struny, które przecina. Im szybciej, tym mocniej.', tap: 'Drgania rozchodzą się od dotkniętego miejsca na całą harfę.', idle: 'Niewidzialna ręka przesuwa się po strunach tam i z powrotem.',
+      sound: 'Prawdziwy instrument: każda struna ma swoją nutę, niską po lewej i wysoką po prawej. Możesz na niej zagrać.'
+    },
+    en: {
+      name: 'Strings', line: 'A harp made of light. Drag across it and every string rings in its own colour.',
+      about: 'Each string moves like a real one: where you pluck it decides the shape of the wave, and the vibration slowly dies away. When two neighbours ring loudly, a spark jumps between them. It suits music, events and culture.',
+      move: 'The cursor plucks the strings it crosses. The faster it moves, the harder they ring.', tap: 'The vibration spreads from that spot across the whole harp.', idle: 'An invisible hand moves back and forth over the strings.',
+      sound: 'A real instrument: each string has its own note, low on the left and high on the right. You can play it.'
+    }
+  },
+  {
+    id: 'warp',
+    pl: {
+      name: 'Tunel', line: 'Lot przez rozżarzone bramy. Kursor steruje, a dotknięcie włącza dopalacz.',
+      about: 'Kwadratowe bramy wyłaniają się z rozgrzanego wnętrza i mijają widza, a po narożnikach tunelu biegną wyładowania. Daje mocne poczucie ruchu do przodu. Pasuje do gier, sportu, motoryzacji i startów kampanii.',
+      move: 'Koniec tunelu podąża za kursorem, a szybki ruch go obraca.', tap: 'Lot przyspiesza, iskry się wydłużają, wyładowań przybywa.', idle: 'Tunel skręca łagodnie i co jakiś czas przyspiesza.',
+      sound: 'Sterowanie podnosi ton silnika i wywołuje świst mijanych bram. Kliknięcie to narastający ryk dopalacza.'
+    },
+    en: {
+      name: 'Warp', line: 'A flight through glowing gates. The cursor steers and a tap fires the boost.',
+      about: 'Square gates emerge from a molten core and pass the viewer while discharges run along the corners of the tunnel. It gives a strong sense of moving forward. It suits games, sport, cars and campaign launches.',
+      move: 'The end of the tunnel follows the cursor, and a quick move spins it.', tap: 'The flight speeds up, the sparks stretch and the lightning multiplies.', idle: 'The tunnel turns gently and speeds up every so often.',
+      sound: 'Steering raises the engine and sends gates whooshing past. A click is the rising roar of the boost.'
+    }
+  },
+  {
+    id: 'orbit',
+    pl: {
+      name: 'Orbita', line: 'Planeta z punktów, którą można zakręcić. Dotknięcie wysyła wyładowania przez cały glob.',
+      about: 'Kula z setek świecących punktów, dwie orbity i wyładowania, które przeskakują nad powierzchnią najkrótszą drogą. Pasuje do firm działających międzynarodowo, sieci, logistyki i podróży.',
+      move: 'Ruch kursora obraca planetę, a jej powierzchnia unosi się w jego stronę.', tap: 'Od wybranego punktu rozchodzi się fala, a łuki lecą na drugą stronę globu.', idle: 'Planeta obraca się powoli i wymienia sygnały między punktami.',
+      sound: 'Kręcenie planetą stroi kosmiczny chór i wywołuje sygnały telemetrii. Kliknięcie to sonar z odległą odpowiedzią.'
+    },
+    en: {
+      name: 'Orbit', line: 'A planet of points you can spin. A tap sends discharges across the globe.',
+      about: 'A sphere of hundreds of glowing points, two orbits, and discharges that leap over the surface along the shortest route. It suits international companies, networks, logistics and travel.',
+      move: 'Moving the cursor spins the planet, and its surface rises towards it.', tap: 'A wave spreads from the chosen point and arcs fly to the far side.', idle: 'The planet turns slowly and trades signals between its points.',
+      sound: 'Spinning the planet tunes a cosmic choir and triggers telemetry bleeps. A click is a sonar ping with a distant reply.'
+    }
+  },
+  {
+    id: 'medusa',
+    pl: {
+      name: 'Meduza', line: 'Elektryczna meduza ze światła płynie za Tobą, a dotknięta wypuszcza młode.',
+      about: 'Żywe stworzenie z obcego oceanu. Płynie skurczami, jak prawdziwa meduza, a jej parzydełka ciągną się w prądzie i strzelają iskrami. Wokół unosi się plankton, który zapala się od ruchu. Pasuje do wellness, kosmetyków, nauki i muzyki.',
+      move: 'Meduza płynie za kursorem, a parzydełka wyciągają się w jego stronę.', tap: 'Stworzenie rusza zrywem, rozbłyska i wypuszcza małe meduzy.', idle: 'Krąży spokojnie i pulsuje w rytmie oddechu.',
+      sound: 'Ruch wywołuje bąbelki i odległe zawołania. Kliknięcie to pieśń przypominająca śpiew wieloryba.'
+    },
+    en: {
+      name: 'Medusa', line: 'An electric jellyfish made of light swims after you and frees its young when touched.',
+      about: 'A living creature from an alien ocean. It swims in pulses like a real jellyfish while its tentacles trail in the current and spark. Plankton around it lights up when disturbed. It suits wellness, beauty, science and music.',
+      move: 'The jellyfish follows the cursor and its tentacles reach for it.', tap: 'It darts forward, flares up and releases small jellyfish.', idle: 'It wanders calmly, pulsing at the pace of breathing.',
+      sound: 'Moving sets off bubbles and distant calls. A click is a song like that of a whale.'
+    }
+  },
+  {
+    id: 'horizon',
+    pl: {
+      name: 'Horyzont', line: 'Czarna dziura zagina światło własnego dysku. Nakarm ją gwiazdą.',
+      about: 'Dysk rozgrzanej materii okrąża czarną dziurę, a światło zza niej wygina się nad i pod cieniem, tak jak przewiduje fizyka. Strona, która obraca się w Twoją stronę, świeci mocniej. Pasuje do technologii, filmu, gier i odważnych marek.',
+      move: 'Kursor przechyla dysk: raz widzisz go z góry, raz z krawędzi.', tap: 'Rozrywasz gwiazdę, dziura ją połyka i po chwili wyrzuca dwa strumienie energii.', idle: 'Dysk wiruje, a jego materia powoli opada do środka.',
+      sound: 'Każda nuta spada w dół, jakby wciągała ją grawitacja. Kliknięcie to długi wdech i potężny wybuch.'
+    },
+    en: {
+      name: 'Horizon', line: 'A black hole bends the light of its own disc. Feed it a star.',
+      about: 'A disc of hot matter circles a black hole, and the light behind it bends over and under the shadow, as physics predicts. The side turning towards you burns brighter. It suits technology, film, games and bold brands.',
+      move: 'The cursor tilts the disc, from a view above to a view along its edge.', tap: 'You tear a star apart, the hole swallows it and then fires two jets of energy.', idle: 'The disc spins while its matter slowly falls in.',
+      sound: 'Every note falls, as if gravity pulled it down. A click is a long breath in and a huge eruption.'
+    }
+  },
+  {
+    id: 'plasma',
+    pl: {
+      name: 'Plazma', line: 'Żywa ciecz narysowana samymi płynącymi liniami. Twój kursor jest jedną z kropli.',
+      about: 'Krople energii łączą się i rozdzielają, a linie jak na mapie gór pokazują pole wokół nich. Linie cały czas wypływają na zewnątrz, więc obraz nigdy się nie powtarza. Pasuje do nauki, finansów, AI i muzyki elektronicznej.',
+      move: 'Twoja kropla zlewa się z innymi, a między nimi przeskakują wyładowania.', tap: 'Fala uderzeniowa marszczy całe pole i odpycha krople.', idle: 'Krople dryfują, zderzają się i dzielą.',
+      sound: 'Grasz jak na thereminie: wyżej na ekranie to wyższy ton. Kliknięcie to laser odbity echem.'
+    },
+    en: {
+      name: 'Plasma', line: 'Living liquid drawn only with flowing lines. Your cursor is one of its drops.',
+      about: 'Drops of energy merge and split, and lines like those on a mountain map show the field around them. The lines keep streaming outwards, so the picture never repeats. It suits science, finance, AI and electronic music.',
+      move: 'Your drop merges with the others and lightning jumps between them.', tap: 'A shock wave ripples the whole field and pushes the drops away.', idle: 'The drops drift, collide and divide.',
+      sound: 'You play it like a theremin: higher on the screen is a higher pitch. A click is a laser in echoes.'
+    }
+  },
+  {
+    id: 'flora',
+    pl: {
+      name: 'Flora', line: 'Kwiat, którego nikt nie skatalogował. Każde dotknięcie wyhoduje nowy gatunek.',
+      about: 'Trójwymiarowy kwiat z tysięcy świecących włókien otwiera się, gdy zbliżasz rękę. Ma pięć gatunków o różnych płatkach i skręcie. Pasuje do mody, perfum, kosmetyków, restauracji i marek ekologicznych.',
+      move: 'Kwiat otwiera się i pochyla do kursora, a pręciki iskrzą.', tap: 'Kwiat się zamyka, wyrzuca pyłek i rozkwita jako inny gatunek.', idle: 'Oddycha powoli i sam zmienia gatunki.',
+      sound: 'Ruch budzi miękkie głosy. Kliknięcie to wdech i nowy akord dla nowego gatunku.'
+    },
+    en: {
+      name: 'Flora', line: 'A flower no one has catalogued. Every tap grows a new species.',
+      about: 'A three-dimensional flower woven from glowing threads opens as your hand comes near. It has five species with different petals and twists. It suits fashion, perfume, beauty, restaurants and green brands.',
+      move: 'The flower opens and leans towards the cursor while its stamens spark.', tap: 'It folds up, throws out pollen and blooms as another species.', idle: 'It breathes slowly and changes species by itself.',
+      sound: 'Moving wakes soft voices. A click is an inhale and a new chord for the new species.'
+    }
+  },
+  {
+    id: 'tesseract',
+    pl: {
+      name: 'Tesserakt', line: 'Bryły z czwartego wymiaru obracają się w naszym. Dotknięcie składa jedną w drugą.',
+      about: 'To prawdziwa geometria czterowymiarowa: widzisz cień brył, które nie mieszczą się w naszej przestrzeni, dlatego wydają się przechodzić przez siebie. Są trzy: tesserakt, 24-komórka i pierścień pierścieni. Pasuje do technologii, architektury, krypto i nauki.',
+      move: 'Ruch obraca bryłę w czterech wymiarach, a jej wierzchołki łączą się z kursorem łukami.', tap: 'Bryła wywraca się na lewą stronę i ustępuje miejsca następnej.', idle: 'Obraca się sama i co jakiś czas zmienia kształt.',
+      sound: 'Ruch uderza w dzwony o nieziemskim brzmieniu. Kliknięcie to gong grany do przodu i wstecz.'
+    },
+    en: {
+      name: 'Tesseract', line: 'Solids from the fourth dimension turn through ours. A tap folds one into the next.',
+      about: 'This is real four-dimensional geometry: you see the shadow of solids that do not fit in our space, so they seem to pass through themselves. There are three: the tesseract, the 24-cell and a ring of rings. It suits technology, architecture, crypto and science.',
+      move: 'Moving turns the solid in four dimensions, and arcs join its corners to the cursor.', tap: 'The solid turns inside out and gives way to the next one.', idle: 'It turns by itself and changes shape from time to time.',
+      sound: 'Moving strikes bells with an unearthly tone. A click is a gong played forwards and backwards.'
+    }
+  },
+  {
+    id: 'tide',
+    pl: {
+      name: 'Przypływ', line: 'Opalowy ocean pod zaćmieniem. Woda wznosi się do ręki, a dotknięcie ściąga meteor.',
+      about: 'Krajobraz obcej planety: fale mienią się perłowymi kolorami, a nad horyzontem wisi zaćmione słońce z ruchomą koroną. Pasuje do podróży, hoteli, nieruchomości, festiwali i stron z dużym nagłówkiem na niebie.',
+      move: 'Pod kursorem rośnie wzniesienie wody z iskrzącym grzbietem.', tap: 'Meteor wpada do oceanu, bucha słup światła i rozchodzą się kręgi.', idle: 'Ocean faluje, a co kilka sekund spada meteor.',
+      sound: 'Ruch podnosi szum fal i strąca szklane krople. Kliknięcie to świst, plusk i dzwon z głębin.'
+    },
+    en: {
+      name: 'Tide', line: 'An opal ocean under an eclipse. The water rises to your hand, and a tap calls down a meteor.',
+      about: 'A landscape on another planet: waves shimmer in pearly colours and an eclipsed sun with a moving crown hangs over the horizon. It suits travel, hotels, property, festivals and pages with a large headline in the sky.',
+      move: 'A hill of water with a sparkling crest rises under the cursor.', tap: 'A meteor drops into the ocean, a column of light bursts out and rings spread.', idle: 'The ocean rolls, and a meteor falls every few seconds.',
+      sound: 'Moving lifts the surf and shakes off drops of glass. A click is a whistle, a splash and a bell from the deep.'
+    }
+  },
+  {
+    id: 'metropolis',
+    pl: {
+      name: 'Metropolia', line: 'Nieskończone miasto nocą. Wieżowce rosną pod palcem, a dotknięcie odcina prąd.',
+      about: 'Trójwymiarowe miasto przesuwa się bez końca: bryły z oknami, ulice z ruchem i maszty z czerwonymi światłami. Pasuje do nieruchomości, budownictwa, inteligentnych miast, transportu i fintechu.',
+      move: 'Reflektor podąża za kursorem, a budynki pod nim rosną i zapalają okna.', tap: 'Piorun gasi miasto falą, po czym światła wracają dzielnica po dzielnicy.', idle: 'Miasto płynie, samochody jeżdżą, a prąd czasem znika.',
+      sound: 'Ruch gra linię basu, nuta po nucie. Kliknięcie to awaria zasilania i powrót całej sieci.'
+    },
+    en: {
+      name: 'Metropolis', line: 'An endless city at night. Towers rise under your finger, and a tap cuts the power.',
+      about: 'A three-dimensional city glides past without end: solid towers with windows, streets with traffic and masts with beacons. It suits property, construction, smart cities, transport and fintech.',
+      move: 'A searchlight follows the cursor, and the buildings below it grow and light up.', tap: 'Lightning blacks out the city in a wave, then the lights return block by block.', idle: 'The city glides by, cars drive, and now and then the power fails.',
+      sound: 'Moving plays a bass line, note by note. A click is a power cut and the whole grid coming back.'
+    }
+  },
+  {
+    id: 'cipher',
+    pl: {
+      name: 'Szyfr', line: 'Zamek obcej cywilizacji. Obracaj pierścienie ręką, a dotknięcie otworzy bramę.',
+      about: 'Sześć pierścieni z wymyślonym alfabetem unosi się na różnych głębokościach wokół oka, które na Ciebie patrzy. Po każdym otwarciu powstają nowe znaki. Pasuje do cyberbezpieczeństwa, gier, escape roomów, muzeów i AI.',
+      move: 'Pierścień pod kursorem obraca się razem z Twoją ręką, jak tarcza sejfu.', tap: 'Pierścienie blokują się po kolei, brama się otwiera, a znaki lecą w Twoją stronę.', idle: 'Mechanizm przestawia się sam, ząb po zębie.',
+      sound: 'Każdy ząb to tyknięcie, inne na każdym pierścieniu. Kliknięcie to sześć rygli i śpiew bramy.'
+    },
+    en: {
+      name: 'Cipher', line: 'A lock from another civilisation. Turn its rings by hand, and a tap opens the gate.',
+      about: 'Six rings carrying an invented alphabet float at different depths around an eye that watches you. New letters are created after every opening. It suits cybersecurity, games, escape rooms, museums and AI.',
+      move: 'The ring under the cursor turns with your hand, like the dial of a safe.', tap: 'The rings lock one after another, the gate opens and letters fly towards you.', idle: 'The mechanism shifts by itself, notch by notch.',
+      sound: 'Every notch is a tick, different on each ring. A click is six bolts and the singing of the gate.'
+    }
+  },
+  {
+    id: 'kaleido',
+    pl: {
+      name: 'Kalejdoskop', line: 'Ty malujesz, szesnaście luster powtarza. Każdy ruch tworzy mandalę.',
+      about: 'Obraz powstaje z Twoich ruchów i cały czas zapada się w głąb, więc nigdy nie wygląda dwa razy tak samo. Pasuje do sztuki, mody, festiwali, jogi i produktów dla dzieci.',
+      move: 'Kursor jest pędzlem. Szybszy ruch daje grubszą linię.', tap: 'W szesnastu miejscach naraz rozkwita wzór i zmienia się kierunek obrotu.', idle: 'Sześć niewidzialnych pędzli maluje samo.',
+      sound: 'Każda nuta ma lustrzane odbicie po drugiej stronie. Kliknięcie gra melodię w górę i w dół naraz.'
+    },
+    en: {
+      name: 'Kaleido', line: 'You paint and sixteen mirrors repeat. Every move makes a mandala.',
+      about: 'The picture is made from your movements and keeps sinking into the depth, so it never looks the same twice. It suits art, fashion, festivals, yoga and products for children.',
+      move: 'The cursor is a brush. A faster move gives a thicker line.', tap: 'A pattern blooms in sixteen places at once and the rotation changes direction.', idle: 'Six invisible brushes paint by themselves.',
+      sound: 'Every note has a reflection on the other side. A click plays a tune up and down at once.'
+    }
+  },
+  {
+    id: 'ink',
+    pl: {
+      name: 'Atrament', line: 'Fluorescencyjny barwnik w ciemnej wodzie. Zamieszaj go palcem.',
+      about: 'To prawdziwa symulacja cieczy: barwniki mieszają się, zawijają w wiry i lśnią jak farba. Pasuje do kosmetyków, drukarni, sztuki, napojów i marek, które chcą miękkiego, luksusowego tła.',
+      move: 'Ręka porusza wodę i zostawia smugę koloru.', tap: 'Kapsuła barwnika wybucha i rozchodzi się w wirach.', idle: 'Pięć źródeł powoli dosypuje koloru.',
+      sound: 'Ruch brzmi jak palec na brzegu kieliszka. Kliknięcie to łyk głębokiej wody i obłok oddechu.'
+    },
+    en: {
+      name: 'Ink', line: 'Fluorescent dye in dark water. Stir it with your finger.',
+      about: 'This is a real fluid simulation: dyes mix, curl into whirls and shine like wet paint. It suits beauty, printing, art, drinks and brands that want a soft, luxurious background.',
+      move: 'Your hand moves the water and leaves a trail of colour.', tap: 'A capsule of dye bursts and spreads in whirls.', idle: 'Five springs slowly feed in colour.',
+      sound: 'Moving sounds like a finger on the rim of a glass. A click is a gulp of deep water and a cloud of breath.'
+    }
+  },
+  {
+    id: 'cranes',
+    pl: {
+      name: 'Żurawie', line: 'Papierowy świat o zmierzchu. Stado origami leci za Twoją ręką.',
+      about: 'Góry z dartego papieru stoją w pięciu warstwach, a między nimi latają złożone żurawie, na których zmienia się światło. Spokojniejsza niż reszta. Pasuje do turystyki, wydawnictw, fundacji, edukacji i hoteli.',
+      move: 'Stado leci za kursorem, a warstwy krajobrazu przesuwają się w głąb.', tap: 'Garść papieru leci w górę i sama składa się w nowe ptaki.', idle: 'Żurawie krążą nad górami.',
+      sound: 'Ruch trąca struny w japońskiej skali i porusza skrzydłami. Kliknięcie to szelest papieru i flet.'
+    },
+    en: {
+      name: 'Cranes', line: 'A paper world at dusk. A flock of origami follows your hand.',
+      about: 'Mountains of torn paper stand in five layers, and folded cranes fly between them, catching the light as they turn. It is calmer than the rest. It suits tourism, publishers, charities, education and hotels.',
+      move: 'The flock follows the cursor while the layers of the landscape shift in depth.', tap: 'A handful of paper flies up and folds itself into new birds.', idle: 'The cranes circle over the mountains.',
+      sound: 'Moving plucks strings in a Japanese scale and stirs the wings. A click is a rustle of paper and a flute.'
+    }
+  },
+  {
+    id: 'marbles',
+    pl: {
+      name: 'Kule', line: 'Błyszczące planety z prawdziwą wagą. Każde zderzenie gra nutę.',
+      about: 'Lakierowane, szklane i pasiaste kule skupiają się wokół Twojego światła, zderzają i toczą po sobie zgodnie z fizyką. Pasuje do zabawek, słodyczy, sklepów, aplikacji i wesołych marek.',
+      move: 'Kursor jest lampą i magnesem: oświetla kule i rozpycha je na boki.', tap: 'Wybuch rozrzuca kule po ekranie i dokłada trzy nowe.', idle: 'Kule krążą za powoli wędrującym światłem.',
+      sound: 'Melodię tworzą zderzenia: małe kule brzmią wysoko, duże nisko. Kliknięcie to huk i deszcz nut.'
+    },
+    en: {
+      name: 'Marbles', line: 'Polished planets with real weight. Every knock plays a note.',
+      about: 'Lacquered, glass and striped balls gather around your light, collide and roll over one another by the laws of physics. It suits toys, sweets, shops, apps and cheerful brands.',
+      move: 'The cursor is a lamp and a magnet: it lights the balls and pushes them aside.', tap: 'A blast scatters the balls across the screen and adds three new ones.', idle: 'The balls drift after a slowly wandering light.',
+      sound: 'The collisions make the music: small balls ring high, large ones low. A click is a boom and a shower of notes.'
+    }
+  },
+  {
+    id: 'rave',
+    pl: {
+      name: 'Rave', line: 'Hala o czwartej rano. Lasery gonią Twoją rękę, a tłum skacze do stopy.',
+      about: 'Siedem projektorów, ściana świateł, dym i trzy rzędy ludzi z rękami w górze. Układ laserów zmienia się co kilka taktów. Pasuje do klubów, festiwali, premier i wydarzeń.',
+      move: 'Lasery celują w kursor, a ludzie pod nim skaczą wyżej.', tap: 'Narastający szum i drop: snop świateł, zimny dym i konfetti.', idle: 'Lasery przeczesują halę same.',
+      sound: 'Techno, 132 uderzenia na minutę. Wysokość ręki otwiera filtr syntezatora.'
+    },
+    en: {
+      name: 'Rave', line: 'A warehouse at four in the morning. Lasers chase your hand and the crowd jumps to the kick.',
+      about: 'Seven projectors, a wall of lights, smoke and three rows of people with their hands up. The laser pattern changes every few bars. It suits clubs, festivals, launches and events.',
+      move: 'The lasers aim at the cursor and the people below it jump higher.', tap: 'A riser and a drop: a burst of light, cold smoke and confetti.', idle: 'The lasers sweep the hall by themselves.',
+      sound: 'Techno at 132 beats per minute. The height of your hand opens the synth filter.'
+    }
+  },
+  {
+    id: 'glitch',
+    pl: {
+      name: 'Usterka', line: 'Obraz kontrolny, który rozrywasz ręką. Próbuje się naprawić, ale mu nie pozwalasz.',
+      about: 'Telewizyjna plansza rozpada się na bloki, paski i osobne kolory, a potem powoli wraca do siebie. Pasuje do gier, mody ulicznej, agencji kreatywnych i stron z błędem 404.',
+      move: 'Ciągniesz za sobą kawałki obrazu i rozmazujesz je po ekranie.', tap: 'Całkowita awaria: pasy uciekają na boki, a dane wysypują się na zewnątrz.', idle: 'Obraz drży i rwie się w rytmie.',
+      sound: 'Połamana elektronika, 140 uderzeń na minutę. Każdy takt jest inny.'
+    },
+    en: {
+      name: 'Glitch', line: 'A test card you tear apart by hand. It tries to heal, but you never let it.',
+      about: 'A television test card breaks into blocks, bands and separate colours, then slowly recovers. It suits games, streetwear, creative agencies and 404 pages.',
+      move: 'You drag pieces of the picture along and smear them across the screen.', tap: 'A full crash: bands slide sideways and raw data spills out.', idle: 'The picture shivers and tears in rhythm.',
+      sound: 'Broken electronica at 140 beats per minute. No two bars are the same.'
+    }
+  },
+  {
+    id: 'acid',
+    pl: {
+      name: 'Acid', line: 'Szachownica, która nie chce leżeć płasko, i zdecydowanie za dużo uśmiechów.',
+      about: 'Podłoga wybrzusza się pod kursorem, a buźki skaczą, topią się i wodzą za Tobą wzrokiem. Pasuje do barów, napojów, muzyki, naklejek i marek z poczuciem humoru.',
+      move: 'Podłoga puchnie pod ręką i odpycha buźki.', tap: 'Fala biegnie przez szachownicę i wyskakuje sześć nowych twarzy.', idle: 'Buźki odbijają się bez przerwy.',
+      sound: 'Acid house, 124 uderzenia na minutę. Ręka kręci dwiema gałkami: w górę i w dół to filtr, na boki rezonans.'
+    },
+    en: {
+      name: 'Acid', line: 'A chequered floor that refuses to lie flat, and far too many smiles.',
+      about: 'The floor bulges under the cursor while the faces bounce, melt and follow you with their eyes. It suits bars, drinks, music, stickers and brands with a sense of humour.',
+      move: 'The floor swells under your hand and shoves the faces away.', tap: 'A wave runs through the squares and six new faces jump out.', idle: 'The faces never stop bouncing.',
+      sound: 'Acid house at 124 beats per minute. Your hand turns two knobs: up and down is the filter, sideways is the resonance.'
+    }
+  },
+  {
+    id: 'vinyl',
+    pl: {
+      name: 'Winyl', line: 'Ogromna płyta do skreczowania i cały sklep innych, które latają dookoła.',
+      about: 'Dźwięk wyrasta z rowków w postaci słupków, a kolorowe płyty koziołkują w powietrzu. Pasuje do sklepów muzycznych, radia, DJ-ów, kawiarni i marek w stylu retro.',
+      move: 'Kręcisz płytą ręką, do przodu i do tyłu.', tap: 'Siedem płyt wylatuje spod palca, a główna rusza w drugą stronę.', idle: 'Płyta gra spokojnie, a pozostałe dryfują.',
+      sound: 'Breakbeat, 104 uderzenia na minutę. Skrecz piszczy tym wyżej, im szybciej kręcisz.'
+    },
+    en: {
+      name: 'Vinyl', line: 'One enormous record to scratch, and a whole shop of others flying around it.',
+      about: 'Sound rises from the grooves as coloured bars while other records tumble through the air. It suits record shops, radio, DJs, cafés and brands with a retro feel.',
+      move: 'You turn the record by hand, forwards and backwards.', tap: 'Seven records fly out from under your finger and the big one spins the other way.', idle: 'The record plays calmly and the others drift.',
+      sound: 'Breakbeat at 104 beats per minute. The faster you turn, the higher the scratch squeals.'
+    }
+  },
+  {
+    id: 'riot',
+    pl: {
+      name: 'Krzyk', line: 'Plakat, który wrzeszczy. Wielkie litery rozpychają się w stronę Twojej ręki.',
+      about: 'Rzędy słów pędzą w przeciwne strony, a ich wysokość skacze z każdym uderzeniem. Same litery, żadnych obrazków. Pasuje do kampanii, koncertów, portfolio i odważnych marek.',
+      move: 'Rząd pod kursorem rośnie i zabiera miejsce innym.', tap: 'Dziura w plakacie, wstrząs i litery lecące na wszystkie strony.', idle: 'Słowa pędzą i zmieniają się co kilka uderzeń.',
+      sound: 'Drum and bass, 174 uderzenia na minutę. Ręka wykręca bas, a kliknięcie cofa płytę.'
+    },
+    en: {
+      name: 'Riot', line: 'A poster that shouts. Giant letters shove their way towards your hand.',
+      about: 'Rows of words race in opposite directions and change height on every beat. Only type, no pictures. It suits campaigns, concerts, portfolios and brave brands.',
+      move: 'The row under the cursor grows and takes room from the others.', tap: 'A hole in the poster, a shake and letters flying everywhere.', idle: 'The words race on and change every few beats.',
+      sound: 'Drum and bass at 174 beats per minute. Your hand bends the bass and a click rewinds the record.'
+    }
+  },
+  {
+    id: 'collider',
+    pl: {
+      name: 'Zderzacz', line: 'Atrament na białym papierze. Cząstki kręcą spirale i zostawiają ślady.',
+      about: 'Jedyna jasna wizualizacja w zestawie, zbudowana jak wykres z laboratorium fizyki. Pasuje do nauki, uczelni, badań, technologii i stron z białym tłem.',
+      move: 'Każdy ruch wyrzuca kolejne cząstki, a szybszy ruch wyrzuca je dalej.', tap: 'Zderzenie: dziewięćdziesiąt śladów naraz i słupki energii na pierścieniu.', idle: 'Detektor obraca się i łapie pojedyncze cząstki.',
+      sound: 'Psytrance, 145 uderzeń na minutę. Bas galopuje, a melodia wspina się razem z ręką.'
+    },
+    en: {
+      name: 'Collider', line: 'Ink on white paper. Particles curl into spirals and leave their tracks behind.',
+      about: 'The only light one in the set, drawn like a chart from a physics laboratory. It suits science, universities, research, technology and sites with a white background.',
+      move: 'Every move throws out more particles, and a faster move throws them further.', tap: 'A collision: ninety tracks at once and bars of energy around the ring.', idle: 'The detector turns and catches single particles.',
+      sound: 'Psytrance at 145 beats per minute. The bass gallops and the melody climbs with your hand.'
+    }
+  },
+  {
+    id: 'coral',
+    pl: {
+      name: 'Koral', line: 'Chemia, która rośnie. Karmisz ją ręką, a ona rysuje żywe labirynty.',
+      about: 'To symulacja reakcji dwóch substancji, takiej samej, jaka rysuje cętki i paski na skórze zwierząt. Wzór nigdy się nie powtarza. Pasuje do biotechnologii, kosmetyków, zdrowia i sztuki.',
+      move: 'Pod kursorem kiełkują nowe kształty i pada światło.', tap: 'Wypalasz dziurę, która zarasta od środka.', idle: 'Labirynt powoli rośnie i pełznie.',
+      sound: 'Dub techno, 118 uderzeń na minutę. Jeden głęboki akord ginie w niekończącym się echu.'
+    },
+    en: {
+      name: 'Coral', line: 'Chemistry that grows. You feed it by hand and it draws living mazes.',
+      about: 'This simulates two reacting substances, the same process that draws spots and stripes on animal skin. The pattern never repeats. It suits biotech, beauty, health and art.',
+      move: 'New shapes sprout under the cursor and light falls on them.', tap: 'You burn a hole that grows back from the middle.', idle: 'The maze slowly grows and creeps.',
+      sound: 'Dub techno at 118 beats per minute. One deep chord disappears into an endless echo.'
+    }
+  },
+  {
+    id: 'arcade',
+    pl: {
+      name: 'Automat', line: 'Wojna na monety w wielkich pikselach. Twoja ręka jest statkiem.',
+      about: 'Prawdziwa mała gra: fale najeźdźców, bossowie, punkty i seria trafień. Pasuje do gier, konkursów, stron 404, programistów i każdego, kto pamięta salony gier.',
+      move: 'Statek leci za kursorem i strzela do rytmu.', tap: 'Superbomba czyści ekran i sypie punktami.', idle: 'Statek gra sam ze sobą.',
+      sound: 'Chiptune, 150 uderzeń na minutę, trzy głosy starej konsoli. Wysokość ręki wybiera melodię.'
+    },
+    en: {
+      name: 'Arcade', line: 'A coin-operated war in big square pixels. Your hand is the ship.',
+      about: 'A real little game: waves of invaders, bosses, points and a hit streak. It suits games, competitions, 404 pages, developers and anyone who remembers arcades.',
+      move: 'The ship follows the cursor and fires to the beat.', tap: 'A smart bomb clears the screen and showers you with points.', idle: 'The ship plays by itself.',
+      sound: 'Chiptune at 150 beats per minute, three voices of an old console. The height of your hand picks the tune.'
+    }
+  },
+  {
+    id: 'eyes',
+    pl: {
+      name: 'Oczy', line: 'Cała ściana oczu i każde patrzy na Ciebie.',
+      about: 'Duże, małe, kocie i podwójne. Mrugają do rytmu, a źrenice pulsują z basem. Pasuje do optyków, sztuki, dziecięcych marek, festiwali i Halloween.',
+      move: 'Wszystkie śledzą kursor, a najbliższe otwierają się szeroko.', tap: 'Strach rozchodzi się falą: mrugnięcie, przekrwienie i panika.', idle: 'Oczy rozglądają się i mrugają.',
+      sound: 'Dubstep, 140 uderzeń na minutę. Im dalej w prawo, tym szybciej faluje bas.'
+    },
+    en: {
+      name: 'Eyes', line: 'A whole wall of eyes, and every one is looking at you.',
+      about: 'Big, small, catlike and doubled. They blink in time and their pupils pulse with the bass. It suits opticians, art, children’s brands, festivals and Halloween.',
+      move: 'They all follow the cursor, and the nearest open wide.', tap: 'Fright spreads in a wave: a blink, red veins and panic.', idle: 'The eyes look around and blink.',
+      sound: 'Dubstep at 140 beats per minute. The further right you go, the faster the bass wobbles.'
+    }
+  },
+  {
+    id: 'noodles',
+    pl: {
+      name: 'Makaron', line: 'Błyszczące rurki, które wiją się bez końca i nie zostawiają wolnego miejsca.',
+      about: 'Paski, gradienty i koraliki układają się warstwa na warstwie, a każda rurka ma oczy. Pasuje do jedzenia, zabawek, aplikacji, mody i wesołych sklepów.',
+      move: 'Rurki pełzną do kursora i owijają się wokół niego.', tap: 'Trzynaście nowych rurek wyskakuje z jednego miejsca.', idle: 'Rurki wędrują i zamalowują ekran.',
+      sound: 'Future bass, 150 uderzeń na minutę. Szerokie akordy łapią oddech z każdym uderzeniem stopy.'
+    },
+    en: {
+      name: 'Noodles', line: 'Glossy tubes that wriggle without end and leave no empty space.',
+      about: 'Stripes, gradients and beads pile up layer on layer, and every tube has eyes. It suits food, toys, apps, fashion and cheerful shops.',
+      move: 'The tubes crawl to the cursor and wind around it.', tap: 'Thirteen new tubes burst out of one spot.', idle: 'The tubes wander and paint over the screen.',
+      sound: 'Future bass at 150 beats per minute. Wide chords gasp with every kick.'
+    }
+  }
+];
+
+export const ui = {
+  pl: {
+    lang: 'pl', other: 'en', otherLabel: 'English', otherShort: 'EN',
+    title: 'SI Space: neonowe wizualizacje na stronę',
+    description: 'Dwadzieścia osiem interaktywnych, neonowych wizualizacji z dźwiękiem, które reagują na mysz i dotyk. Pobierz jeden plik i dodaj go do swojej strony.',
+    skip: 'Przejdź do treści', all: 'Wszystkie wizualizacje',
+    h1: 'Neonowe tła, które reagują na każdy ruch',
+    intro: 'Dwadzieścia osiem animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
+    cta: 'Zobacz wizualizacje', pause: 'Zatrzymaj animacje', resume: 'Wznów animacje', pauseOne: 'Zatrzymaj', resumeOne: 'Wznów',
+    what: 'Co to jest', whatText: 'Zestaw gotowych wizualizacji rysowanych na żywo w przeglądarce. To nie są filmy, więc każdy odwiedzający widzi trochę inny obraz i sam na niego wpływa.',
+    who: 'Dla kogo', whoText: 'Dla właścicieli stron, projektantów i agencji, którzy chcą mocnego pierwszego ekranu na stronie firmy, wydarzenia, produktu albo kampanii.',
+    why: 'Po co', whyText: 'Ruch przyciąga wzrok, a reakcja na dłoń zatrzymuje na dłużej. Każda wizualizacja to jeden plik bez dodatkowych bibliotek, więc strona nie musi pobierać ciężkiego wideo.',
+    pick: 'Wybierz wizualizację', open: 'Otwórz',
+    download: 'Pobierz', downloadHtml: 'Pobierz stronę HTML', downloadJs: 'Pobierz skrypt JS', addLink: 'Jak dodać do strony',
+    sound: 'Dźwięk', soundOn: 'Włącz dźwięk', soundOff: 'Wyłącz dźwięk',
+    reacts: 'Jak reaguje', move: 'Ruch myszy lub palca', tap: 'Kliknięcie lub dotknięcie', idle: 'Gdy nikt nie dotyka',
+    colours: 'Dopasuj kolory', coloursText: 'Zmianę od razu widać na górze strony i w kodzie do wklejenia. Pobrana strona HTML też będzie miała Twoje kolory.',
+    colour: 'Kolor', background: 'Tło', reset: 'Przywróć kolory',
+    add: 'Dodaj do swojej strony', step1: 'Pobierz skrypt i wgraj go na swój serwer.', step2: 'Wklej ten kod tam, gdzie ma być animacja. Popraw ścieżkę do pliku, jeśli leży w innym folderze.', step3: 'Ustaw wysokość elementu. Animacja sama wypełni całe miejsce. Jeśli nie chcesz przycisku dźwięku, usuń z kodu data-sound.',
+    copy: 'Kopiuj kod', copied: 'Skopiowano', copyFail: 'Zaznacz kod i skopiuj go ręcznie',
+    frame: 'Twój kreator stron nie przyjmuje skryptów? Pobierz stronę HTML, wgraj ją na serwer i osadź w ramce:',
+    notes: 'Dźwięk jest zawsze wyłączony, dopóki odwiedzający sam go nie włączy. Animacja zatrzymuje się, gdy nie widać jej na ekranie. U osób, które w systemie ograniczyły ruch, pokazuje nieruchomy obraz i porusza się tylko w odpowiedzi na dotyk. Tekst i przyciski możesz umieścić nad animacją, nadal będą działać.',
+    others: 'Zobacz pozostałe', by: 'Projekt SI Labs Digital', noCanvas: 'Ta wizualizacja wymaga włączonego JavaScriptu.',
+  },
+  en: {
+    lang: 'en', other: 'pl', otherLabel: 'Polski', otherShort: 'PL',
+    title: 'SI Space: neon visualisations for your website',
+    description: 'Twenty-eight interactive neon visualisations with sound that react to mouse and touch. Download one file and add it to your website.',
+    skip: 'Skip to content', all: 'All visualisations',
+    h1: 'Neon backgrounds that react to every move',
+    intro: 'Twenty-eight animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
+    cta: 'See the visualisations', pause: 'Pause animations', resume: 'Resume animations', pauseOne: 'Pause', resumeOne: 'Resume',
+    what: 'What it is', whatText: 'A set of ready-made visualisations drawn live in the browser. They are not videos, so every visitor sees a slightly different picture and can change it.',
+    who: 'Who it is for', whoText: 'For site owners, designers and agencies who want a strong first screen for a company, an event, a product or a campaign.',
+    why: 'Why use it', whyText: 'Movement catches the eye, and a response to your hand makes people stay. Each visualisation is one file with no extra libraries, so your page does not have to load a heavy video.',
+    pick: 'Choose a visualisation', open: 'Open',
+    download: 'Download', downloadHtml: 'Download HTML page', downloadJs: 'Download JS script', addLink: 'How to add it',
+    sound: 'Sound', soundOn: 'Turn sound on', soundOff: 'Turn sound off',
+    reacts: 'How it reacts', move: 'Moving the mouse or a finger', tap: 'A click or a tap', idle: 'When nobody touches it',
+    colours: 'Match your colours', coloursText: 'Changes show at the top of this page and in the code below straight away. The HTML page you download will use your colours too.',
+    colour: 'Colour', background: 'Background', reset: 'Reset colours',
+    add: 'Add it to your website', step1: 'Download the script and upload it to your server.', step2: 'Paste this code where the animation should appear. Change the file path if it sits in another folder.', step3: 'Set the height of the element. The animation fills all of it. If you do not want the sound button, remove data-sound from the code.',
+    copy: 'Copy code', copied: 'Copied', copyFail: 'Select the code and copy it by hand',
+    frame: 'Does your site builder block scripts? Download the HTML page, upload it to your server and embed it in a frame:',
+    notes: 'Sound is always off until the visitor turns it on. The animation stops when it is off screen. For people who have reduced motion turned on, it shows a still picture and moves only in response to touch. You can place text and buttons over it and they will keep working.',
+    others: 'See the others', by: 'Made by SI Labs Digital', noCanvas: 'This visualisation needs JavaScript turned on.',
+  }
+};

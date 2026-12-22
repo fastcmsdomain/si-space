@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SI Space: neonowe wizualizacje na stronę</title>
+<meta name="description" content="Dwadzieścia osiem interaktywnych, neonowych wizualizacji z dźwiękiem, które reagują na mysz i dotyk. Pobierz jeden plik i dodaj go do swojej strony.">
+<meta name="theme-color" content="#070512">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="./en/">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="home" style="--glow:#38C6FF">
+<a class="skip" href="#content">Przejdź do treści</a>
+<header class="top"><a class="brand" href="./">SI Space</a><nav><a href="./en/" lang="en" hreflang="en">English</a></nav></header>
+<div class="stage" style="--bg:#03071c">
+  <div class="viz" data-si-viz="storm"></div>
+  <div class="stage-text">
+    <h1>Neonowe tła, które reagują na każdy ruch</h1>
+    <p>Dwadzieścia osiem animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.</p>
+    <div class="row"><a class="btn" href="#content">Zobacz wizualizacje</a><button class="btn line" type="button" id="sound" aria-pressed="false" data-on="Wyłącz dźwięk" data-off="Włącz dźwięk">Włącz dźwięk</button><button class="btn line" type="button" id="pause" data-pause="Zatrzymaj animacje" data-resume="Wznów animacje">Zatrzymaj animacje</button></div>
+  </div>
+</div>
+<main>
+  <section class="why">
+    <div><h2>Co to jest</h2><p>Zestaw gotowych wizualizacji rysowanych na żywo w przeglądarce. To nie są filmy, więc każdy odwiedzający widzi trochę inny obraz i sam na niego wpływa.</p></div>
+    <div><h2>Dla kogo</h2><p>Dla właścicieli stron, projektantów i agencji, którzy chcą mocnego pierwszego ekranu na stronie firmy, wydarzenia, produktu albo kampanii.</p></div>
+    <div><h2>Po co</h2><p>Ruch przyciąga wzrok, a reakcja na dłoń zatrzymuje na dłużej. Każda wizualizacja to jeden plik bez dodatkowych bibliotek, więc strona nie musi pobierać ciężkiego wideo.</p></div>
+  </section>
+  <section class="pick" id="content">
+    <h2>Wybierz wizualizację</h2>
+    <ul class="cards">
+      <li><a class="card" href="storm/" style="--glow:#38C6FF;--bg:#03071c">
+        <div class="viz" data-si-viz="storm" data-preview></div>
+        <h3>Burza</h3>
+        <p>Pioruny przeskakują do kursora, a dotknięcie sprowadza uderzenie z nieba.</p>
+      </a></li>
+      <li><a class="card" href="hive/" style="--glow:#5CFF3B;--bg:#02120c">
+        <div class="viz" data-si-viz="hive" data-preview></div>
+        <h3>Ul</h3>
+        <p>Sześciokątne kolumny wyrastają pod palcem, a po krawędziach plastra biegnie prąd.</p>
+      </a></li>
+      <li><a class="card" href="prism/" style="--glow:#C41BFF;--bg:#0d0221">
+        <div class="viz" data-si-viz="prism" data-preview></div>
+        <h3>Pryzmat</h3>
+        <p>Tafla z trójkątów ugina się pod kursorem i rozpryskuje po kliknięciu.</p>
+      </a></li>
+      <li><a class="card" href="strings/" style="--glow:#FF8A1F;--bg:#0b0716">
+        <div class="viz" data-si-viz="strings" data-preview></div>
+        <h3>Struny</h3>
+        <p>Harfa ze światła. Przeciągnij po niej, a każda struna zadrży w swoim kolorze.</p>
+      </a></li>
+      <li><a class="card" href="warp/" style="--glow:#FF5A1F;--bg:#170308">
+        <div class="viz" data-si-viz="warp" data-preview></div>
+        <h3>Tunel</h3>
+        <p>Lot przez rozżarzone bramy. Kursor steruje, a dotknięcie włącza dopalacz.</p>
+      </a></li>
+      <li><a class="card" href="orbit/" style="--glow:#1FFFE0;--bg:#02100f">
+        <div class="viz" data-si-viz="orbit" data-preview></div>
+        <h3>Orbita</h3>
+        <p>Planeta z punktów, którą można zakręcić. Dotknięcie wysyła wyładowania przez cały glob.</p>
+      </a></li>
+      <li><a class="card" href="medusa/" style="--glow:#FF5EA8;--bg:#0c0518">
+        <div class="viz" data-si-viz="medusa" data-preview></div>
+        <h3>Meduza</h3>
+        <p>Elektryczna meduza ze światła płynie za Tobą, a dotknięta wypuszcza młode.</p>
+      </a></li>
+      <li><a class="card" href="horizon/" style="--glow:#8E5BFF;--bg:#030208">
+        <div class="viz" data-si-viz="horizon" data-preview></div>
+        <h3>Horyzont</h3>
+        <p>Czarna dziura zagina światło własnego dysku. Nakarm ją gwiazdą.</p>
+      </a></li>
+      <li><a class="card" href="plasma/" style="--glow:#4D6BFF;--bg:#070316">
+        <div class="viz" data-si-viz="plasma" data-preview></div>
+        <h3>Plazma</h3>
+        <p>Żywa ciecz narysowana samymi płynącymi liniami. Twój kursor jest jedną z kropli.</p>
+      </a></li>
+      <li><a class="card" href="flora/" style="--glow:#FF4D9D;--bg:#12030c">
+        <div class="viz" data-si-viz="flora" data-preview></div>
+        <h3>Flora</h3>
+        <p>Kwiat, którego nikt nie skatalogował. Każde dotknięcie wyhoduje nowy gatunek.</p>
+      </a></li>
+      <li><a class="card" href="tesseract/" style="--glow:#FFD500;--bg:#0b0700">
+        <div class="viz" data-si-viz="tesseract" data-preview></div>
+        <h3>Tesserakt</h3>
+        <p>Bryły z czwartego wymiaru obracają się w naszym. Dotknięcie składa jedną w drugą.</p>
+      </a></li>
+      <li><a class="card" href="tide/" style="--glow:#FF9BF5;--bg:#05060f">
+        <div class="viz" data-si-viz="tide" data-preview></div>
+        <h3>Przypływ</h3>
+        <p>Opalowy ocean pod zaćmieniem. Woda wznosi się do ręki, a dotknięcie ściąga meteor.</p>
+      </a></li>
+      <li><a class="card" href="metropolis/" style="--glow:#FF2FA0;--bg:#05030f">
+        <div class="viz" data-si-viz="metropolis" data-preview></div>
+        <h3>Metropolia</h3>
+        <p>Nieskończone miasto nocą. Wieżowce rosną pod palcem, a dotknięcie odcina prąd.</p>
+      </a></li>
+      <li><a class="card" href="cipher/" style="--glow:#7CC4FF;--bg:#030716">
+        <div class="viz" data-si-viz="cipher" data-preview></div>
+        <h3>Szyfr</h3>
+        <p>Zamek obcej cywilizacji. Obracaj pierścienie ręką, a dotknięcie otworzy bramę.</p>
+      </a></li>
+      <li><a class="card" href="kaleido/" style="--glow:#FFB52D;--bg:#07020f">
+        <div class="viz" data-si-viz="kaleido" data-preview></div>
+        <h3>Kalejdoskop</h3>
+        <p>Ty malujesz, szesnaście luster powtarza. Każdy ruch tworzy mandalę.</p>
+      </a></li>
+      <li><a class="card" href="ink/" style="--glow:#1F6BFF;--bg:#04040f">
+        <div class="viz" data-si-viz="ink" data-preview></div>
+        <h3>Atrament</h3>
+        <p>Fluorescencyjny barwnik w ciemnej wodzie. Zamieszaj go palcem.</p>
+      </a></li>
+      <li><a class="card" href="cranes/" style="--glow:#A32C8F;--bg:#160b3d">
+        <div class="viz" data-si-viz="cranes" data-preview></div>
+        <h3>Żurawie</h3>
+        <p>Papierowy świat o zmierzchu. Stado origami leci za Twoją ręką.</p>
+      </a></li>
+      <li><a class="card" href="marbles/" style="--glow:#FFB800;--bg:#0f0b2b">
+        <div class="viz" data-si-viz="marbles" data-preview></div>
+        <h3>Kule</h3>
+        <p>Błyszczące planety z prawdziwą wagą. Każde zderzenie gra nutę.</p>
+      </a></li>
+      <li><a class="card" href="rave/" style="--glow:#00C2FF;--bg:#04020c">
+        <div class="viz" data-si-viz="rave" data-preview></div>
+        <h3>Rave</h3>
+        <p>Hala o czwartej rano. Lasery gonią Twoją rękę, a tłum skacze do stopy.</p>
+      </a></li>
+      <li><a class="card" href="glitch/" style="--glow:#FFE800;--bg:#08080c">
+        <div class="viz" data-si-viz="glitch" data-preview></div>
+        <h3>Usterka</h3>
+        <p>Obraz kontrolny, który rozrywasz ręką. Próbuje się naprawić, ale mu nie pozwalasz.</p>
+      </a></li>
+      <li><a class="card" href="acid/" style="--glow:#FF4FC3;--bg:#0a0a0a">
+        <div class="viz" data-si-viz="acid" data-preview></div>
+        <h3>Acid</h3>
+        <p>Szachownica, która nie chce leżeć płasko, i zdecydowanie za dużo uśmiechów.</p>
+      </a></li>
+      <li><a class="card" href="vinyl/" style="--glow:#FFC52E;--bg:#2b0d3a">
+        <div class="viz" data-si-viz="vinyl" data-preview></div>
+        <h3>Winyl</h3>
+        <p>Ogromna płyta do skreczowania i cały sklep innych, które latają dookoła.</p>
+      </a></li>
+      <li><a class="card" href="riot/" style="--glow:#FFF6E5;--bg:#120608">
+        <div class="viz" data-si-viz="riot" data-preview></div>
+        <h3>Krzyk</h3>
+        <p>Plakat, który wrzeszczy. Wielkie litery rozpychają się w stronę Twojej ręki.</p>
+      </a></li>
+      <li><a class="card" href="collider/" style="--glow:#FF2B4E;--bg:#F3F4F8">
+        <div class="viz" data-si-viz="collider" data-preview></div>
+        <h3>Zderzacz</h3>
+        <p>Atrament na białym papierze. Cząstki kręcą spirale i zostawiają ślady.</p>
+      </a></li>
+      <li><a class="card" href="coral/" style="--glow:#C2185B;--bg:#12022a">
+        <div class="viz" data-si-viz="coral" data-preview></div>
+        <h3>Koral</h3>
+        <p>Chemia, która rośnie. Karmisz ją ręką, a ona rysuje żywe labirynty.</p>
+      </a></li>
+      <li><a class="card" href="arcade/" style="--glow:#FFD23D;--bg:#05030f">
+        <div class="viz" data-si-viz="arcade" data-preview></div>
+        <h3>Automat</h3>
+        <p>Wojna na monety w wielkich pikselach. Twoja ręka jest statkiem.</p>
+      </a></li>
+      <li><a class="card" href="eyes/" style="--glow:#FFC145;--bg:#3b0f4f">
+        <div class="viz" data-si-viz="eyes" data-preview></div>
+        <h3>Oczy</h3>
+        <p>Cała ściana oczu i każde patrzy na Ciebie.</p>
+      </a></li>
+      <li><a class="card" href="noodles/" style="--glow:#FF9F45;--bg:#1a0933">
+        <div class="viz" data-si-viz="noodles" data-preview></div>
+        <h3>Makaron</h3>
+        <p>Błyszczące rurki, które wiją się bez końca i nie zostawiają wolnego miejsca.</p>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer><a href="https://silabsdigital.com">Projekt SI Labs Digital</a></footer>
+<script src="./download/si-storm.js"></script>
+<script src="./download/si-hive.js"></script>
+<script src="./download/si-prism.js"></script>
+<script src="./download/si-strings.js"></script>
+<script src="./download/si-warp.js"></script>
+<script src="./download/si-orbit.js"></script>
+<script src="./download/si-medusa.js"></script>
+<script src="./download/si-horizon.js"></script>
+<script src="./download/si-plasma.js"></script>
+<script src="./download/si-flora.js"></script>
+<script src="./download/si-tesseract.js"></script>
+<script src="./download/si-tide.js"></script>
+<script src="./download/si-metropolis.js"></script>
+<script src="./download/si-cipher.js"></script>
+<script src="./download/si-kaleido.js"></script>
+<script src="./download/si-ink.js"></script>
+<script src="./download/si-cranes.js"></script>
+<script src="./download/si-marbles.js"></script>
+<script src="./download/si-rave.js"></script>
+<script src="./download/si-glitch.js"></script>
+<script src="./download/si-acid.js"></script>
+<script src="./download/si-vinyl.js"></script>
+<script src="./download/si-riot.js"></script>
+<script src="./download/si-collider.js"></script>
+<script src="./download/si-coral.js"></script>
+<script src="./download/si-arcade.js"></script>
+<script src="./download/si-eyes.js"></script>
+<script src="./download/si-noodles.js"></script>
+<script src="./page.js"></script>
+</body>
+</html>
