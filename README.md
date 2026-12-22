@@ -9,7 +9,21 @@ node scripts/build.mjs                      # buduje stronę do docs/
 python3 -m http.server 8000 -d docs         # podgląd: http://localhost:8000
 ```
 
-`docs/` jest w repozytorium, więc można je wgrać na dowolny serwer albo włączyć GitHub Pages (Settings > Pages > gałąź `main`, folder `/docs`). Wszystkie ścieżki są względne.
+`docs/` jest w repozytorium i przed commitem trzeba je przebudować (sprawdza to GitHub Actions).
+
+## Wdrożenie
+
+Każdy push do `main` publikuje `docs/` na https://space.silabsdigital.com (`.github/workflows/deploy.yml`, rsync przez SSH do `domains/space.silabsdigital.com/public_html`). Pull requesty tylko sprawdzają build. Sekrety w Settings > Secrets and variables > Actions, te same co w `si-labs-digital`:
+
+| Sekret | Wartość |
+| --- | --- |
+| `HOSTIDO_HOST` | adres serwera |
+| `HOSTIDO_USER` | konto SSH |
+| `HOSTIDO_SSH_PORT` | port SSH |
+| `HOSTIDO_SSH_KEY` | klucz prywatny do wdrożeń |
+| `HOSTIDO_KNOWN_HOSTS` | wynik `ssh-keyscan -p PORT HOST` |
+
+Ścieżka celowo nie jest sekretem: `rsync --delete` czyści folder docelowy, a na tym samym koncie leży silabsdigital.com.
 
 ## Osadzenie wizualizacji
 

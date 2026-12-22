@@ -1,0 +1,89 @@
+name: Build and deploy to Hostido
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never let two deploys write to the document root at the same time.
+concurrency:
+  group: hostido-space-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Relative to the SSH account's home folder. Written here rather than in a secret on purpose:
+  # rsync --delete empties whatever folder it is given, and the same account also holds silabsdigital.com.
+  TARGET: domains/space.silabsdigital.com/public_html
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build
+        run: node scripts/build.mjs
+
+      - name: Fail if docs/ was not rebuilt before the commit
+        run: |
+          test -s docs/index.html
+          test -s docs/.htaccess
+          test -z "$(git status --porcelain docs)" || { git status --short docs; exit 1; }
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      # docs/ is committed and was just checked against the source, so it is deployed straight from the checkout.
+      # (Passing it through upload-artifact would drop .htaccess, because hidden files are skipped by default.)
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check that the secrets are set
+        env:
+          HOST: ${{ secrets.HOSTIDO_HOST }}
+          REMOTE_USER: ${{ secrets.HOSTIDO_USER }}
+          PORT: ${{ secrets.HOSTIDO_SSH_PORT }}
+          KEY: ${{ secrets.HOSTIDO_SSH_KEY }}
+          KNOWN: ${{ secrets.HOSTIDO_KNOWN_HOSTS }}
+        run: |
+          missing=0
+          for name in HOST REMOTE_USER PORT KEY KNOWN; do
+            [ -n "${!name}" ] || { echo "::error::Missing secret for $name (see README, Wdrożenie)"; missing=1; }
+          done
+          exit $missing
+
+      - name: Load the deploy key and host key
+        env:
+          KEY: ${{ secrets.HOSTIDO_SSH_KEY }}
+          KNOWN: ${{ secrets.HOSTIDO_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/deploy; printf '%s\n' "$KNOWN" | tr -d '\r' > ~/.ssh/known_hosts)
+
+      - name: Sync to the document root
+        env:
+          HOST: ${{ secrets.HOSTIDO_HOST }}
+          REMOTE_USER: ${{ secrets.HOSTIDO_USER }}
+          PORT: ${{ secrets.HOSTIDO_SSH_PORT }}
+        run: |
+          SSH="ssh -p $PORT -i $HOME/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes"
+          $SSH "$REMOTE_USER@$HOST" "test -d $TARGET" || { echo "::error::$TARGET was not found on the server, or the login failed"; exit 1; }
+          rsync -az --delete --exclude '.well-known' -e "$SSH" docs/ "$REMOTE_USER@$HOST:$TARGET/"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy

@@ -174,5 +174,25 @@ write('style.css', read('src/site/style.css'));
 write('page.js', read('src/site/page.js'));
 write('favicon.svg', read('src/site/favicon.svg'));
 write('.nojekyll', '');
+write('.htaccess', read('src/site/htaccess'));
+// Served for any wrong address, at any depth, so its links start from the root.
+write('404.html', `<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 | SI Space</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main><section>
+  <h1>Nie ma takiej strony</h1>
+  <p style="margin:18px 0 28px">Adres mógł się zmienić. <span lang="en">This page does not exist.</span></p>
+  <div class="row"><a class="btn" href="/">Wszystkie wizualizacje</a><a class="btn line" href="/en/" lang="en">All visualisations</a></div>
+</section></main>
+</body>
+</html>
+`);
 cpSync(join(root, 'src/fonts'), join(root, 'docs/fonts'), { recursive: true });
 console.log(`docs/: ${visuals.length} visualisations, 2 languages`);
