@@ -89,6 +89,96 @@ export const visuals = [
       move: 'Moving the cursor spins the planet, and its surface rises towards it.', tap: 'A wave spreads from the chosen point and arcs fly to the far side.', idle: 'The planet turns slowly and trades signals between its points.',
       sound: 'Spinning the planet tunes a cosmic choir and triggers telemetry bleeps. A click is a sonar ping with a distant reply.'
     }
+  },
+  {
+    id: 'medusa',
+    pl: {
+      name: 'Meduza', line: 'Elektryczna meduza ze światła płynie za Tobą, a dotknięta wypuszcza młode.',
+      about: 'Żywe stworzenie z obcego oceanu. Płynie skurczami, jak prawdziwa meduza, a jej parzydełka ciągną się w prądzie i strzelają iskrami. Wokół unosi się plankton, który zapala się od ruchu. Pasuje do wellness, kosmetyków, nauki i muzyki.',
+      move: 'Meduza płynie za kursorem, a parzydełka wyciągają się w jego stronę.', tap: 'Stworzenie rusza zrywem, rozbłyska i wypuszcza małe meduzy.', idle: 'Krąży spokojnie i pulsuje w rytmie oddechu.',
+      sound: 'Ruch wywołuje bąbelki i odległe zawołania. Kliknięcie to pieśń przypominająca śpiew wieloryba.'
+    },
+    en: {
+      name: 'Medusa', line: 'An electric jellyfish made of light swims after you and frees its young when touched.',
+      about: 'A living creature from an alien ocean. It swims in pulses like a real jellyfish while its tentacles trail in the current and spark. Plankton around it lights up when disturbed. It suits wellness, beauty, science and music.',
+      move: 'The jellyfish follows the cursor and its tentacles reach for it.', tap: 'It darts forward, flares up and releases small jellyfish.', idle: 'It wanders calmly, pulsing at the pace of breathing.',
+      sound: 'Moving sets off bubbles and distant calls. A click is a song like that of a whale.'
+    }
+  },
+  {
+    id: 'horizon',
+    pl: {
+      name: 'Horyzont', line: 'Czarna dziura zagina światło własnego dysku. Nakarm ją gwiazdą.',
+      about: 'Dysk rozgrzanej materii okrąża czarną dziurę, a światło zza niej wygina się nad i pod cieniem, tak jak przewiduje fizyka. Strona, która obraca się w Twoją stronę, świeci mocniej. Pasuje do technologii, filmu, gier i odważnych marek.',
+      move: 'Kursor przechyla dysk: raz widzisz go z góry, raz z krawędzi.', tap: 'Rozrywasz gwiazdę, dziura ją połyka i po chwili wyrzuca dwa strumienie energii.', idle: 'Dysk wiruje, a jego materia powoli opada do środka.',
+      sound: 'Każda nuta spada w dół, jakby wciągała ją grawitacja. Kliknięcie to długi wdech i potężny wybuch.'
+    },
+    en: {
+      name: 'Horizon', line: 'A black hole bends the light of its own disc. Feed it a star.',
+      about: 'A disc of hot matter circles a black hole, and the light behind it bends over and under the shadow, as physics predicts. The side turning towards you burns brighter. It suits technology, film, games and bold brands.',
+      move: 'The cursor tilts the disc, from a view above to a view along its edge.', tap: 'You tear a star apart, the hole swallows it and then fires two jets of energy.', idle: 'The disc spins while its matter slowly falls in.',
+      sound: 'Every note falls, as if gravity pulled it down. A click is a long breath in and a huge eruption.'
+    }
+  },
+  {
+    id: 'plasma',
+    pl: {
+      name: 'Plazma', line: 'Żywa ciecz narysowana samymi płynącymi liniami. Twój kursor jest jedną z kropli.',
+      about: 'Krople energii łączą się i rozdzielają, a linie jak na mapie gór pokazują pole wokół nich. Linie cały czas wypływają na zewnątrz, więc obraz nigdy się nie powtarza. Pasuje do nauki, finansów, AI i muzyki elektronicznej.',
+      move: 'Twoja kropla zlewa się z innymi, a między nimi przeskakują wyładowania.', tap: 'Fala uderzeniowa marszczy całe pole i odpycha krople.', idle: 'Krople dryfują, zderzają się i dzielą.',
+      sound: 'Grasz jak na thereminie: wyżej na ekranie to wyższy ton. Kliknięcie to laser odbity echem.'
+    },
+    en: {
+      name: 'Plasma', line: 'Living liquid drawn only with flowing lines. Your cursor is one of its drops.',
+      about: 'Drops of energy merge and split, and lines like those on a mountain map show the field around them. The lines keep streaming outwards, so the picture never repeats. It suits science, finance, AI and electronic music.',
+      move: 'Your drop merges with the others and lightning jumps between them.', tap: 'A shock wave ripples the whole field and pushes the drops away.', idle: 'The drops drift, collide and divide.',
+      sound: 'You play it like a theremin: higher on the screen is a higher pitch. A click is a laser in echoes.'
+    }
+  },
+  {
+    id: 'flora',
+    pl: {
+      name: 'Flora', line: 'Kwiat, którego nikt nie skatalogował. Każde dotknięcie wyhoduje nowy gatunek.',
+      about: 'Trójwymiarowy kwiat z tysięcy świecących włókien otwiera się, gdy zbliżasz rękę. Ma pięć gatunków o różnych płatkach i skręcie. Pasuje do mody, perfum, kosmetyków, restauracji i marek ekologicznych.',
+      move: 'Kwiat otwiera się i pochyla do kursora, a pręciki iskrzą.', tap: 'Kwiat się zamyka, wyrzuca pyłek i rozkwita jako inny gatunek.', idle: 'Oddycha powoli i sam zmienia gatunki.',
+      sound: 'Ruch budzi miękkie głosy. Kliknięcie to wdech i nowy akord dla nowego gatunku.'
+    },
+    en: {
+      name: 'Flora', line: 'A flower no one has catalogued. Every tap grows a new species.',
+      about: 'A three-dimensional flower woven from glowing threads opens as your hand comes near. It has five species with different petals and twists. It suits fashion, perfume, beauty, restaurants and green brands.',
+      move: 'The flower opens and leans towards the cursor while its stamens spark.', tap: 'It folds up, throws out pollen and blooms as another species.', idle: 'It breathes slowly and changes species by itself.',
+      sound: 'Moving wakes soft voices. A click is an inhale and a new chord for the new species.'
+    }
+  },
+  {
+    id: 'tesseract',
+    pl: {
+      name: 'Tesserakt', line: 'Bryły z czwartego wymiaru obracają się w naszym. Dotknięcie składa jedną w drugą.',
+      about: 'To prawdziwa geometria czterowymiarowa: widzisz cień brył, które nie mieszczą się w naszej przestrzeni, dlatego wydają się przechodzić przez siebie. Są trzy: tesserakt, 24-komórka i pierścień pierścieni. Pasuje do technologii, architektury, krypto i nauki.',
+      move: 'Ruch obraca bryłę w czterech wymiarach, a jej wierzchołki łączą się z kursorem łukami.', tap: 'Bryła wywraca się na lewą stronę i ustępuje miejsca następnej.', idle: 'Obraca się sama i co jakiś czas zmienia kształt.',
+      sound: 'Ruch uderza w dzwony o nieziemskim brzmieniu. Kliknięcie to gong grany do przodu i wstecz.'
+    },
+    en: {
+      name: 'Tesseract', line: 'Solids from the fourth dimension turn through ours. A tap folds one into the next.',
+      about: 'This is real four-dimensional geometry: you see the shadow of solids that do not fit in our space, so they seem to pass through themselves. There are three: the tesseract, the 24-cell and a ring of rings. It suits technology, architecture, crypto and science.',
+      move: 'Moving turns the solid in four dimensions, and arcs join its corners to the cursor.', tap: 'The solid turns inside out and gives way to the next one.', idle: 'It turns by itself and changes shape from time to time.',
+      sound: 'Moving strikes bells with an unearthly tone. A click is a gong played forwards and backwards.'
+    }
+  },
+  {
+    id: 'tide',
+    pl: {
+      name: 'Przypływ', line: 'Opalowy ocean pod zaćmieniem. Woda wznosi się do ręki, a dotknięcie ściąga meteor.',
+      about: 'Krajobraz obcej planety: fale mienią się perłowymi kolorami, a nad horyzontem wisi zaćmione słońce z ruchomą koroną. Pasuje do podróży, hoteli, nieruchomości, festiwali i stron z dużym nagłówkiem na niebie.',
+      move: 'Pod kursorem rośnie wzniesienie wody z iskrzącym grzbietem.', tap: 'Meteor wpada do oceanu, bucha słup światła i rozchodzą się kręgi.', idle: 'Ocean faluje, a co kilka sekund spada meteor.',
+      sound: 'Ruch podnosi szum fal i strąca szklane krople. Kliknięcie to świst, plusk i dzwon z głębin.'
+    },
+    en: {
+      name: 'Tide', line: 'An opal ocean under an eclipse. The water rises to your hand, and a tap calls down a meteor.',
+      about: 'A landscape on another planet: waves shimmer in pearly colours and an eclipsed sun with a moving crown hangs over the horizon. It suits travel, hotels, property, festivals and pages with a large headline in the sky.',
+      move: 'A hill of water with a sparkling crest rises under the cursor.', tap: 'A meteor drops into the ocean, a column of light bursts out and rings spread.', idle: 'The ocean rolls, and a meteor falls every few seconds.',
+      sound: 'Moving lifts the surf and shakes off drops of glass. A click is a whistle, a splash and a bell from the deep.'
+    }
   }
 ];
 
@@ -96,10 +186,10 @@ export const ui = {
   pl: {
     lang: 'pl', other: 'en', otherLabel: 'English', otherShort: 'EN',
     title: 'SI Space: neonowe wizualizacje na stronę',
-    description: 'Sześć interaktywnych, neonowych wizualizacji, które reagują na mysz i dotyk. Pobierz jeden plik i dodaj go do swojej strony.',
+    description: 'Dwanaście interaktywnych, neonowych wizualizacji z dźwiękiem, które reagują na mysz i dotyk. Pobierz jeden plik i dodaj go do swojej strony.',
     skip: 'Przejdź do treści', all: 'Wszystkie wizualizacje',
     h1: 'Neonowe tła, które reagują na każdy ruch',
-    intro: 'Sześć animacji do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
+    intro: 'Dwanaście animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
     cta: 'Zobacz wizualizacje', pause: 'Zatrzymaj animacje', resume: 'Wznów animacje', pauseOne: 'Zatrzymaj', resumeOne: 'Wznów',
     what: 'Co to jest', whatText: 'Zestaw gotowych wizualizacji rysowanych na żywo w przeglądarce. To nie są filmy, więc każdy odwiedzający widzi trochę inny obraz i sam na niego wpływa.',
     who: 'Dla kogo', whoText: 'Dla właścicieli stron, projektantów i agencji, którzy chcą mocnego pierwszego ekranu na stronie firmy, wydarzenia, produktu albo kampanii.',
@@ -119,10 +209,10 @@ export const ui = {
   en: {
     lang: 'en', other: 'pl', otherLabel: 'Polski', otherShort: 'PL',
     title: 'SI Space: neon visualisations for your website',
-    description: 'Six interactive neon visualisations that react to mouse and touch. Download one file and add it to your website.',
+    description: 'Twelve interactive neon visualisations with sound that react to mouse and touch. Download one file and add it to your website.',
     skip: 'Skip to content', all: 'All visualisations',
     h1: 'Neon backgrounds that react to every move',
-    intro: 'Six animations for your website. Turn the sound on, then move the cursor or touch the screen.',
+    intro: 'Twelve animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
     cta: 'See the visualisations', pause: 'Pause animations', resume: 'Resume animations', pauseOne: 'Pause', resumeOne: 'Resume',
     what: 'What it is', whatText: 'A set of ready-made visualisations drawn live in the browser. They are not videos, so every visitor sees a slightly different picture and can change it.',
     who: 'Who it is for', whoText: 'For site owners, designers and agencies who want a strong first screen for a company, an event, a product or a campaign.',

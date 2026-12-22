@@ -128,13 +128,13 @@ function mount(host, options) {
       S.W = W; S.H = H;
       S.p.x = S.p.tx = W / 2; S.p.y = S.p.ty = H / 2;
       VIZ.init(S);
-      if (wantSpace && !space) space = makeSpace(S, S.col);
     }
     still();
   }
 
   /* ---- draw ---- */
   function compose(dt) {
+    if (wantSpace && !space) space = makeSpace(S, S.col);   // only once it is first seen
     var w = canvas.width, h = canvas.height;
     out.globalCompositeOperation = 'source-over';
     out.clearRect(0, 0, w, h);

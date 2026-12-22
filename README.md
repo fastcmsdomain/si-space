@@ -1,6 +1,6 @@
 # SI Space
 
-Sześć neonowych, interaktywnych wizualizacji na strony WWW: Burza, Ul, Pryzmat, Struny, Tunel i Orbita. Reagują na mysz i dotyk. Każda to jeden plik bez zależności.
+Dwanaście neonowych, interaktywnych wizualizacji z dźwiękiem na strony WWW: Burza, Ul, Pryzmat, Struny, Tunel, Orbita, Meduza, Horyzont, Plazma, Flora, Tesserakt i Przypływ. Reagują na mysz i dotyk. Każda to jeden plik bez zależności.
 
 ## Uruchomienie
 
@@ -20,7 +20,7 @@ python3 -m http.server 8000 -d docs         # podgląd: http://localhost:8000
 
 | Atrybut | Znaczenie |
 | --- | --- |
-| `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit` |
+| `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit`, `medusa`, `horizon`, `plasma`, `flora`, `tesseract`, `tide` |
 | `data-colors` | kolory po przecinku, np. `#ff00ff,#38c6ff` |
 | `data-sound` | pokazuje przycisk dźwięku (dźwięk zawsze startuje wyłączony) |
 | `data-space` | `off` wyłącza galaktykę w tle |
