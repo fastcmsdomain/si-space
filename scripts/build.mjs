@@ -80,6 +80,10 @@ const pauseButton = (t, pause, resume) => `<button class="btn line" type="button
 
 const soundButton = t => `<button class="btn line" type="button" id="sound" aria-pressed="false" data-on="${t.soundOff}" data-off="${t.soundOn}">${t.soundOn}</button>`;
 
+// Hidden until page.js finds a camera interface.
+const handButton = t => `<button class="btn line" type="button" id="hand" aria-pressed="false" data-on="${t.handOff}" data-off="${t.handOn}" hidden>${t.handOn}</button>`;
+const handNote = t => `<p class="hand-note" id="hand-note" role="status" ${Object.entries(t.handSay).map(([k, v]) => `data-${k}="${v}"`).join(' ')}></p>`;
+
 for (const t of [ui.pl, ui.en]) {
   const L = t.lang, base = L === 'pl' ? '' : 'en/', otherBase = L === 'pl' ? 'en/' : '';
   const up = L === 'pl' ? './' : '../';
@@ -130,14 +134,15 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
   <div class="stage-text">
     <h1>${c.name}</h1>
     <p>${c.line}</p>
-    <div class="row">${html}${t.download}</a>${soundButton(t)}<a class="btn line" href="#add">${t.addLink}</a>${pauseButton(t, t.pauseOne, t.resumeOne)}</div>
+    <div class="row">${html}${t.download}</a>${soundButton(t)}${handButton(t)}<a class="btn line" href="#add">${t.addLink}</a>${pauseButton(t, t.pauseOne, t.resumeOne)}</div>
+    ${handNote(t)}
   </div>
 </div>
 <main id="content">
   <section class="about">
     <div><h2>${t.what}</h2><p>${c.about}</p></div>
     <div><h2>${t.reacts}</h2>
-      <dl><dt>${t.move}</dt><dd>${c.move}</dd><dt>${t.tap}</dt><dd>${c.tap}</dd><dt>${t.idle}</dt><dd>${c.idle}</dd><dt>${t.sound}</dt><dd>${c.sound}</dd></dl></div>
+      <dl><dt>${t.move}</dt><dd>${c.move}</dd><dt>${t.tap}</dt><dd>${c.tap}</dd><dt>${t.hand}</dt><dd>${t.handText}</dd><dt>${t.idle}</dt><dd>${c.idle}</dd><dt>${t.sound}</dt><dd>${c.sound}</dd></dl></div>
   </section>
   <section class="tune">
     <h2>${t.colours}</h2>
@@ -194,5 +199,6 @@ write('404.html', `<!doctype html>
 </body>
 </html>
 `);
+cpSync(join(root, 'src/hand'), join(root, 'docs/hand'), { recursive: true });
 cpSync(join(root, 'src/fonts'), join(root, 'docs/fonts'), { recursive: true });
 console.log(`docs/: ${visuals.length} visualisations, 2 languages`);

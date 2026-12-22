@@ -331,6 +331,12 @@ function mount(host, options) {
 
   var api = {
     sound: sound,
+    /* Any other controller can play the picture too: x and y from 0 to 1, click for a tap, point(null) to let go. */
+    point: function (x, y, click) {
+      if (x === null) { release(250); return; }
+      var r = host.getBoundingClientRect(), cx = r.left + x * r.width, cy = r.top + y * r.height;
+      if (click) press(cx, cy); else move(cx, cy);
+    },
     pause: function () { paused = true; play(); },
     play: function () { paused = false; play(); },
     set: function (o) {
