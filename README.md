@@ -109,7 +109,7 @@ The path is deliberately not a secret: `rsync --delete` clears the target folder
 
 Want one made for your brand? Write to info@silabsdigital.com.
 
-The SI logo (`src/site/si-mark.svg`) is the trademark of SI Labs Digital and is not covered by the MIT licence. It is not part of the files people download.
+The SI Labs Digital logos (`src/site/si-mark.svg` and `src/site/logo-si-labs-digital.svg`) belong to SI Labs Digital and are not covered by the MIT licence. They are not part of the files people download.
 
 Third-party parts keep their own licences:
 

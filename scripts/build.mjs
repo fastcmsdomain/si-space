@@ -103,7 +103,7 @@ ${head({ t, ...meta })}
 <body class="${bodyClass}" style="--glow:${glow}">
 <a class="skip" href="#content">${t.skip}</a>
 ${body}
-<footer><a href="https://silabsdigital.com">${t.by}</a><a href="${REPO}">${t.code}</a></footer>
+<footer><a class="maker" href="https://silabsdigital.com/"><img src="${up}logo-si-labs-digital.svg" alt="${t.by}" width="198" height="40" loading="lazy"></a><a href="${REPO}">${t.code}</a></footer>
 ${scripts.map(s => `<script src="${up}${s}"></script>`).join('\n')}
 </body>
 </html>
@@ -238,6 +238,7 @@ write('style.css', read('src/site/style.css'));
 write('page.js', read('src/site/page.js'));
 write('favicon.svg', read('src/site/favicon.svg'));
 write('si-mark.svg', read('src/site/si-mark.svg'));
+write('logo-si-labs-digital.svg', read('src/site/logo-si-labs-digital.svg'));
 write('.nojekyll', '');
 write('LICENSE.txt', read('LICENSE'));
 write('.htaccess', read('src/site/htaccess'));
