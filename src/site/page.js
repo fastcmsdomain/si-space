@@ -6,7 +6,8 @@
   if (pause) pause.addEventListener('click', function () {
     var stopped = pause.dataset.stopped !== '1';
     pause.dataset.stopped = stopped ? '1' : '';
-    pause.textContent = stopped ? pause.dataset.resume : pause.dataset.pause;
+    pause.firstChild.textContent = stopped ? pause.dataset.resume : pause.dataset.pause;
+    pause.lastChild.textContent = stopped ? pause.dataset.resumeShort : pause.dataset.pauseShort;
     all.forEach(function (el) { if (el.__siViz) el.__siViz[stopped ? 'pause' : 'play'](); });
   });
 
@@ -15,7 +16,7 @@
     var on = sound.getAttribute('aria-pressed') !== 'true';
     all.forEach(function (el) { if (el.__siViz) el.__siViz.sound(on); });
     sound.setAttribute('aria-pressed', String(on));
-    sound.textContent = on ? sound.dataset.on : sound.dataset.off;
+    sound.firstChild.textContent = on ? sound.dataset.on : sound.dataset.off;
   });
 
   // Hand control: everything heavy is fetched only after this button is pressed. It needs https and a camera.
@@ -24,7 +25,7 @@
     var stopHand = null, turn = 0, base = document.currentScript.src;
     var show = function (on, key) {
       hand.setAttribute('aria-pressed', String(on));
-      hand.textContent = on ? hand.dataset.on : hand.dataset.off;
+      hand.firstChild.textContent = on ? hand.dataset.on : hand.dataset.off;
       note.textContent = key ? note.dataset[key] : '';
     };
     hand.hidden = false;

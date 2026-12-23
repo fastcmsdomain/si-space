@@ -32,13 +32,11 @@ a{color:inherit}
 .stage>.viz{position:absolute;inset:0}
 .stage::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 88%,transparent) 78%,var(--ink));pointer-events:none}
 .stage::before{content:"";position:absolute;inset:0 0 auto;height:110px;z-index:1;background:linear-gradient(color-mix(in srgb,var(--ink) 80%,transparent),transparent);pointer-events:none}
-/* On a phone the text sits higher on the picture, so the shade starts sooner. */
-@media (max-width:600px){.stage::after{inset:28% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 72%,transparent) 42%,color-mix(in srgb,var(--ink) 92%,transparent) 75%,var(--ink))}}
 .stage-text{position:absolute;z-index:2;inset:auto var(--pad) clamp(28px,6vh,64px);display:grid;gap:18px;pointer-events:none}
 .stage-text a,.stage-text button{pointer-events:auto}
 .stage-text p{max-width:46ch;font-size:clamp(1.0625rem,1.4vw,1.25rem);text-shadow:0 0 14px var(--ink),0 0 4px var(--ink)}
 .stage h1{font-size:clamp(3.25rem,10vw,8.5rem);line-height:.98;text-shadow:0 0 34px color-mix(in srgb,var(--glow) 65%,transparent)}
-.btn[hidden]{display:none}
+.btn[hidden],.btn .short{display:none}
 .stage .hand-note{min-height:1.6em;font-size:1.0625rem}
 .stage .hand-note:empty{display:none}
 .hand-view{position:absolute;z-index:2;right:var(--pad);bottom:clamp(28px,6vh,64px);width:clamp(110px,17vw,240px);border-radius:14px;overflow:hidden;background:var(--ink);box-shadow:0 0 0 2px var(--glow);transform:scaleX(-1);pointer-events:none}
@@ -49,6 +47,22 @@ a{color:inherit}
 .hand-ring.closed{background:color-mix(in srgb,var(--glow) 70%,transparent)}
 @media (max-width:760px){.hand-view{top:84px;bottom:auto}}
 .home h1{font-size:clamp(2.6rem,6.6vw,6rem);max-width:15ch}
+/* On a phone, upright or on its side, the picture comes first: small text and one row of buttons at the very bottom. */
+@media (max-width:600px),(max-height:500px){
+  .stage{min-height:320px}
+  .stage::after{inset:auto 0 0;height:min(250px,60%);background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 62%,transparent) 45%,color-mix(in srgb,var(--ink) 88%,transparent))}
+  .stage-text{bottom:14px;gap:8px;grid-template-columns:minmax(0,1fr)}
+  .stage h1{font-size:2rem;line-height:1.05}
+  .home .stage h1{font-size:1.625rem;max-width:none}
+  .stage-text p,.stage .hand-note{font-size:.875rem;line-height:1.4}
+  .stage-text .row{flex-wrap:nowrap;gap:6px;margin-top:4px}
+  .stage-text .btn{flex:0 1 auto;min-width:44px;min-height:44px;padding:0 clamp(5px,6.5vw - 15px,14px);font-size:.8125rem;white-space:nowrap}
+  .stage-text .long{display:none}
+  .stage-text .short{display:inline}
+  .top{padding-block:12px;gap:14px}
+  .brand,.top nav a{white-space:nowrap}
+  .top nav{gap:16px;font-size:.9375rem}
+}
 
 main section{padding:clamp(56px,8vw,112px) var(--pad)}
 main h2{font-size:clamp(1.9rem,3.4vw,3rem)}
