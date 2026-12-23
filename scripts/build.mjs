@@ -142,7 +142,9 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
       scripts: [`download/si-${v.id}.js`, 'page.js'],
       body: `<header class="top"><a class="brand" href="../">SI Space</a><nav><a href="../#content">${t.all}</a><a href="${vup}${otherBase}${v.id}/" lang="${t.other}" hreflang="${t.other}" aria-label="${t.otherLabel}">${t.otherShort}</a></nav></header>
 <div class="stage" style="--bg:${v.bg}">
-  <div class="viz" data-si-viz="${v.id}"><noscript>${t.noCanvas}</noscript></div>
+  <div class="viz" data-si-viz="${v.id}"><noscript>${t.noCanvas}</noscript></div>${c.info ? `
+  <details class="info" id="info" data-scroll open><summary>${c.info.label}</summary>
+    <div>${c.info.parts.map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join('')}<button class="btn" type="button">${c.info.close}</button></div></details>` : ''}
   <div class="stage-text"${v.swipe ? ' data-scroll' : ''}>
     <h1>${c.name}</h1>
     <p>${c.line}</p>

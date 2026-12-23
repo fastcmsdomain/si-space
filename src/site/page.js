@@ -19,6 +19,17 @@
     sound.firstChild.textContent = on ? sound.dataset.on : sound.dataset.off;
   });
 
+  // The note over the picture leaves as soon as the visitor starts, and comes back from its own button.
+  var info = document.getElementById('info');
+  if (info) {
+    info.querySelector('button').addEventListener('click', function () { info.open = false; info.firstElementChild.focus({ preventScroll: true }); });
+    // While it is open the picture ignores presses (data-scroll), so closing the warning never sets off a fright.
+    var picture = document.querySelector('.stage .viz');
+    picture.addEventListener('pointerdown', function () { info.open = false; });
+    var guard = function () { if (info.open) picture.setAttribute('data-scroll', ''); else setTimeout(function () { if (!info.open) picture.removeAttribute('data-scroll'); }, 350); };
+    info.addEventListener('toggle', guard); guard();
+  }
+
   // Hand control: everything heavy is fetched only after this button is pressed. It needs https and a camera.
   var hand = document.getElementById('hand'), note = document.getElementById('hand-note');
   if (hand && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && /^http/.test(location.protocol)) {
@@ -32,6 +43,7 @@
     hand.addEventListener('click', function () {
       var mine = ++turn, el = document.querySelector('.stage .viz');
       if (hand.getAttribute('aria-pressed') === 'true') { if (stopHand) stopHand(); stopHand = null; show(false); return; }
+      if (info) info.open = false;               // the camera picture needs that corner
       show(true, 'ask');
       import(new URL('hand/hand.js', base).href).then(function (m) {
         return m.start({

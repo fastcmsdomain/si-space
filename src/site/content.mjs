@@ -426,13 +426,24 @@ export const visuals = [
       name: 'Backrooms', line: 'Niekończące się puste pokoje. Przesuń palcem, żeby iść dalej.',
       about: 'Labirynt bez końca i bez wyjścia: żółte biuro, garaż, tunele z rurami, baseny, hotel i czerwony korytarz. Każde przejście jest inne, bo pokoje powstają w trakcie marszu. Pasuje do gier, escape roomów, filmów, Halloween i stron 404.',
       move: 'Przesuń w górę, żeby iść naprzód, w dół, żeby zawrócić, a w bok, żeby skręcić. Myszą przeciągnij z wciśniętym przyciskiem. Przesunięcie w stronę ściany przenosi na inny poziom.', tap: 'Światło gaśnie, a w głębi korytarza ktoś stoi.', idle: 'Kamera sama wędruje po pokojach.',
-      sound: 'Same efekty, bez muzyki: buczenie świetlówek, kroki po wykładzinie, betonie, metalu i wodzie, krople, rury i odległe drzwi.'
+      sound: 'Same efekty, bez muzyki: buczenie świetlówek, kroki po wykładzinie, betonie, metalu i wodzie, krople, rury i odległe drzwi.',
+      // Shown over the picture until the visitor starts: [heading, text], the warning first.
+      info: { label: 'Informacje i ostrzeżenie', close: 'Rozumiem, wchodzę', parts: [
+        ['Uwaga', 'Może zaskoczyć i zestresować: gasnące i migające światło, nagłe zakłócenia obrazu, niepokojące dźwięki i postać w ciemności. Nie włączaj przy padaczce fotogennej. Jeśli poczujesz się źle, zatrzymaj animację lub zamknij stronę.'],
+        ['Co to jest', 'Spacer po labiryncie pustych pokoi, który nie ma końca.'],
+        ['Jak chodzić', 'Przesuń w górę, w dół lub w bok. Myszą przeciągnij. Ściana prowadzi na inny poziom, a dotknięcie gasi światło.'],
+        ['Dla kogo', 'Dla fanów grozy i gier. Nie dla małych dzieci ani osób wrażliwych na straszne sceny.']] }
     },
     en: {
       name: 'Backrooms', line: 'Empty rooms without end. Swipe to walk on.',
       about: 'A maze with no end and no exit: the yellow office, a garage, pipe tunnels, pools, a hotel and a red corridor. Every walk is different, because the rooms appear as you go. It suits games, escape rooms, films, Halloween and 404 pages.',
       move: 'Swipe up to walk ahead, down to turn back, and sideways to take a turn. With a mouse, hold the button and drag. Swiping into a wall takes you to another level.', tap: 'The lights fail, and somebody is standing down the hall.', idle: 'The camera wanders through the rooms by itself.',
-      sound: 'Effects only, no music: humming lamps, footsteps on carpet, concrete, metal and water, drips, pipes and distant doors.'
+      sound: 'Effects only, no music: humming lamps, footsteps on carpet, concrete, metal and water, drips, pipes and distant doors.',
+      info: { label: 'Info and warning', close: 'I understand, let me in', parts: [
+        ['Warning', 'This may startle or stress you: failing and flickering lights, sudden picture glitches, unsettling sounds and a figure in the dark. Do not use it if you have photosensitive epilepsy. If you feel unwell, press Pause or close the page.'],
+        ['What it is', 'A walk through a maze of empty rooms that never ends.'],
+        ['How to walk', 'Swipe up, down or sideways. With a mouse, drag. A wall leads to another level, and a tap puts out the lights.'],
+        ['Who it is for', 'Fans of horror and games. Not for young children or anyone sensitive to scary scenes.']] }
     }
   }
 ];
