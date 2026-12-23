@@ -58,6 +58,8 @@ ${script.replace(/<\/script>/g, '<\\/script>')}</script>
 
 /* ---- pages ---- */
 const missing = new Set();
+/* The SI logo followed by the word Space. Read aloud as "SI Space". */
+const mark = up => `<img src="${up}si-mark.svg" alt="SI" width="36" height="38"> Space`;
 /* Everything search engines, AI assistants and link previews read. path is the page's address without the language. */
 const address = (lang, path) => `${SITE}${lang === 'en' ? 'en/' : ''}${path}`;
 const ORG = { '@type': 'Organization', '@id': 'https://silabsdigital.com/#organization', name: 'SI Labs Digital', url: 'https://silabsdigital.com/', email: 'info@silabsdigital.com' };
@@ -101,7 +103,7 @@ ${head({ t, ...meta })}
 <body class="${bodyClass}" style="--glow:${glow}">
 <a class="skip" href="#content">${t.skip}</a>
 ${body}
-<footer><a href="https://silabsdigital.com">${t.by}</a><a href="${REPO}">${t.code}</a></footer>
+<footer><a class="maker" href="https://silabsdigital.com/"><img src="${up}logo-si-labs-digital.svg" alt="${t.by}" width="198" height="40" loading="lazy"></a><a href="${REPO}">${t.code}</a></footer>
 ${scripts.map(s => `<script src="${up}${s}"></script>`).join('\n')}
 </body>
 </html>
@@ -139,7 +141,7 @@ for (const t of [ui.pl, ui.en]) {
       { '@type': 'FAQPage', '@id': `${address(L, '')}#faq`, inLanguage: L, mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
     scripts: [...visuals.map(v => `download/si-${v.id}.js`), 'page.js'],
-    body: `<header class="top"><a class="brand" href="./">SI Space</a><nav><a href="${up}${otherBase}" lang="${t.other}" hreflang="${t.other}">${t.otherLabel}</a></nav></header>
+    body: `<header class="top"><a class="brand" href="./">${mark(up)}</a><nav><a href="${up}${otherBase}" lang="${t.other}" hreflang="${t.other}">${t.otherLabel}</a></nav></header>
 <div class="stage" style="--bg:${hero.bg}">
   <div class="viz" data-si-viz="${hero.id}"></div>
   <div class="stage-text">
@@ -181,7 +183,7 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
       t, up: vup, title: `${c.name}: ${t.titleTail} | SI Space`, share: `${c.name}: ${t.titleTail}`, description: `${c.line} ${t.metaTail}`, path: `${v.id}/`, image: v.id, alt: `${c.name}, ${t.shareAlt}`, glow: v.glow, bodyClass: 'one',
       graph: [work(t, v), { '@type': 'BreadcrumbList', itemListElement: [['SI Space', ''], [c.name, `${v.id}/`]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: address(L, path) })) }],
       scripts: [`download/si-${v.id}.js`, 'page.js'],
-      body: `<header class="top"><a class="brand" href="../">SI Space</a><nav><a href="../#content">${t.all}</a><a href="${vup}${otherBase}${v.id}/" lang="${t.other}" hreflang="${t.other}" aria-label="${t.otherLabel}">${t.otherShort}</a></nav></header>
+      body: `<header class="top"><a class="brand" href="../">${mark(vup)}</a><nav><a href="../#content">${t.all}</a><a href="${vup}${otherBase}${v.id}/" lang="${t.other}" hreflang="${t.other}" aria-label="${t.otherLabel}">${t.otherShort}</a></nav></header>
 <div class="stage" style="--bg:${v.bg}">
   <div class="viz" data-si-viz="${v.id}"><noscript>${t.noCanvas}</noscript></div>${c.info ? `
   <details class="info" id="info" data-scroll open><summary>${c.info.label}</summary>
@@ -235,6 +237,8 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
 write('style.css', read('src/site/style.css'));
 write('page.js', read('src/site/page.js'));
 write('favicon.svg', read('src/site/favicon.svg'));
+write('si-mark.svg', read('src/site/si-mark.svg'));
+write('logo-si-labs-digital.svg', read('src/site/logo-si-labs-digital.svg'));
 write('.nojekyll', '');
 write('LICENSE.txt', read('LICENSE'));
 write('.htaccess', read('src/site/htaccess'));
