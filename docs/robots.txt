@@ -1,0 +1,5 @@
+# Everyone is welcome, AI assistants included.
+User-agent: *
+Allow: /
+
+Sitemap: https://space.silabsdigital.com/sitemap.xml

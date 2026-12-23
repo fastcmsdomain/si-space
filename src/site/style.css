@@ -129,10 +129,14 @@ main .order{background:var(--rise)}
 .others ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:6px clamp(20px,3.5vw,52px)}
 .others a{font:400 clamp(1.7rem,3.4vw,2.8rem)/1.3 "Tilt Neon",sans-serif;text-decoration:none;color:var(--glow)}
 .others a:hover{text-shadow:0 0 22px var(--glow)}
-footer{padding:28px var(--pad) 40px;border-top:1px solid var(--line);color:var(--soft)}
+main .faq{padding-top:0}
+.faq>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3vw,44px) clamp(28px,5vw,84px);margin-top:clamp(26px,3vw,44px)}
+.faq h3{font:600 1.1875rem/1.35 "Instrument Sans",sans-serif;margin-bottom:8px}
+.faq p{color:var(--soft);max-width:60ch}
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;padding:28px var(--pad) 40px;border-top:1px solid var(--line);color:var(--soft)}
 
 @media(max-width:860px){
-  .why,.about{grid-template-columns:1fr}
+  .why,.about,.faq>div{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
   .card .viz{aspect-ratio:1}
 }

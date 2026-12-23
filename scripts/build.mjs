@@ -1,5 +1,5 @@
 /* Builds the site into docs/. No dependencies: node scripts/build.mjs */
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ui, visuals } from '../src/site/content.mjs';
@@ -8,6 +8,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
 const write = (p, s) => { const f = join(root, 'docs', p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const SITE = 'https://space.silabsdigital.com/', REPO = 'https://github.com/fastcmsdomain/si-space';
 
 rmSync(join(root, 'docs'), { recursive: true, force: true });
 const core = ['core', 'sound', 'space'].map(f => read(`src/${f}.js`)).join('\n');
@@ -55,23 +57,51 @@ ${script.replace(/<\/script>/g, '<\\/script>')}</script>
 }
 
 /* ---- pages ---- */
-function shell({ t, up, title, description, glow, body, scripts, other, bodyClass }) {
+const missing = new Set();
+/* Everything search engines, AI assistants and link previews read. path is the page's address without the language. */
+const address = (lang, path) => `${SITE}${lang === 'en' ? 'en/' : ''}${path}`;
+const ORG = { '@type': 'Organization', '@id': 'https://silabsdigital.com/#organization', name: 'SI Labs Digital', url: 'https://silabsdigital.com/', email: 'info@silabsdigital.com' };
+function head({ t, title, share, description, path, image, alt, graph }) {
+  const url = address(t.lang, path), picture = `${SITE}og/${image}.jpg`;
+  if (!existsSync(join(root, `src/og/${image}.jpg`))) missing.add(image);
+  const og = [['og:type', 'website'], ['og:site_name', 'SI Space'], ['og:title', share], ['og:description', description], ['og:url', url], ['og:locale', t.locale], ['og:locale:alternate', ui[t.other].locale],
+    ['og:image', picture], ['og:image:type', 'image/jpeg'], ['og:image:width', 1200], ['og:image:height', 630], ['og:image:alt', alt]];
+  const twitter = [['twitter:card', 'summary_large_image'], ['twitter:title', share], ['twitter:description', description], ['twitter:image', picture], ['twitter:image:alt', alt]];
+  return `<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="SI Labs Digital">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="pl" href="${address('pl', path)}">
+<link rel="alternate" hreflang="en" href="${address('en', path)}">
+<link rel="alternate" hreflang="x-default" href="${address('en', path)}">
+${og.map(([k, v]) => `<meta property="${k}" content="${esc(v)}">`).join('\n')}
+${twitter.map(([k, v]) => `<meta name="${k}" content="${esc(v)}">`).join('\n')}
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [ORG, ...graph] }).replace(/</g, '\\u003c')}</script>`;
+}
+// One visualisation, as code that anybody may take.
+const work = (t, v) => ({
+  '@type': 'SoftwareSourceCode', '@id': `${address(t.lang, `${v.id}/`)}#code`, name: v[t.lang].name, headline: v[t.lang].line, description: v[t.lang].about, url: address(t.lang, `${v.id}/`),
+  image: `${SITE}og/${v.id}.jpg`, inLanguage: t.lang, programmingLanguage: 'JavaScript', runtimePlatform: 'Web browser', codeRepository: REPO, license: `${SITE}LICENSE.txt`, isAccessibleForFree: true,
+  encoding: { '@type': 'MediaObject', contentUrl: `${SITE}download/si-${v.id}.js`, encodingFormat: 'text/javascript' }, author: { '@id': ORG['@id'] }, publisher: { '@id': ORG['@id'] },
+});
+
+function shell({ t, up, glow, body, scripts, bodyClass, ...meta }) {
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+${head({ t, ...meta })}
 <meta name="theme-color" content="#070512">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="${t.other}" href="${other}">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="stylesheet" href="${up}style.css">
 </head>
 <body class="${bodyClass}" style="--glow:${glow}">
 <a class="skip" href="#content">${t.skip}</a>
 ${body}
-<footer><a href="https://silabsdigital.com">${t.by}</a></footer>
+<footer><a href="https://silabsdigital.com">${t.by}</a><a href="${REPO}">${t.code}</a></footer>
 ${scripts.map(s => `<script src="${up}${s}"></script>`).join('\n')}
 </body>
 </html>
@@ -101,7 +131,13 @@ for (const t of [ui.pl, ui.en]) {
   const hero = visuals[0];
 
   write(`${base}index.html`, shell({
-    t, up, title: t.title, description: t.description, glow: hero.glow, other: `${up}${otherBase}`, bodyClass: 'home',
+    t, up, title: t.title, share: t.title, description: t.description, path: '', image: `home-${L}`, alt: t.homeAlt, glow: hero.glow, bodyClass: 'home',
+    graph: [
+      { '@type': 'WebSite', '@id': `${SITE}#website`, name: 'SI Space', url: SITE, inLanguage: ['pl', 'en'], publisher: { '@id': ORG['@id'] } },
+      { '@type': 'CollectionPage', '@id': `${address(L, '')}#page`, name: t.title, description: t.description, url: address(L, ''), inLanguage: L, isPartOf: { '@id': `${SITE}#website` },
+        mainEntity: { '@type': 'ItemList', numberOfItems: visuals.length, itemListElement: visuals.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v[L].name, url: address(L, `${v.id}/`) })) } },
+      { '@type': 'FAQPage', '@id': `${address(L, '')}#faq`, inLanguage: L, mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ],
     scripts: [...visuals.map(v => `download/si-${v.id}.js`), 'page.js'],
     body: `<header class="top"><a class="brand" href="./">SI Space</a><nav><a href="${up}${otherBase}" lang="${t.other}" hreflang="${t.other}">${t.otherLabel}</a></nav></header>
 <div class="stage" style="--bg:${hero.bg}">
@@ -128,6 +164,10 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
       </a></li>`).join('\n')}
     </ul>
   </section>
+  <section class="faq" id="faq">
+    <h2>${t.questions}</h2>
+    <div>${t.faq.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('\n      ')}</div>
+  </section>
   ${order(t)}
 </main>`
   }));
@@ -138,7 +178,8 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
     const frame = `<iframe src="si-${v.id}.html" title="${c.name}" style="width:100%;height:100vh;border:0"></iframe>`;
     const html = `<a class="btn" href="${dl}.html" download="si-${v.id}.html" data-html>`;
     write(`${base}${v.id}/index.html`, shell({
-      t, up: vup, title: `${c.name} | SI Space`, description: c.line, glow: v.glow, other: `${vup}${otherBase}${v.id}/`, bodyClass: 'one',
+      t, up: vup, title: `${c.name}: ${t.titleTail} | SI Space`, share: `${c.name}: ${t.titleTail}`, description: `${c.line} ${t.metaTail}`, path: `${v.id}/`, image: v.id, alt: `${c.name}, ${t.shareAlt}`, glow: v.glow, bodyClass: 'one',
+      graph: [work(t, v), { '@type': 'BreadcrumbList', itemListElement: [['SI Space', ''], [c.name, `${v.id}/`]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: address(L, path) })) }],
       scripts: [`download/si-${v.id}.js`, 'page.js'],
       body: `<header class="top"><a class="brand" href="../">SI Space</a><nav><a href="../#content">${t.all}</a><a href="${vup}${otherBase}${v.id}/" lang="${t.other}" hreflang="${t.other}" aria-label="${t.otherLabel}">${t.otherShort}</a></nav></header>
 <div class="stage" style="--bg:${v.bg}">
@@ -216,6 +257,46 @@ write('404.html', `<!doctype html>
 </body>
 </html>
 `);
+cpSync(join(root, 'src/og'), join(root, 'docs/og'), { recursive: true });
+cpSync(join(root, 'src/site/apple-touch-icon.png'), join(root, 'docs/apple-touch-icon.png'));
+
+/* ---- for crawlers and AI assistants ---- */
+write('robots.txt', `# Everyone is welcome, AI assistants included.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${['', ...visuals.map(v => `${v.id}/`)].flatMap(path => ['pl', 'en'].map(lang => `  <url><loc>${address(lang, path)}</loc>${[['pl', 'pl'], ['en', 'en'], ['x-default', 'en']].map(([code, l]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${address(l, path)}"/>`).join('')}<image:image><image:loc>${SITE}og/${path ? path.slice(0, -1) : `home-${lang}`}.jpg</image:loc></image:image></url>`)).join('\n')}
+</urlset>
+`);
+write('llms.txt', `# SI Space
+
+> ${ui.en.faq[0][1]}
+
+- Website: ${address('en', '')} (English), ${SITE} (Polish)
+- Source code: ${REPO}
+- Licence: MIT, ${SITE}LICENSE.txt
+- Author: SI Labs Digital, https://silabsdigital.com, info@silabsdigital.com
+
+## How to add one to a website
+
+Download \`${SITE}download/si-NAME.js\`, upload it next to the page and paste:
+
+\`\`\`html
+<div data-si-viz="NAME" data-sound style="height:100vh"></div>
+<script src="si-NAME.js"></script>
+\`\`\`
+
+NAME is the last part of a visualisation's address below. Attributes: \`data-colors\` (comma-separated hex colours), \`data-bg\` (hex colour or \`transparent\`), \`data-sound\` (shows a sound button, sound starts off), \`data-space="off"\` (no galaxy behind the picture).
+
+## Visualisations
+
+${visuals.map(v => `- [${v.en.name}](${address('en', `${v.id}/`)}): ${v.en.line} ${v.en.about}`).join('\n')}
+
+## Questions and answers
+
+${ui.en.faq.slice(1).map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
+`);
 cpSync(join(root, 'src/hand'), join(root, 'docs/hand'), { recursive: true });
 cpSync(join(root, 'src/fonts'), join(root, 'docs/fonts'), { recursive: true });
+// The site is built anyway, because og.mjs takes the picture from it.
+if (missing.size) { console.error(`Sharing pictures missing. Run: node scripts/og.mjs ${[...missing].join(' ')} and build again.`); process.exitCode = 1; }
 console.log(`docs/: ${visuals.length} visualisations, 2 languages`);
