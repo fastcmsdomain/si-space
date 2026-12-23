@@ -79,8 +79,9 @@ function mount(host, options) {
 
   var S = {
     g: g, W: 0, H: 0, t: 0, preview: preview, calm: reduce.matches,
-    // Pointer: x/y are eased, tx/ty the target, vx/vy speed in px/s, power 0..1. "auto" means nobody is touching it.
-    p: { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, power: 0, auto: true },
+    // Pointer: x/y are eased, tx/ty the target, vx/vy speed in px/s, power 0..1. "auto" means nobody is touching it,
+    // "down" that a finger or the mouse button is held, "remote" that point() moves it, for example a hand in front of a camera.
+    p: { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, power: 0, auto: true, down: false, remote: false },
     rgb: function (t) {
       var n = colors.length - 1;
       if (n < 1) return colors[0];
@@ -304,31 +305,34 @@ function mount(host, options) {
     clearTimeout(leave);
     leave = setTimeout(function () { S.p.auto = true; hear(); }, ms);
   }
-  function move(x, y) {
+  function move(x, y, remote) {
     if (!seen) return;
     var q = at(x, y), p = S.p;
+    p.remote = !!remote;
     if (!q) { if (!p.auto) release(250); return; }
     clearTimeout(leave);
     if (p.auto) { p.x = q.x; p.y = q.y; p.auto = false; hear(); }
     p.tx = q.x; p.ty = q.y;
     if (S.calm) wake();
   }
-  function press(x, y, target) {
+  function press(x, y, target, remote) {
     if (!seen || paused || (target && target.closest && target.closest('a,button,input,select,textarea,label,[data-scroll]'))) return;
     var q = at(x, y);
     if (!q) return;
-    move(x, y);
+    move(x, y, remote);
+    S.p.down = !remote;
     hit(q.x, q.y);
   }
   // Touch has its own passive listeners: they keep reporting while the page scrolls, pointer events do not.
   var listeners = [
     [window, 'pointermove', function (e) { if (e.pointerType !== 'touch') move(e.clientX, e.clientY); }],
     [window, 'pointerdown', function (e) { if (e.pointerType !== 'touch' && e.button === 0) press(e.clientX, e.clientY, e.target); }],
+    [window, 'pointerup', function (e) { if (e.pointerType !== 'touch') S.p.down = false; }],
     [document.documentElement, 'pointerleave', function () { release(250); }],
     [window, 'touchstart', function (e) { var t = e.changedTouches[0]; move(t.clientX, t.clientY); press(t.clientX, t.clientY, e.target); }],
     [window, 'touchmove', function (e) { var t = e.changedTouches[0]; move(t.clientX, t.clientY); }],
-    [window, 'touchend', function () { release(900); }],
-    [window, 'touchcancel', function () { release(900); }],
+    [window, 'touchend', function () { S.p.down = false; release(900); }],
+    [window, 'touchcancel', function () { S.p.down = false; release(900); }],
     [document, 'visibilitychange', play]
   ];
   listeners.forEach(function (l) { l[0].addEventListener(l[1], l[2], { passive: true }); });
@@ -347,7 +351,7 @@ function mount(host, options) {
     point: function (x, y, click) {
       if (x === null) { release(250); return; }
       var r = host.getBoundingClientRect(), cx = r.left + x * r.width, cy = r.top + y * r.height;
-      if (click) press(cx, cy); else move(cx, cy);
+      if (click) press(cx, cy, null, true); else move(cx, cy, true);
     },
     pause: function () { paused = true; play(); },
     play: function () { paused = false; play(); },
@@ -632,7 +636,8 @@ function makeSpace(S, tint) {
 }
 
 /* Backrooms: an endless maze of empty rooms, drawn by a shader. A swipe walks up, down, left or right through it.
-   Swiping into a wall slips through to another level, and a plain tap makes the lights fail. */
+   So does a tap on one side, or a wave of a hand in front of the camera. Walking into a wall slips through to another level,
+   and a tap in the middle makes the lights fail. It wanders by itself only until somebody takes over. */
 var VIZ = {
   // One colour for the walls of each level, in the order of LEVELS.
   colors: ['#D8BE5A', '#8D9A94', '#8A5A3A', '#BFE9E6', '#A8323A', '#D9D2CC'],
@@ -657,25 +662,28 @@ var VIZ = {
 
   init: function (S) {
     if (S.gl === undefined) setup(S);
-    if (S.level === undefined) { S.level = 0; S.moves = 0; S.nextNoise = 2; S.scale = 1; S.lag = 0.016; S.label = 0; S.hint = 1; S.wander = 1.5; S.dark = 0; S.glitch = 0; enter(S, 0); }
+    if (S.level === undefined) { S.level = 0; S.moves = 0; S.nextNoise = 2; S.scale = 1; S.lag = 0.016; S.label = 0; S.wander = 1.5; S.dark = 0; S.glitch = 0; enter(S, 0); }
   },
   // Pressing starts a swipe; frame() watches where the finger goes next.
   tap: function (S, x, y) { if (!S.p.auto) S.press = { x: x, y: y, t: S.t }; },
 
   frame: function (S, dt) {
     var p = S.p, g = S.g, W = S.W, H = S.H, d = S.press;
+    if (!p.auto && !S.preview && !S.mine) { S.mine = true; S.next = null; }
     if (d) {
       var dx = p.tx - d.x, dy = p.ty - d.y, far = Math.max(Math.abs(dx), Math.abs(dy));
       if (far > Math.min(46, Math.min(W, H) * 0.09)) {
-        S.press = null; S.hint = 0;
+        S.press = S.trail = null;
         swipe(S, Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy < 0 ? 0 : 2), false);
-      } else if (S.t - d.t > 0.45) { S.press = null; blackout(S); }
-    }
-    if (p.auto && !S.walk && !S.next && (S.wander -= dt) < 0) { S.wander = rand(0.8, 2.6); wander(S); }
+      } else if (p.remote ? S.t - d.t > 0.45 : !p.down) { S.press = null; touch(S, d); }
+    } else if (p.remote && !p.auto) wave(S); else S.trail = null;
+    // The arrows show at the start, and again when the player stands still for a while.
+    S.still = S.walk || S.dark > 0 ? 0 : (S.still || 0) + dt; S.hint = !S.used || S.still > 7;
+    if (!S.mine && p.auto && !S.walk && !S.next && (S.wander -= dt) < 0) { S.wander = rand(0.8, 2.6); wander(S); }
     walk(S, dt);
     S.dark = Math.max(0, S.dark - dt); S.glitch = Math.max(0, S.glitch - dt * 1.5); S.label += dt;
     // Head: the pointer looks around a little, and the steps bob it.
-    var k = 1 - Math.exp(-dt * 5), amp = p.auto ? 0.35 : 1;
+    var k = 1 - Math.exp(-dt * 5), amp = !p.auto ? 1 : S.mine ? 0 : 0.35;
     S.look = S.look || [0, 0];
     S.look[0] += ((p.x / W * 2 - 1) * 0.36 * amp - S.look[0]) * k;
     S.look[1] += ((0.5 - p.y / H) * 0.34 * amp - S.look[1]) * k;
@@ -820,10 +828,27 @@ function enter(S, level) {
 }
 function another(S) { var n; do n = Math.random() * LEVELS.length | 0; while (n === S.level || n === S.before); S.before = S.level; return n; }
 
-function swipe(S, turn, auto) {
-  if (S.walk) { if (S.walk.k > 0.3 || auto) S.next = { turn: turn, auto: auto }; return; }
+// A tap: on one side a single room that way, in the middle, between the arrows, the lights.
+function dial(S) { return clamp(Math.min(S.W, S.H) * 0.13, 46, 92); }
+function touch(S, d) {
+  var dx = d.x - S.W / 2, dy = d.y - S.H * 0.46;
+  if (Math.hypot(dx, dy) < dial(S) * 0.7) blackout(S);
+  else swipe(S, Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy < 0 ? 0 : 2), false, 1);
+}
+// A hand in front of the camera cannot press and drag, so a quick wave counts as a swipe. The hand coming back does not.
+function wave(S) {
+  var x = S.p.tx / S.W, y = S.p.ty / S.H, l = S.trail = (S.trail || []).filter(function (q) { return S.t - q.t < 0.45; });
+  l.push({ x: x, y: y, t: S.t });
+  var dx = x - l[0].x, dy = y - l[0].y, dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy < 0 ? 0 : 2), since = S.t - (S.waved || -9);
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 0.3 || since < 0.7 || (since < 1.6 && dir === (S.wavedTo + 2) % 4)) return;
+  S.waved = S.t; S.wavedTo = dir; S.trail = null;
+  swipe(S, dir, false);
+}
+function swipe(S, turn, auto, rooms) {
+  if (!auto) S.used = true;
+  if (S.walk) { if (S.walk.k > 0.3 || auto) S.next = { turn: turn, auto: auto, rooms: rooms }; return; }
   var dir = (S.dir + turn) % 4, mx = Math.floor(S.x / ROOM), mz = Math.floor(S.z / ROOM), n = 0, from = S.yaw;
-  while (n < 2 && way(S, mx, mz, dir) !== 1) { n++; mx += STEP[dir][0]; mz += STEP[dir][1]; }
+  while (n < (rooms || 2) && way(S, mx, mz, dir) !== 1) { n++; mx += STEP[dir][0]; mz += STEP[dir][1]; }
   S.moves++;
   // After a while any passage may lead somewhere else. A wall always does.
   var slip = !n || S.moves > 6;
@@ -851,13 +876,13 @@ function walk(S, dt) {
     if (w.slip && !w.torn && go > 0.55) { w.torn = true; S.glitch = 1; if (S.snd && !w.auto) tear(S.snd); }
     if (w.slip && go > 0.8) { S.walk = null; enter(S, another(S)); S.glitch = 0.85; }
     else if (w.k >= 1) S.walk = null;
-    if (!S.walk) { S.bob = 0; if (S.next) { var n = S.next; S.next = null; swipe(S, n.turn, n.auto); } }
+    if (!S.walk) { S.bob = 0; if (S.next) { var n = S.next; S.next = null; swipe(S, n.turn, n.auto, n.rooms); } }
   }
   if (S.map) survey(S);
 }
 // The lights fail, and for a moment somebody stands further down the hall.
 function blackout(S) {
-  S.dark = 1.7; S.hint = 0;
+  S.dark = 1.7; S.used = true;
   var mx = Math.floor(S.x / ROOM), mz = Math.floor(S.z / ROOM), n = 0, d = STEP[S.dir];
   while (n < 3 && way(S, mx, mz, S.dir) !== 1) { n++; mx += d[0]; mz += d[1]; }
   S.figure = n > 1 ? [mx * ROOM + 3 + d[1] * 0.5, mz * ROOM + 3 + d[0] * 0.5] : null;
@@ -1007,10 +1032,10 @@ function overlay(S) {
     g.fillStyle = 'rgba(0,0,0,' + (a * 0.55).toFixed(2) + ')'; g.fillText(LEVELS[S.level].name, W / 2 + 2, H * 0.24 + 2);
     g.fillStyle = 'rgba(255,255,240,' + (a * 0.92).toFixed(2) + ')'; g.fillText(LEVELS[S.level].name, W / 2, H * 0.24);
   }
-  // Four arrows until the first swipe.
+  // Four arrows. Tapping beside them walks too.
   S.hintA = (S.hintA === undefined ? 1 : S.hintA) + ((S.hint ? 1 : 0) - (S.hintA === undefined ? 1 : S.hintA)) * 0.08;
   if (S.hintA < 0.02) return;
-  var r = clamp(U * 0.13, 46, 92), q = r * 0.2, beat = Math.floor(S.t * 1.6) % 4;
+  var r = dial(S), q = r * 0.2, beat = Math.floor(S.t * 1.6) % 4;
   g.lineCap = g.lineJoin = 'round';
   for (i = 0; i < 4; i++) {
     g.save(); g.translate(W / 2, H * 0.46); g.rotate(i * Math.PI / 2); g.translate(0, -r - (beat === i ? r * 0.12 : 0));

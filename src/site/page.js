@@ -27,6 +27,8 @@
     var picture = document.querySelector('.stage .viz');
     picture.addEventListener('pointerdown', function () { info.open = false; });
     var guard = function () { if (info.open) picture.setAttribute('data-scroll', ''); else setTimeout(function () { if (!info.open) picture.removeAttribute('data-scroll'); }, 350); };
+    // Whoever closes the note is about to play, so the picture stops wandering on its own.
+    info.addEventListener('toggle', function () { if (!info.open && picture.__siViz) picture.__siViz.point(0.5, 0.5); });
     info.addEventListener('toggle', guard); guard();
   }
 

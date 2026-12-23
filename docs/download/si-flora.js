@@ -78,8 +78,9 @@ function mount(host, options) {
 
   var S = {
     g: g, W: 0, H: 0, t: 0, preview: preview, calm: reduce.matches,
-    // Pointer: x/y are eased, tx/ty the target, vx/vy speed in px/s, power 0..1. "auto" means nobody is touching it.
-    p: { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, power: 0, auto: true },
+    // Pointer: x/y are eased, tx/ty the target, vx/vy speed in px/s, power 0..1. "auto" means nobody is touching it,
+    // "down" that a finger or the mouse button is held, "remote" that point() moves it, for example a hand in front of a camera.
+    p: { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, power: 0, auto: true, down: false, remote: false },
     rgb: function (t) {
       var n = colors.length - 1;
       if (n < 1) return colors[0];
@@ -303,31 +304,34 @@ function mount(host, options) {
     clearTimeout(leave);
     leave = setTimeout(function () { S.p.auto = true; hear(); }, ms);
   }
-  function move(x, y) {
+  function move(x, y, remote) {
     if (!seen) return;
     var q = at(x, y), p = S.p;
+    p.remote = !!remote;
     if (!q) { if (!p.auto) release(250); return; }
     clearTimeout(leave);
     if (p.auto) { p.x = q.x; p.y = q.y; p.auto = false; hear(); }
     p.tx = q.x; p.ty = q.y;
     if (S.calm) wake();
   }
-  function press(x, y, target) {
+  function press(x, y, target, remote) {
     if (!seen || paused || (target && target.closest && target.closest('a,button,input,select,textarea,label,[data-scroll]'))) return;
     var q = at(x, y);
     if (!q) return;
-    move(x, y);
+    move(x, y, remote);
+    S.p.down = !remote;
     hit(q.x, q.y);
   }
   // Touch has its own passive listeners: they keep reporting while the page scrolls, pointer events do not.
   var listeners = [
     [window, 'pointermove', function (e) { if (e.pointerType !== 'touch') move(e.clientX, e.clientY); }],
     [window, 'pointerdown', function (e) { if (e.pointerType !== 'touch' && e.button === 0) press(e.clientX, e.clientY, e.target); }],
+    [window, 'pointerup', function (e) { if (e.pointerType !== 'touch') S.p.down = false; }],
     [document.documentElement, 'pointerleave', function () { release(250); }],
     [window, 'touchstart', function (e) { var t = e.changedTouches[0]; move(t.clientX, t.clientY); press(t.clientX, t.clientY, e.target); }],
     [window, 'touchmove', function (e) { var t = e.changedTouches[0]; move(t.clientX, t.clientY); }],
-    [window, 'touchend', function () { release(900); }],
-    [window, 'touchcancel', function () { release(900); }],
+    [window, 'touchend', function () { S.p.down = false; release(900); }],
+    [window, 'touchcancel', function () { S.p.down = false; release(900); }],
     [document, 'visibilitychange', play]
   ];
   listeners.forEach(function (l) { l[0].addEventListener(l[1], l[2], { passive: true }); });
@@ -346,7 +350,7 @@ function mount(host, options) {
     point: function (x, y, click) {
       if (x === null) { release(250); return; }
       var r = host.getBoundingClientRect(), cx = r.left + x * r.width, cy = r.top + y * r.height;
-      if (click) press(cx, cy); else move(cx, cy);
+      if (click) press(cx, cy, null, true); else move(cx, cy, true);
     },
     pause: function () { paused = true; play(); },
     play: function () { paused = false; play(); },
