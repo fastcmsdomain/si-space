@@ -77,12 +77,14 @@ ${scripts.map(s => `<script src="${up}${s}"></script>`).join('\n')}
 </html>
 `;
 }
-const pauseButton = (t, pause, resume) => `<button class="btn line" type="button" id="pause" data-pause="${pause}" data-resume="${resume}">${pause}</button>`;
+// Buttons over the picture carry a full label and a short one, which phones show so that they fit in one row.
+const label = (long, short) => `<span class="long">${long}</span><span class="short">${short}</span>`;
+const pauseButton = (t, pause, resume) => `<button class="btn line" type="button" id="pause" data-pause="${pause}" data-resume="${resume}" data-pause-short="${t.pauseShort}" data-resume-short="${t.resumeShort}">${label(pause, t.pauseShort)}</button>`;
 
-const soundButton = t => `<button class="btn line" type="button" id="sound" aria-pressed="false" data-on="${t.soundOff}" data-off="${t.soundOn}">${t.soundOn}</button>`;
+const soundButton = t => `<button class="btn line" type="button" id="sound" aria-pressed="false" data-on="${t.soundOff}" data-off="${t.soundOn}">${label(t.soundOn, t.sound)}</button>`;
 
 // Hidden until page.js finds a camera interface.
-const handButton = t => `<button class="btn line" type="button" id="hand" aria-pressed="false" data-on="${t.handOff}" data-off="${t.handOn}" hidden>${t.handOn}</button>`;
+const handButton = t => `<button class="btn line" type="button" id="hand" aria-pressed="false" data-on="${t.handOff}" data-off="${t.handOn}" hidden>${label(t.handOn, t.handShort)}</button>`;
 const handNote = t => `<p class="hand-note" id="hand-note" role="status" ${Object.entries(t.handSay).map(([k, v]) => `data-${k}="${v}"`).join(' ')}></p>`;
 
 // The subject names the visualisation, so the request says what the visitor was looking at.
@@ -144,7 +146,7 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
   <div class="stage-text">
     <h1>${c.name}</h1>
     <p>${c.line}</p>
-    <div class="row">${html}${t.download}</a>${soundButton(t)}${handButton(t)}<a class="btn line" href="#add">${t.addLink}</a>${pauseButton(t, t.pauseOne, t.resumeOne)}</div>
+    <div class="row">${html}${t.download}</a>${soundButton(t)}${handButton(t)}<a class="btn line" href="#add">${label(t.addLink, t.addShort)}</a>${pauseButton(t, t.pauseOne, t.resumeOne)}</div>
     ${handNote(t)}
   </div>
 </div>
