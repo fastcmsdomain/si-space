@@ -1,8 +1,44 @@
-# SI Space
+# SI Space: free interactive animations for websites
 
-Twenty-nine interactive visualisations with sound for any website. They react to mouse, touch and clicks, and each one is a single file with no dependencies.
+[![A mosaic of colourful animations from SI Space](src/og/home-en.jpg)](https://space.silabsdigital.com/en/)
+
+SI Space is a set of twenty-nine free interactive animations with sound for any website. They react to mouse, touch and clicks, and each one is a single JavaScript file with no dependencies, under the MIT licence. Use them as an animated background, a hero section or a page of their own.
 
 **Live demo and downloads: https://space.silabsdigital.com/en/**
+
+## The visualisations
+
+| Name | What you see | `data-si-viz` |
+| --- | --- | --- |
+| [Storm](https://space.silabsdigital.com/en/storm/) | Lightning jumps to the cursor, and a tap brings a strike down from the sky. | `storm` |
+| [Hive](https://space.silabsdigital.com/en/hive/) | Hexagonal columns rise under your finger while current runs along the comb. | `hive` |
+| [Prism](https://space.silabsdigital.com/en/prism/) | A sheet of triangles bends under the cursor and shatters when you click. | `prism` |
+| [Strings](https://space.silabsdigital.com/en/strings/) | A harp made of light. Drag across it and every string rings in its own colour. | `strings` |
+| [Warp](https://space.silabsdigital.com/en/warp/) | A flight through glowing gates. The cursor steers and a tap fires the boost. | `warp` |
+| [Orbit](https://space.silabsdigital.com/en/orbit/) | A planet of points you can spin. A tap sends discharges across the globe. | `orbit` |
+| [Medusa](https://space.silabsdigital.com/en/medusa/) | An electric jellyfish made of light swims after you and frees its young when touched. | `medusa` |
+| [Horizon](https://space.silabsdigital.com/en/horizon/) | A black hole bends the light of its own disc. Feed it a star. | `horizon` |
+| [Plasma](https://space.silabsdigital.com/en/plasma/) | Living liquid drawn only with flowing lines. Your cursor is one of its drops. | `plasma` |
+| [Flora](https://space.silabsdigital.com/en/flora/) | A flower no one has catalogued. Every tap grows a new species. | `flora` |
+| [Tesseract](https://space.silabsdigital.com/en/tesseract/) | Solids from the fourth dimension turn through ours. A tap folds one into the next. | `tesseract` |
+| [Tide](https://space.silabsdigital.com/en/tide/) | An opal ocean under an eclipse. The water rises to your hand, and a tap calls down a meteor. | `tide` |
+| [Metropolis](https://space.silabsdigital.com/en/metropolis/) | An endless city at night. Towers rise under your finger, and a tap cuts the power. | `metropolis` |
+| [Cipher](https://space.silabsdigital.com/en/cipher/) | A lock from another civilisation. Turn its rings by hand, and a tap opens the gate. | `cipher` |
+| [Kaleido](https://space.silabsdigital.com/en/kaleido/) | You paint and sixteen mirrors repeat. Every move makes a mandala. | `kaleido` |
+| [Ink](https://space.silabsdigital.com/en/ink/) | Fluorescent dye in dark water. Stir it with your finger. | `ink` |
+| [Cranes](https://space.silabsdigital.com/en/cranes/) | A paper world at dusk. A flock of origami follows your hand. | `cranes` |
+| [Marbles](https://space.silabsdigital.com/en/marbles/) | Polished planets with real weight. Every knock plays a note. | `marbles` |
+| [Rave](https://space.silabsdigital.com/en/rave/) | A warehouse at four in the morning. Lasers chase your hand and the crowd jumps to the kick. | `rave` |
+| [Glitch](https://space.silabsdigital.com/en/glitch/) | A test card you tear apart by hand. It tries to heal, but you never let it. | `glitch` |
+| [Acid](https://space.silabsdigital.com/en/acid/) | A chequered floor that refuses to lie flat, and far too many smiles. | `acid` |
+| [Vinyl](https://space.silabsdigital.com/en/vinyl/) | One enormous record to scratch, and a whole shop of others flying around it. | `vinyl` |
+| [Riot](https://space.silabsdigital.com/en/riot/) | A poster that shouts. Giant letters shove their way towards your hand. | `riot` |
+| [Collider](https://space.silabsdigital.com/en/collider/) | Ink on white paper. Particles curl into spirals and leave their tracks behind. | `collider` |
+| [Coral](https://space.silabsdigital.com/en/coral/) | Chemistry that grows. You feed it by hand and it draws living mazes. | `coral` |
+| [Arcade](https://space.silabsdigital.com/en/arcade/) | A coin-operated war in big square pixels. Your hand is the ship. | `arcade` |
+| [Eyes](https://space.silabsdigital.com/en/eyes/) | A whole wall of eyes, and every one is looking at you. | `eyes` |
+| [Noodles](https://space.silabsdigital.com/en/noodles/) | Glossy tubes that wriggle without end and leave no empty space. | `noodles` |
+| [Backrooms](https://space.silabsdigital.com/en/backrooms/) | Empty rooms without end. Swipe to walk on. | `backrooms` |
 
 ## Add one to your website
 
@@ -15,7 +51,7 @@ Download a script from the site (or from `docs/download/`), upload it next to yo
 
 | Attribute | Meaning |
 | --- | --- |
-| `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit`, `medusa`, `horizon`, `plasma`, `flora`, `tesseract`, `tide`, `metropolis`, `cipher`, `kaleido`, `ink`, `cranes`, `marbles`, `rave`, `glitch`, `acid`, `vinyl`, `riot`, `collider`, `coral`, `arcade`, `eyes`, `noodles`, `backrooms` |
+| `data-si-viz` | the name of the visualisation, from the table above |
 | `data-colors` | comma-separated colours, e.g. `#ff00ff,#38c6ff` |
 | `data-sound` | shows a sound button (sound always starts off) |
 | `data-space` | `off` removes the galaxy in the background |
@@ -47,7 +83,11 @@ python3 -m http.server 8000 -d docs         # preview: http://localhost:8000
 - `src/site/`: site styles and script
 - `docs/`: build output, do not edit by hand
 
-To add a visualisation, create `src/viz/name.js`, add an entry in `content.mjs` and run the build.
+To add a visualisation, create `src/viz/name.js`, add an entry in `content.mjs`, run the build, make its sharing picture with `node scripts/og.mjs name` and run the build again.
+
+## Search, AI assistants and sharing
+
+The build writes everything from `content.mjs`, in both languages: titles and descriptions, canonical and `hreflang` links, Open Graph and X (Twitter) cards, JSON-LD (organisation, website, list of visualisations, source code, breadcrumbs, questions and answers), `sitemap.xml`, `robots.txt` and `llms.txt`. The sharing pictures are in `src/og/`, made by `scripts/og.mjs` (needs Playwright; the build does not).
 
 ## Deployment
 

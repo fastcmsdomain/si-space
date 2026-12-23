@@ -1,0 +1,16 @@
+{
+  "name": "si-space",
+  "version": "1.0.0",
+  "private": true,
+  "description": "29 free interactive animations with sound for any website. Mouse, touch and webcam hand control. One JavaScript file each, no dependencies.",
+  "homepage": "https://space.silabsdigital.com/en/",
+  "repository": { "type": "git", "url": "git+https://github.com/fastcmsdomain/si-space.git" },
+  "bugs": "https://github.com/fastcmsdomain/si-space/issues",
+  "license": "MIT",
+  "author": "SI Labs Digital <info@silabsdigital.com> (https://silabsdigital.com)",
+  "keywords": ["interactive animation", "website background", "animated background", "hero animation", "canvas", "webgl", "web audio", "visualization", "generative art", "creative coding", "mediapipe", "hand tracking", "vanilla javascript", "no dependencies"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "og": "node scripts/og.mjs"
+  }
+}
