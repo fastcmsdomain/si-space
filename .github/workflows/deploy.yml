@@ -62,7 +62,7 @@ jobs:
         run: |
           missing=0
           for name in HOST REMOTE_USER PORT KEY KNOWN; do
-            [ -n "${!name}" ] || { echo "::error::Missing secret for $name (see README, Wdrożenie)"; missing=1; }
+            [ -n "${!name}" ] || { echo "::error::Missing secret for $name (see README, Deployment)"; missing=1; }
           done
           exit $missing
 

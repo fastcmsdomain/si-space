@@ -1,61 +1,74 @@
 # SI Space
 
-Dwadzieścia osiem interaktywnych wizualizacji z dźwiękiem na strony WWW: Burza, Ul, Pryzmat, Struny, Tunel, Orbita, Meduza, Horyzont, Plazma, Flora, Tesserakt, Przypływ, Metropolia, Szyfr, Kalejdoskop, Atrament, Żurawie, Kule, Rave, Usterka, Acid, Winyl, Krzyk, Zderzacz, Koral, Automat, Oczy i Makaron. Reagują na mysz i dotyk. Każda to jeden plik bez zależności.
+Twenty-eight interactive visualisations with sound for any website. They react to mouse, touch and clicks, and each one is a single file with no dependencies.
 
-## Uruchomienie
+**Live demo and downloads: https://space.silabsdigital.com/en/**
 
-```
-node scripts/build.mjs                      # buduje stronę do docs/
-python3 -m http.server 8000 -d docs         # podgląd: http://localhost:8000
-```
+## Add one to your website
 
-`docs/` jest w repozytorium i przed commitem trzeba je przebudować (sprawdza to GitHub Actions).
-
-## Wdrożenie
-
-Każdy push do `main` publikuje `docs/` na https://space.silabsdigital.com (`.github/workflows/deploy.yml`, rsync przez SSH do `domains/space.silabsdigital.com/public_html`). Pull requesty tylko sprawdzają build. Sekrety w Settings > Secrets and variables > Actions, te same co w `si-labs-digital`:
-
-| Sekret | Wartość |
-| --- | --- |
-| `HOSTIDO_HOST` | adres serwera |
-| `HOSTIDO_USER` | konto SSH |
-| `HOSTIDO_SSH_PORT` | port SSH |
-| `HOSTIDO_SSH_KEY` | klucz prywatny do wdrożeń |
-| `HOSTIDO_KNOWN_HOSTS` | wynik `ssh-keyscan -p PORT HOST` |
-
-Ścieżka celowo nie jest sekretem: `rsync --delete` czyści folder docelowy, a na tym samym koncie leży silabsdigital.com.
-
-## Osadzenie wizualizacji
+Download a script from the site (or from `docs/download/`), upload it next to your page and paste:
 
 ```html
 <div data-si-viz="storm" style="height:100vh"></div>
 <script src="si-storm.js"></script>
 ```
 
-| Atrybut | Znaczenie |
+| Attribute | Meaning |
 | --- | --- |
 | `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit`, `medusa`, `horizon`, `plasma`, `flora`, `tesseract`, `tide`, `metropolis`, `cipher`, `kaleido`, `ink`, `cranes`, `marbles`, `rave`, `glitch`, `acid`, `vinyl`, `riot`, `collider`, `coral`, `arcade`, `eyes`, `noodles` |
-| `data-colors` | kolory po przecinku, np. `#ff00ff,#38c6ff` |
-| `data-sound` | pokazuje przycisk dźwięku (dźwięk zawsze startuje wyłączony) |
-| `data-space` | `off` wyłącza galaktykę w tle |
-| `data-bg` | kolor tła albo `transparent` (na ciemną stronę) (Żurawie mają własne niebo i nie zmieniają tła) |
+| `data-colors` | comma-separated colours, e.g. `#ff00ff,#38c6ff` |
+| `data-sound` | shows a sound button (sound always starts off) |
+| `data-space` | `off` removes the galaxy in the background |
+| `data-bg` | background colour or `transparent` (for a dark page); `cranes` has its own sky and ignores it |
 
-Z kodu: `SiViz.storm.mount(element, { colors, bg })` zwraca `{ sound, set, point, pause, play, destroy }`. `point(x, y, klik)` steruje obrazem z innego źródła niż mysz (x i y od 0 do 1), a `point(null)` puszcza.
+From code, `SiViz.storm.mount(element, { colors, bg })` returns `{ sound, set, point, pause, play, destroy }`. `point(x, y, click)` drives the picture from something other than a mouse (x and y from 0 to 1), and `point(null)` lets go.
 
-## Sterowanie ręką
+## Hand control
 
-Na stronie każdej wizualizacji przycisk „Steruj ręką” włącza kamerę (`src/hand/hand.js`). Dłoń rozpoznaje MediaPipe z `src/hand/vendor` (około 22 MB, pobierane dopiero po kliknięciu), w całości w przeglądarce, bez wysyłania obrazu. Wymaga HTTPS. Pliki do pobrania dla innych stron tej funkcji nie zawierają.
+On each visualisation's page, the hand control button turns on the camera (`src/hand/hand.js`). MediaPipe (`src/hand/vendor`, about 22 MB, loaded only after the click) recognises the hand entirely in the browser, and no image is sent anywhere. It needs HTTPS. The downloadable files do not include this feature.
 
-## Struktura
+## Run it locally
 
-- `src/core.js`: płótno, poświata, mysz i dotyk, zatrzymywanie poza ekranem, `prefers-reduced-motion`
-- `src/sound.js`: synteza dźwięku (Web Audio), bez plików audio
-- `src/space.js`: mgławice, galaktyka i gwiazdy w tle
-- `src/viz/*.js`: po jednym pliku na wizualizację (`init`, `tap`, `frame`, `sound`, `galaxy`)
-- `src/site/content.mjs`: wszystkie teksty PL i EN oraz kolejność kart
-- `src/site/`: style i skrypt strony
-- `docs/`: wynik budowania, nie edytować ręcznie
+```
+node scripts/build.mjs                      # builds the site into docs/
+python3 -m http.server 8000 -d docs         # preview: http://localhost:8000
+```
 
-Nowa wizualizacja: dodaj `src/viz/nazwa.js`, wpis w `content.mjs` i uruchom build.
+`docs/` is committed, so rebuild it before each commit (GitHub Actions checks this).
 
-Kroje pisma: Tilt Neon i Instrument Sans, licencja SIL OFL (`src/fonts/`).
+## Structure
+
+- `src/core.js`: canvas, glow, mouse and touch, pausing off screen, `prefers-reduced-motion`
+- `src/sound.js`: sound synthesis (Web Audio), no audio files
+- `src/space.js`: nebulae, galaxy and stars in the background
+- `src/viz/*.js`: one file per visualisation (`init`, `tap`, `frame`, `sound`, `galaxy`)
+- `src/site/content.mjs`: all Polish and English texts, and the order of the cards
+- `src/site/`: site styles and script
+- `docs/`: build output, do not edit by hand
+
+To add a visualisation, create `src/viz/name.js`, add an entry in `content.mjs` and run the build.
+
+## Deployment
+
+Every push to `main` publishes `docs/` to https://space.silabsdigital.com (`.github/workflows/deploy.yml`, rsync over SSH to `domains/space.silabsdigital.com/public_html`). Pull requests only check the build. The secrets are in Settings > Secrets and variables > Actions:
+
+| Secret | Value |
+| --- | --- |
+| `HOSTIDO_HOST` | server address |
+| `HOSTIDO_USER` | SSH account |
+| `HOSTIDO_SSH_PORT` | SSH port |
+| `HOSTIDO_SSH_KEY` | private deployment key |
+| `HOSTIDO_KNOWN_HOSTS` | output of `ssh-keyscan -p PORT HOST` |
+
+The path is deliberately not a secret: `rsync --delete` clears the target folder, and silabsdigital.com lives on the same account.
+
+## Licence
+
+[MIT](LICENSE), copyright 2026 SI Labs Digital. You can use, change and sell the visualisations, also in commercial projects, as long as the copyright and licence notice at the top of each file stays in place.
+
+Want one made for your brand? Write to info@silabsdigital.com.
+
+Third-party parts keep their own licences:
+
+- Typefaces: Tilt Neon and Instrument Sans, SIL OFL licence (`src/fonts/`).
+- Hand recognition: MediaPipe, Apache License 2.0, with its licence and notice in `src/hand/vendor/`.

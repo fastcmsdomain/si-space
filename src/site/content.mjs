@@ -451,6 +451,9 @@ export const ui = {
     copy: 'Kopiuj kod', copied: 'Skopiowano', copyFail: 'Zaznacz kod i skopiuj go ręcznie',
     frame: 'Twój kreator stron nie przyjmuje skryptów? Pobierz stronę HTML, wgraj ją na serwer i osadź w ramce:',
     notes: 'Dźwięk jest zawsze wyłączony, dopóki odwiedzający sam go nie włączy. Animacja zatrzymuje się, gdy nie widać jej na ekranie. U osób, które w systemie ograniczyły ruch, pokazuje nieruchomy obraz i porusza się tylko w odpowiedzi na dotyk. Tekst i przyciski możesz umieścić nad animacją, nadal będą działać.',
+    licence: 'Wizualizacja jest darmowa, także na stronach firmowych i w projektach dla klientów. Zostaw tylko informację o autorze na początku pliku.', licenceLink: 'Licencja MIT',
+    order: 'Zamów własną wizualizację', orderText: 'Zrobimy animację tylko dla Twojej marki: w Twoich kolorach, z Twoim logo i dźwiękiem, na stronę główną, premierę produktu albo wydarzenie. Możemy też wstawić ją na Twoją stronę.',
+    orderButton: 'Napisz do nas', orderMail: 'Albo wyślij wiadomość na adres', orderSubject: 'Własna wizualizacja', mail: 'info@silabsdigital.com',
     others: 'Zobacz pozostałe', by: 'Projekt SI Labs Digital', noCanvas: 'Ta wizualizacja wymaga włączonego JavaScriptu.',
   },
   en: {
@@ -481,6 +484,9 @@ export const ui = {
     copy: 'Copy code', copied: 'Copied', copyFail: 'Select the code and copy it by hand',
     frame: 'Does your site builder block scripts? Download the HTML page, upload it to your server and embed it in a frame:',
     notes: 'Sound is always off until the visitor turns it on. The animation stops when it is off screen. For people who have reduced motion turned on, it shows a still picture and moves only in response to touch. You can place text and buttons over it and they will keep working.',
+    licence: 'This visualisation is free, also on company websites and in client projects. Just keep the author notice at the top of the file.', licenceLink: 'MIT licence',
+    order: 'Order your own visualisation', orderText: 'We will make an animation just for your brand: your colours, your logo and your sound, for a home page, a product launch or an event. We can also add it to your website.',
+    orderButton: 'Write to us', orderMail: 'Or send a message to', orderSubject: 'Custom visualisation', mail: 'info@silabsdigital.com',
     others: 'See the others', by: 'Made by SI Labs Digital', noCanvas: 'This visualisation needs JavaScript turned on.',
   }
 };

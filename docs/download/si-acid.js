@@ -1,9 +1,10 @@
-/* SI Space: Acid. https://silabsdigital.com
+/*! SI Space: Acid. https://space.silabsdigital.com
+   Copyright (c) 2026 SI Labs Digital. MIT License: https://space.silabsdigital.com/LICENSE.txt
    <div data-si-viz="acid" style="height:100vh"></div>
    <script src="si-acid.js"></script>
    Options on the div: data-colors="#hex,#hex", data-bg="#hex" or data-bg="transparent",
    data-sound for a sound button, data-space="off" for no galaxy behind it.
-   From code: SiViz.acid.mount(element, { colors, bg }) returns { sound, set, pause, play, destroy }. */
+   From code: SiViz.acid.mount(element, { colors, bg }) returns { sound, set, point, pause, play, destroy }. */
 (function () {
 'use strict';
 /* SI Space core: canvas, glow, pointer and lifecycle shared by every visualisation.

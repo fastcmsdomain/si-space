@@ -17,12 +17,13 @@ for (const v of visuals) {
   const source = read(`src/viz/${v.id}.js`);
   const { colors, bg } = new Function(`${source}; return VIZ;`)();
   Object.assign(v, { colors, bg, glow: colors[Math.min(1, colors.length - 1)] });
-  const script = `/* SI Space: ${v.en.name}. https://silabsdigital.com
+  const script = `/*! SI Space: ${v.en.name}. https://space.silabsdigital.com
+   Copyright (c) 2026 SI Labs Digital. MIT License: https://space.silabsdigital.com/LICENSE.txt
    <div data-si-viz="${v.id}" style="height:100vh"></div>
    <script src="si-${v.id}.js"></script>
    Options on the div: data-colors="#hex,#hex", data-bg="#hex" or data-bg="transparent",
    data-sound for a sound button, data-space="off" for no galaxy behind it.
-   From code: SiViz.${v.id}.mount(element, { colors, bg }) returns { sound, set, pause, play, destroy }. */
+   From code: SiViz.${v.id}.mount(element, { colors, bg }) returns { sound, set, point, pause, play, destroy }. */
 (function () {
 'use strict';
 ${core}
@@ -84,6 +85,14 @@ const soundButton = t => `<button class="btn line" type="button" id="sound" aria
 const handButton = t => `<button class="btn line" type="button" id="hand" aria-pressed="false" data-on="${t.handOff}" data-off="${t.handOn}" hidden>${t.handOn}</button>`;
 const handNote = t => `<p class="hand-note" id="hand-note" role="status" ${Object.entries(t.handSay).map(([k, v]) => `data-${k}="${v}"`).join(' ')}></p>`;
 
+// The subject names the visualisation, so the request says what the visitor was looking at.
+const order = (t, name) => `<section class="order">
+    <h2>${t.order}</h2>
+    <p>${t.orderText}</p>
+    <div class="row"><a class="btn" href="mailto:${t.mail}?subject=${encodeURIComponent(t.orderSubject + (name ? `: ${name}` : ''))}">${t.orderButton}</a></div>
+    <p>${t.orderMail} <a href="mailto:${t.mail}">${t.mail}</a></p>
+  </section>`;
+
 for (const t of [ui.pl, ui.en]) {
   const L = t.lang, base = L === 'pl' ? '' : 'en/', otherBase = L === 'pl' ? 'en/' : '';
   const up = L === 'pl' ? './' : '../';
@@ -117,6 +126,7 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
       </a></li>`).join('\n')}
     </ul>
   </section>
+  ${order(t)}
 </main>`
   }));
 
@@ -165,7 +175,9 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
       <div class="code"><pre tabindex="0"><code id="frame">${esc(frame)}</code></pre><button type="button" data-copy="frame" data-done="${t.copied}" data-fail="${t.copyFail}">${t.copy}</button></div>
       ${html.replace('class="btn"', 'class="btn line"')}${t.downloadHtml}</a></div>
     <p class="notes">${t.notes}</p>
+    <p class="notes">${t.licence} <a href="${vup}LICENSE.txt">${t.licenceLink}</a></p>
   </section>
+  ${order(t, c.name)}
   <section class="others">
     <h2>${t.others}</h2>
     <ul>${visuals.filter(o => o !== v).map(o => `<li><a href="../${o.id}/" style="--glow:${o.glow}">${o[L].name}</a></li>`).join('')}</ul>
@@ -179,6 +191,7 @@ write('style.css', read('src/site/style.css'));
 write('page.js', read('src/site/page.js'));
 write('favicon.svg', read('src/site/favicon.svg'));
 write('.nojekyll', '');
+write('LICENSE.txt', read('LICENSE'));
 write('.htaccess', read('src/site/htaccess'));
 // Served for any wrong address, at any depth, so its links start from the root.
 write('404.html', `<!doctype html>
