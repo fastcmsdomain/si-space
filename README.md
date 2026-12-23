@@ -62,6 +62,13 @@ Every push to `main` publishes `docs/` to https://space.silabsdigital.com (`.git
 
 The path is deliberately not a secret: `rsync --delete` clears the target folder, and silabsdigital.com lives on the same account.
 
-## Third-party parts
+## Licence
 
-Typefaces: Tilt Neon and Instrument Sans, SIL OFL licence (`src/fonts/`). Hand recognition: MediaPipe, with its licence and notice in `src/hand/vendor/`.
+[MIT](LICENSE), copyright 2026 SI Labs Digital. You can use, change and sell the visualisations, also in commercial projects, as long as the copyright and licence notice at the top of each file stays in place.
+
+Want one made for your brand? Write to info@silabsdigital.com.
+
+Third-party parts keep their own licences:
+
+- Typefaces: Tilt Neon and Instrument Sans, SIL OFL licence (`src/fonts/`).
+- Hand recognition: MediaPipe, Apache License 2.0, with its licence and notice in `src/hand/vendor/`.
