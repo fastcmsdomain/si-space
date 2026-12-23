@@ -1,6 +1,6 @@
 # SI Space
 
-Twenty-eight interactive visualisations with sound for any website. They react to mouse, touch and clicks, and each one is a single file with no dependencies.
+Twenty-nine interactive visualisations with sound for any website. They react to mouse, touch and clicks, and each one is a single file with no dependencies.
 
 **Live demo and downloads: https://space.silabsdigital.com/en/**
 
@@ -15,11 +15,12 @@ Download a script from the site (or from `docs/download/`), upload it next to yo
 
 | Attribute | Meaning |
 | --- | --- |
-| `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit`, `medusa`, `horizon`, `plasma`, `flora`, `tesseract`, `tide`, `metropolis`, `cipher`, `kaleido`, `ink`, `cranes`, `marbles`, `rave`, `glitch`, `acid`, `vinyl`, `riot`, `collider`, `coral`, `arcade`, `eyes`, `noodles` |
+| `data-si-viz` | `storm`, `hive`, `prism`, `strings`, `warp`, `orbit`, `medusa`, `horizon`, `plasma`, `flora`, `tesseract`, `tide`, `metropolis`, `cipher`, `kaleido`, `ink`, `cranes`, `marbles`, `rave`, `glitch`, `acid`, `vinyl`, `riot`, `collider`, `coral`, `arcade`, `eyes`, `noodles`, `backrooms` |
 | `data-colors` | comma-separated colours, e.g. `#ff00ff,#38c6ff` |
 | `data-sound` | shows a sound button (sound always starts off) |
 | `data-space` | `off` removes the galaxy in the background |
-| `data-bg` | background colour or `transparent` (for a dark page); `cranes` has its own sky and ignores it |
+| `data-bg` | background colour or `transparent` (for a dark page); `cranes` and `backrooms` paint their own surroundings and ignore it |
+| `data-swipe` | `backrooms` only: `off` lets vertical swipes scroll the page as well |
 
 From code, `SiViz.storm.mount(element, { colors, bg })` returns `{ sound, set, point, pause, play, destroy }`. `point(x, y, click)` drives the picture from something other than a mouse (x and y from 0 to 1), and `point(null)` lets go.
 

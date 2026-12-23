@@ -34,6 +34,7 @@ a{color:inherit}
 .stage::before{content:"";position:absolute;inset:0 0 auto;height:110px;z-index:1;background:linear-gradient(color-mix(in srgb,var(--ink) 80%,transparent),transparent);pointer-events:none}
 .stage-text{position:absolute;z-index:2;inset:auto var(--pad) clamp(28px,6vh,64px);display:grid;gap:18px;pointer-events:none}
 .stage-text a,.stage-text button{pointer-events:auto}
+.stage-text[data-scroll]{pointer-events:auto;touch-action:pan-y}
 .stage-text p{max-width:46ch;font-size:clamp(1.0625rem,1.4vw,1.25rem);text-shadow:0 0 14px var(--ink),0 0 4px var(--ink)}
 .stage h1{font-size:clamp(3.25rem,10vw,8.5rem);line-height:.98;text-shadow:0 0 34px color-mix(in srgb,var(--glow) 65%,transparent)}
 .btn[hidden],.btn .short{display:none}

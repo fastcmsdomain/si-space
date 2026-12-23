@@ -15,14 +15,14 @@ const core = ['core', 'sound', 'space'].map(f => read(`src/${f}.js`)).join('\n')
 /* ---- one self-contained script and one self-contained page per visualisation ---- */
 for (const v of visuals) {
   const source = read(`src/viz/${v.id}.js`);
-  const { colors, bg } = new Function(`${source}; return VIZ;`)();
-  Object.assign(v, { colors, bg, glow: colors[Math.min(1, colors.length - 1)] });
+  const { colors, bg, swipe } = new Function(`${source}; return VIZ;`)();
+  Object.assign(v, { colors, bg, swipe, glow: colors[Math.min(1, colors.length - 1)] });
   const script = `/*! SI Space: ${v.en.name}. https://space.silabsdigital.com
    Copyright (c) 2026 SI Labs Digital. MIT License: https://space.silabsdigital.com/LICENSE.txt
    <div data-si-viz="${v.id}" style="height:100vh"></div>
    <script src="si-${v.id}.js"></script>
    Options on the div: data-colors="#hex,#hex", data-bg="#hex" or data-bg="transparent",
-   data-sound for a sound button, data-space="off" for no galaxy behind it.
+   data-sound for a sound button, data-space="off" for no galaxy behind it.${swipe ? '\n   data-swipe="off" lets vertical swipes scroll the page as well.' : ''}
    From code: SiViz.${v.id}.mount(element, { colors, bg }) returns { sound, set, point, pause, play, destroy }. */
 (function () {
 'use strict';
@@ -143,7 +143,7 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
       body: `<header class="top"><a class="brand" href="../">SI Space</a><nav><a href="../#content">${t.all}</a><a href="${vup}${otherBase}${v.id}/" lang="${t.other}" hreflang="${t.other}" aria-label="${t.otherLabel}">${t.otherShort}</a></nav></header>
 <div class="stage" style="--bg:${v.bg}">
   <div class="viz" data-si-viz="${v.id}"><noscript>${t.noCanvas}</noscript></div>
-  <div class="stage-text">
+  <div class="stage-text"${v.swipe ? ' data-scroll' : ''}>
     <h1>${c.name}</h1>
     <p>${c.line}</p>
     <div class="row">${html}${t.download}</a>${soundButton(t)}${handButton(t)}<a class="btn line" href="#add">${label(t.addLink, t.addShort)}</a>${pauseButton(t, t.pauseOne, t.resumeOne)}</div>

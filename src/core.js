@@ -62,6 +62,8 @@ function mount(host, options) {
   if (host.clientWidth && host.clientHeight < 2) host.style.height = '420px';
   host.style.overflow = 'hidden';
   host.insertBefore(canvas, host.firstChild);
+  // Pictures steered by swiping keep vertical swipes for themselves. data-swipe="off" gives them back to the page.
+  if (VIZ.swipe && !preview && (options.swipe || data.swipe) !== 'off') host.style.touchAction = 'none';
 
   var colors = [], bg = null, quality = 1, space = null, wantSpace = !VIZ.flat && (options.space || data.space) !== 'off';
 
@@ -277,7 +279,7 @@ function mount(host, options) {
   function still() {
     // A composed frame for visitors who prefer reduced motion, and for a resize while paused.
     if (!S.W || raf || !(S.calm || paused)) return;
-    for (var i = 0; i < 80; i++) advance(0.016);
+    for (var i = 0; i < (VIZ.settle || 80); i++) advance(0.016);
     compose();
   }
   function wake() { burst = performance.now() + 1400; play(); }
@@ -302,7 +304,7 @@ function mount(host, options) {
     if (S.calm) wake();
   }
   function press(x, y, target) {
-    if (!seen || paused || (target && target.closest && target.closest('a,button,input,select,textarea,label'))) return;
+    if (!seen || paused || (target && target.closest && target.closest('a,button,input,select,textarea,label,[data-scroll]'))) return;
     var q = at(x, y);
     if (!q) return;
     move(x, y);
