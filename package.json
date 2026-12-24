@@ -2,7 +2,7 @@
   "name": "si-space",
   "version": "1.0.0",
   "private": true,
-  "description": "29 free interactive animations with sound for any website. Mouse, touch and webcam hand control. One JavaScript file each, no dependencies.",
+  "description": "36 free interactive animations with sound for any website. Mouse, five-finger touch and webcam hand control. One JavaScript file each, no dependencies.",
   "homepage": "https://space.silabsdigital.com/en/",
   "repository": { "type": "git", "url": "git+https://github.com/fastcmsdomain/si-space.git" },
   "bugs": "https://github.com/fastcmsdomain/si-space/issues",

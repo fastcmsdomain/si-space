@@ -87,10 +87,10 @@ function wire() {
     var el = document.querySelector('.stage .viz');
     hand.view.stage = el.parentNode;
     hand.view.glow = getComputedStyle(document.body).getPropertyValue('--glow').trim();
-    hand.view.point = function (x, y, click) {
+    hand.view.point = function (x, y, click, fingers, fist) {
       if (x !== null && info && info.open) return;   // a pinch must not set anything off before the warning is closed
       if (x !== null && stage) playing();
-      if (el.__siViz) el.__siViz.point(x, y, click);
+      if (el.__siViz) el.__siViz.point(x, y, click, fingers, fist);
     };
     button.hidden = false;
     button.addEventListener('click', function () {

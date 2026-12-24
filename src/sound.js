@@ -47,13 +47,14 @@ function makeSound(spec) {
   var bus = ctx.createGain(), send = ctx.createGain(), repeat = ctx.createGain();
   bus.gain.value = send.gain.value = repeat.gain.value = 0;
   // Everything that should breathe with the kick drum goes through here.
-  var pump = ctx.createGain(), most = spec.step ? 46 : 28;
+  var pump = ctx.createGain(), most = VIZ.multi ? 64 : spec.step ? 46 : 28;
   pump.connect(bus);
   bus.connect(hub.out); send.connect(hub.hall); repeat.connect(hub.echo);
 
   function chain(src, o, end) {
     var f = ctx.createBiquadFilter(), g = ctx.createGain(), now = ctx.currentTime + (o.wait || 0);
     var a = o.attack || 0.005, d = o.decay || 0.5, level = Math.max(0.0002, (o.gain || 0.2));
+    if (VIZ.multi) level /= Math.sqrt(1 + live / 12);       // five fingers at once must not be five times as loud
     f.type = o.filter || 'lowpass'; f.Q.value = o.q || 0.7;
     f.frequency.setValueAtTime(o.cut || 9000, now);
     if (o.cutTo) f.frequency.exponentialRampToValueAtTime(o.cutTo, now + a + d);

@@ -12,24 +12,24 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const SITE = 'https://space.silabsdigital.com/', REPO = 'https://github.com/fastcmsdomain/si-space';
 
 rmSync(join(root, 'docs'), { recursive: true, force: true });
-const core = ['core', 'sound', 'space'].map(f => read(`src/${f}.js`)).join('\n');
+const core = ['core', 'sound', 'space'].map(f => read(`src/${f}.js`)).join('\n'), many = read('src/many.js'), gl = read('src/gl.js');
 
 /* ---- one self-contained script and one self-contained page per visualisation ---- */
 for (const v of visuals) {
   const source = read(`src/viz/${v.id}.js`);
-  const { colors, bg, swipe } = new Function(`${source}; return VIZ;`)();
-  Object.assign(v, { colors, bg, swipe, glow: colors[Math.min(1, colors.length - 1)] });
+  const { colors, bg, swipe, multi, gl: webgl } = new Function(`${source}; return VIZ;`)();
+  Object.assign(v, { colors, bg, swipe, multi, glow: colors[Math.min(1, colors.length - 1)] });
   const script = `/*! SI Space: ${v.en.name}. https://space.silabsdigital.com
    Copyright (c) 2026 SI Labs Digital. MIT License: https://space.silabsdigital.com/LICENSE.txt
    <div data-si-viz="${v.id}" style="height:100vh"></div>
    <script src="si-${v.id}.js"></script>
    Options on the div: data-colors="#hex,#hex", data-bg="#hex" or data-bg="transparent",
-   data-sound for a sound button, data-space="off" for no galaxy behind it.${swipe ? '\n   data-swipe="off" lets vertical swipes scroll the page as well.' : ''}
+   data-sound for a sound button, data-space="off" for no galaxy behind it.${swipe ? '\n   data-swipe="off" lets vertical swipes scroll the page as well.' : ''}${multi ? '\n   Up to five fingers play it. One finger swiping up or down still scrolls the page, unless you set touch-action: none.' : ''}
    From code: SiViz.${v.id}.mount(element, { colors, bg }) returns { sound, set, point, pause, play, destroy }. */
 (function () {
 'use strict';
 ${core}
-${source}
+${multi ? many : ''}${webgl ? gl : ''}${source}
 function start() {
   document.querySelectorAll('[data-si-viz="${v.id}"]').forEach(function (el) { mount(el); });
 }
@@ -117,7 +117,7 @@ const soundButton = t => `<button class="btn line" type="button" id="sound" aria
 
 // Hidden until page.js finds a camera interface.
 const handButton = t => `<button class="btn line" type="button" id="hand" aria-pressed="false" data-on="${t.handOff}" data-off="${t.handOn}" hidden>${label(t.handOn, t.handShort)}</button>`;
-const handNote = t => `<p class="hand-note" id="hand-note" role="status" ${Object.entries(t.handSay).map(([k, v]) => `data-${k}="${v}"`).join(' ')}></p>`;
+const handNote = (t, many) => `<p class="hand-note" id="hand-note" role="status" ${Object.entries(many ? { ...t.handSay, on: t.handManyOn } : t.handSay).map(([k, v]) => `data-${k}="${v}"`).join(' ')}></p>`;
 
 // The subject names the visualisation, so the request says what the visitor was looking at.
 const order = (t, name) => `<section class="order">
@@ -193,7 +193,7 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
     <h1>${c.name}</h1>
     <p class="line-text">${c.line}</p>
     <div class="row">${html}${t.download}</a>${soundButton(t)}${handButton(t)}<a class="btn line" href="#add">${label(t.addLink, t.addShort)}</a>${pauseButton(t, t.pauseOne, t.resumeOne)}</div>
-    ${handNote(t)}
+    ${handNote(t, v.multi)}
   </div>
 </div>
 <a class="down" href="#content">${t.down}<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 5.500 8 11l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -201,7 +201,7 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
   <section class="about">
     <div><h2>${t.what}</h2><p>${c.about}</p></div>
     <div><h2>${t.reacts}</h2>
-      <dl><dt>${t.move}</dt><dd>${c.move}</dd><dt>${t.tap}</dt><dd>${c.tap}</dd><dt>${t.hand}</dt><dd>${t.handText}</dd><dt>${t.idle}</dt><dd>${c.idle}</dd><dt>${t.sound}</dt><dd>${c.sound}</dd></dl></div>
+      <dl><dt>${t.move}</dt><dd>${c.move}</dd><dt>${t.tap}</dt><dd>${c.tap}</dd>${v.multi ? `<dt>${t.fingers}</dt><dd>${c.fingers}</dd><dt>${t.hold}</dt><dd>${c.hold}</dd>` : ''}<dt>${t.hand}</dt><dd>${v.multi ? t.handMany : t.handText}</dd><dt>${t.idle}</dt><dd>${c.idle}</dd><dt>${t.sound}</dt><dd>${c.sound}</dd></dl></div>
   </section>
   <section class="tune">
     <h2>${t.colours}</h2>

@@ -8,9 +8,10 @@ const gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
 /* Turns 21 points of a hand into a pointer. Kept apart from the camera so it can be tested on its own. */
 export function gesture() {
-  let x = 0.5, y = 0.5, closed = false, seen = false;
+  let x = 0.5, y = 0.5, closed = false, seen = false, up = [], tips = [], fist = 0;
+  const place = p => ({ x: clamp((0.82 - p.x) / 0.64, 0.005, 0.995), y: clamp((p.y - 0.16) / 0.6, 0.005, 0.995) });
   return {
-    lost() { seen = closed = false; },
+    lost() { seen = closed = false; up = []; tips = []; fist = 0; },
     read(flat, world) {
       // Between the tips of the thumb and the index finger: that spot stays put while they close.
       // The middle of the camera picture covers the whole stage, so nobody has to reach for its edges. Mirrored, like a mirror.
@@ -21,7 +22,19 @@ export function gesture() {
       // Pinch, measured against the size of the palm, so it works at any distance. Opening needs a wider gap than closing.
       const pinch = gap(world[4], world[8]) / gap(world[0], world[9]), was = closed;
       closed = closed ? pinch < 0.52 : pinch < 0.34;
-      return { x, y, closed, click: closed && !was, open: clamp((pinch - 0.34) / 0.9, 0, 1) };
+      // Which fingers are raised: the tip of a folded one comes back towards the wrist, a folded thumb lies across the palm.
+      // Crossing over takes a wider margin than staying, so a finger does not flicker between the two.
+      const palm = gap(world[0], world[9]);
+      [4, 8, 12, 16, 20].forEach((tip, i) => {
+        const stretch = i ? gap(world[tip], world[0]) / gap(world[tip - 2], world[0]) : gap(world[4], world[9]) / palm + 0.4;
+        up[i] = up[i] ? stretch > 1.0 : stretch > 1.12;
+        if (!up[i]) { tips[i] = null; return; }
+        const to = place(flat[tip]), t = tips[i] || to, q = clamp(0.3 + Math.hypot(to.x - t.x, to.y - t.y) * 7, 0, 1);
+        tips[i] = { id: i, x: t.x + (to.x - t.x) * q, y: t.y + (to.y - t.y) * q };
+      });
+      // A fist: all four fingers folded for a few frames in a row.
+      fist = up[1] || up[2] || up[3] || up[4] ? 0 : fist + 1;
+      return { x, y, closed, fist: fist > 2, tips: tips.filter(Boolean), click: closed && !was && !fist, open: clamp((pinch - 0.34) / 0.9, 0, 1) };
     }
   };
 }
@@ -34,7 +47,7 @@ async function load() {
   try { return await make('GPU'); } catch (e) { return make('CPU'); }
 }
 
-/* view = { stage, glow, point } is the picture being played. point(x, y, click) moves it, x and y from 0 to 1; point(null) lets go.
+/* view = { stage, glow, point } is the picture being played. point(x, y, click, tips, fist) moves it, x and y from 0 to 1; point(null) lets go.
    Its fields may change at any time: when the visitor opens another visualisation, the same camera and recogniser carry on there.
    say(key) reports the state. */
 export async function start(view, say) {
@@ -87,14 +100,14 @@ export async function start(view, say) {
     }
     lost = 0; tell('on');
     const p = read.read(flat, found.worldLandmarks[0]);
-    view.point(p.x, p.y, p.click);
+    view.point(p.x, p.y, p.click, p.tips, p.fist);
     ring.hidden = false;
     ring.style.transform = `translate(${p.x * view.stage.clientWidth}px,${p.y * view.stage.clientHeight}px) scale(${(0.45 + p.open * 0.9).toFixed(2)})`;
-    ring.classList.toggle('closed', p.closed);
+    ring.classList.toggle('closed', p.closed || p.fist);
     g.lineWidth = 3; g.lineCap = 'round'; g.strokeStyle = p.closed ? '#fff' : view.glow; g.beginPath();
     BONES.forEach(([a, b]) => { g.moveTo(flat[a].x * draw.width, flat[a].y * draw.height); g.lineTo(flat[b].x * draw.width, flat[b].y * draw.height); });
     g.stroke();
-    g.fillStyle = '#fff'; [4, 8].forEach(i => { g.beginPath(); g.arc(flat[i].x * draw.width, flat[i].y * draw.height, 5, 0, 7); g.fill(); });
+    g.fillStyle = '#fff'; p.tips.map(t => t.id * 4 + 4).forEach(i => { g.beginPath(); g.arc(flat[i].x * draw.width, flat[i].y * draw.height, 5, 0, 7); g.fill(); });
   })();
   return stop;
 }

@@ -2,7 +2,7 @@
 
 [![A mosaic of colourful animations from SI Space](src/og/home-en.jpg)](https://space.silabsdigital.com/en/)
 
-SI Space is a set of twenty-nine free interactive animations with sound for any website. They react to mouse, touch and clicks, and each one is a single JavaScript file with no dependencies, under the MIT licence. Use them as an animated background, a hero section or a page of their own.
+SI Space is a set of thirty-six free interactive animations with sound for any website. They react to mouse, touch and clicks, and each one is a single JavaScript file with no dependencies, under the MIT licence. Use them as an animated background, a hero section or a page of their own.
 
 **Live demo and downloads: https://space.silabsdigital.com/en/**
 
@@ -11,6 +11,13 @@ SI Space is a set of twenty-nine free interactive animations with sound for any 
 | Name | What you see | `data-si-viz` |
 | --- | --- | --- |
 | [Storm](https://space.silabsdigital.com/en/storm/) | Lightning jumps to the cursor, and a tap brings a strike down from the sky. | `storm` |
+| [Butterfly](https://space.silabsdigital.com/en/butterfly/) | The butterfly effect, live. Move a finger slightly and another creature grows from the glowing dust. | `butterfly` |
+| [Pendula](https://space.silabsdigital.com/en/pendula/) | Five double pendulums hang from five fingers and paint a picture nobody can predict. | `pendula` |
+| [Silk](https://space.silabsdigital.com/en/silk/) | Cloth in the wind that you can grab, stretch and tear with five fingers. | `silk` |
+| [Ferro](https://space.silabsdigital.com/en/ferro/) | Black magnetic liquid. Every finger is a magnet, and shiny spikes grow beneath it. | `ferro` |
+| [Twister](https://space.silabsdigital.com/en/twister/) | Every finger is a tornado. It takes cows, houses, cars and one garden gnome. | `twister` |
+| [Fireworks](https://space.silabsdigital.com/en/fireworks/) | Midnight over a lake. Your fingers shed sparks and every tap launches a rocket. | `fireworks` |
+| [Feedback](https://space.silabsdigital.com/en/feedback/) | A camera looks into its own screen. Every finger is a whirlpool in a picture that swallows itself. | `feedback` |
 | [Hive](https://space.silabsdigital.com/en/hive/) | Hexagonal columns rise under your finger while current runs along the comb. | `hive` |
 | [Prism](https://space.silabsdigital.com/en/prism/) | A sheet of triangles bends under the cursor and shatters when you click. | `prism` |
 | [Strings](https://space.silabsdigital.com/en/strings/) | A harp made of light. Drag across it and every string rings in its own colour. | `strings` |
@@ -58,11 +65,19 @@ Download a script from the site (or from `docs/download/`), upload it next to yo
 | `data-bg` | background colour or `transparent` (for a dark page); `cranes` and `backrooms` paint their own surroundings and ignore it |
 | `data-swipe` | `backrooms` only: `off` lets vertical swipes scroll the page as well |
 
-From code, `SiViz.storm.mount(element, { colors, bg })` returns `{ sound, set, point, pause, play, destroy }`. `point(x, y, click)` drives the picture from something other than a mouse (x and y from 0 to 1), and `point(null)` lets go.
+From code, `SiViz.storm.mount(element, { colors, bg })` returns `{ sound, set, point, pause, play, destroy }`. `point(x, y, click)` drives the picture from something other than a mouse (x and y from 0 to 1), and `point(null)` lets go. A whole hand can be passed as well: `point(x, y, click, fingers, fist)`, where `fingers` is a list of `{ id, x, y }`.
+
+## Five fingers
+
+Butterfly, Pendula, Silk, Ferro, Twister, Fireworks and Feedback follow up to five fingers at once. Every finger also wakes another layer of the ambient music. Drawing the fingers together, holding one finger or the mouse button still, or making a fist in front of the camera gathers everything, and letting go sets it loose. The music starts with the first touch and fades out about twelve seconds after the last one.
+
+On your own page one finger swiping up or down still scrolls, and two or more play. For a full-screen piece, add `touch-action: none` to the element from your own script or stylesheet (with `!important`).
 
 ## Hand control
 
 The hand control button turns on the camera (`src/hand/hand.js`). MediaPipe (`src/hand/vendor`, about 22 MB, loaded only after the click) recognises the hand entirely in the browser, and no image is sent anywhere. It needs HTTPS. The downloadable files do not include this feature.
+
+Touching the thumb with the index finger is a click everywhere. The visualisations for five fingers also read each raised finger and a closed fist (`gesture()` in `src/hand/hand.js`).
 
 On a visualisation's page the picture keeps every swipe, so the page does not scroll while someone plays. The strip under the picture (`.down` in `src/site/style.css`) is the way down.
 
@@ -82,6 +97,8 @@ python3 -m http.server 8000 -d docs         # preview: http://localhost:8000
 - `src/core.js`: canvas, glow, mouse and touch, pausing off screen, `prefers-reduced-motion`
 - `src/sound.js`: sound synthesis (Web Audio), no audio files
 - `src/space.js`: nebulae, galaxy and stars in the background
+- `src/many.js`: five fingers, gathering and letting go; added to visualisations with `multi: true`, which also need `burst` and `sound.burst`
+- `src/gl.js`: a small WebGL helper, added to visualisations with `gl: true`
 - `src/viz/*.js`: one file per visualisation (`init`, `tap`, `frame`, `sound`, `galaxy`)
 - `src/site/content.mjs`: all Polish and English texts, and the order of the cards
 - `src/site/`: site styles and script

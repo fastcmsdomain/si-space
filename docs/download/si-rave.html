@@ -84,6 +84,10 @@ function mount(host, options) {
   host.insertBefore(canvas, host.firstChild);
   // Pictures steered by swiping keep vertical swipes for themselves. data-swipe="off" gives them back to the page.
   if (VIZ.swipe && !preview && (options.swipe || data.swipe) !== 'off') host.style.touchAction = 'none';
+  // Pictures for five fingers leave a single vertical swipe to the page and take everything that has more fingers.
+  if (VIZ.multi && !preview) host.style.touchAction = 'pan-y';
+  function keep(e) { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }
+  if (VIZ.multi && !preview) ['touchstart', 'touchmove'].forEach(function (type) { host.addEventListener(type, keep, { passive: false }); });
 
   var colors = [], bg = null, quality = 1, space = null, wantSpace = !VIZ.flat && (options.space || data.space) !== 'off';
 
@@ -106,6 +110,8 @@ function mount(host, options) {
     snd: null, energy: 0,
     // Beat: step counts sixteenth notes, pulse jumps to 1 on every quarter and falls back.
     step: 0, pulse: 0,
+    // Which finger a tap came from, 0 to 4.
+    slot: 0,
     /* True once for every px of distance the visitor's pointer has covered: notes follow the hand, not a timer. */
     every: function (px) {
       if (S.p.auto || (S.path || 0) < px) return false;
@@ -128,6 +134,10 @@ function mount(host, options) {
     if (VIZ.paint && S.W) VIZ.paint(S);   // pictures prepared in the old colours
   }
   setColors(options.colors || data.colors);
+  var touches = [], tips = null, fist = false, many = VIZ.multi ? makeMany(S, function (f) { S.slot = f.slot; hit(f.x, f.y); }, function (x, y, power) {
+    VIZ.burst(S, x, y, power);
+    if (S.snd && !S.p.auto) VIZ.sound.burst(S.snd, S, power);
+  }) : null;
   bg = options.bg || data.bg || VIZ.bg;
 
   /* ---- size ---- */
@@ -186,8 +196,8 @@ function mount(host, options) {
     var spec = VIZ.sound;
     S.pulse *= Math.exp(-dt * 7);
     if (!spec.bpm) return;
-    var loud = S.snd && !S.p.auto, now = loud ? S.snd.now() : S.t, idle = going <= 0;
-    going = S.p.auto || speed > 0.035 ? 1 : going - dt;
+    var loud = S.snd && (many ? many.fade() > 0 : !S.p.auto), now = loud ? S.snd.now() : S.t, idle = going <= 0;
+    going = S.p.auto || many || speed > 0.035 ? 1 : going - dt;
     if (going <= 0) return;
     if (idle || clock !== !!loud || now - next > 0.3) { clock = !!loud; next = now; S.step = Math.ceil(S.step / 16) * 16; }
     while (next < now + (loud ? 0.09 : 0)) {
@@ -213,6 +223,7 @@ function mount(host, options) {
       p.tx = S.W * (0.5 + 0.34 * Math.sin(a)); p.ty = S.H * (0.5 + 0.28 * Math.sin(a * 1.7 + 1));
       if (S.t > nextAuto) {
         nextAuto = S.t + rand(3.5, 6);
+        S.slot = Math.random() * 5 | 0;
         hit(p.x, p.y);
       }
     }
@@ -220,6 +231,7 @@ function mount(host, options) {
     p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k;
     p.vx = (p.x - ox) / dt; p.vy = (p.y - oy) / dt;
     p.power += ((p.auto ? 0.6 : 1) - p.power) * (1 - Math.exp(-dt * 5));
+    if (many) many.step(dt, touches, tips, fist);
     g.globalCompositeOperation = 'source-over';
     g.globalAlpha = 1;
     groove(dt, S.p.auto ? 0 : Math.min(1, Math.hypot(p.vx, p.vy) / 1200));
@@ -264,8 +276,8 @@ function mount(host, options) {
   var wasLoud = null, button = null;
   function hear() {
     if (!S.snd) return;
-    var loud = seen && !paused && !document.hidden && !(preview && S.p.auto);
-    if (loud !== wasLoud) { wasLoud = loud; S.snd.volume(loud ? 1 : 0); }
+    var loud = seen && !paused && !document.hidden && !(preview && S.p.auto) ? (many ? many.fade() : 1) : 0;
+    if (loud !== wasLoud) { wasLoud = loud; S.snd.volume(loud); }
   }
   function sound(on) {
     if (on && !S.snd) { S.snd = makeSound(VIZ.sound); wasLoud = null; hear(); }
@@ -331,7 +343,32 @@ function mount(host, options) {
     if (!q) return;
     move(x, y, remote);
     S.p.down = !remote;
+    S.slot = 0;
     hit(q.x, q.y);
+  }
+  /* The first finger down is the pointer. The others tap where they land, and pictures with "multi" follow each of them. */
+  function touch(e, landed) {
+    var first = touches[0] && touches[0].id, list = [], i, t, q;
+    for (i = 0; i < e.touches.length; i++) {
+      t = e.touches[i]; q = at(t.clientX, t.clientY);
+      if (q) list.push({ id: t.identifier, x: q.x, y: q.y, cx: t.clientX, cy: t.clientY });
+    }
+    // Fingers keep their order, so the pointer stays with the one that came first.
+    var order = touches.map(function (o) { return o.id; });
+    list.sort(function (a, b) { var i = order.indexOf(a.id), k = order.indexOf(b.id); return (i < 0 ? 99 : i) - (k < 0 ? 99 : k); });
+    touches = list;
+    if (landed) tips = null;
+    if (!list.length) { S.p.down = false; if (!S.p.auto) release(e.touches.length ? 250 : 900); return; }
+    move(list[0].cx, list[0].cy);
+    if (!landed) return;
+    for (i = 0; i < e.changedTouches.length; i++) {
+      t = e.changedTouches[i];
+      if (list[0].id === t.identifier && first !== t.identifier) { press(t.clientX, t.clientY, e.target); continue; }
+      q = at(t.clientX, t.clientY);
+      if (!q || !seen || paused || !S.p.down) continue;
+      S.slot = Math.min(4, list.map(function (o) { return o.id; }).indexOf(t.identifier));
+      hit(q.x, q.y);
+    }
   }
   // Touch has its own passive listeners: they keep reporting while the page scrolls, pointer events do not.
   var listeners = [
@@ -339,10 +376,10 @@ function mount(host, options) {
     [window, 'pointerdown', function (e) { if (e.pointerType !== 'touch' && e.button === 0) press(e.clientX, e.clientY, e.target); }],
     [window, 'pointerup', function (e) { if (e.pointerType !== 'touch') S.p.down = false; }],
     [document.documentElement, 'pointerleave', function () { release(250); }],
-    [window, 'touchstart', function (e) { var t = e.changedTouches[0]; move(t.clientX, t.clientY); press(t.clientX, t.clientY, e.target); }],
-    [window, 'touchmove', function (e) { var t = e.changedTouches[0]; move(t.clientX, t.clientY); }],
-    [window, 'touchend', function () { S.p.down = false; release(900); }],
-    [window, 'touchcancel', function () { S.p.down = false; release(900); }],
+    [window, 'touchstart', function (e) { touch(e, true); }],
+    [window, 'touchmove', function (e) { touch(e); }],
+    [window, 'touchend', function (e) { touch(e); }],
+    [window, 'touchcancel', function (e) { touch(e); }],
     [document, 'visibilitychange', play]
   ];
   listeners.forEach(function (l) { l[0].addEventListener(l[1], l[2], { passive: true }); });
@@ -357,8 +394,11 @@ function mount(host, options) {
 
   var api = {
     sound: sound,
-    /* Any other controller can play the picture too: x and y from 0 to 1, click for a tap, point(null) to let go. */
-    point: function (x, y, click) {
+    /* Any other controller can play the picture too: x and y from 0 to 1, click for a tap, point(null) to let go.
+       A whole hand can come along: fingers is a list of { id, x, y } for the raised ones, fist is true for a closed hand. */
+    point: function (x, y, click, fingers, closed) {
+      tips = x === null || !fingers ? null : fingers.map(function (f) { return { id: 'tip' + f.id, x: f.x * S.W, y: f.y * S.H }; });
+      fist = !!closed;
       if (x === null) { release(250); return; }
       var r = host.getBoundingClientRect(), cx = r.left + x * r.width, cy = r.top + y * r.height;
       if (click) press(cx, cy, null, true); else move(cx, cy, true);
@@ -377,6 +417,7 @@ function mount(host, options) {
       ro.disconnect(); io.disconnect();
       if (reduce.removeEventListener) reduce.removeEventListener('change', onReduce);
       listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2]); });
+      if (VIZ.multi) ['touchstart', 'touchmove'].forEach(function (type) { host.removeEventListener(type, keep); });
       canvas.remove();
       if (VIZ.end) VIZ.end(S);
       delete host.__siViz;
@@ -435,13 +476,14 @@ function makeSound(spec) {
   var bus = ctx.createGain(), send = ctx.createGain(), repeat = ctx.createGain();
   bus.gain.value = send.gain.value = repeat.gain.value = 0;
   // Everything that should breathe with the kick drum goes through here.
-  var pump = ctx.createGain(), most = spec.step ? 46 : 28;
+  var pump = ctx.createGain(), most = VIZ.multi ? 64 : spec.step ? 46 : 28;
   pump.connect(bus);
   bus.connect(hub.out); send.connect(hub.hall); repeat.connect(hub.echo);
 
   function chain(src, o, end) {
     var f = ctx.createBiquadFilter(), g = ctx.createGain(), now = ctx.currentTime + (o.wait || 0);
     var a = o.attack || 0.005, d = o.decay || 0.5, level = Math.max(0.0002, (o.gain || 0.2));
+    if (VIZ.multi) level /= Math.sqrt(1 + live / 12);       // five fingers at once must not be five times as loud
     f.type = o.filter || 'lowpass'; f.Q.value = o.q || 0.7;
     f.frequency.setValueAtTime(o.cut || 9000, now);
     if (o.cutTo) f.frequency.exponentialRampToValueAtTime(o.cutTo, now + a + d);
