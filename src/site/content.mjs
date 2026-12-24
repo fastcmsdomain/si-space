@@ -15,6 +15,126 @@ export const visuals = [
       sound: 'Moving sets off static and lifts the wind. A click is a crack with thunder rolling away.'
     }
   },
+  // Seven for five fingers ("multi" in their files): "fingers" and "hold" describe what a whole hand does.
+  {
+    id: 'butterfly',
+    pl: {
+      name: 'Motyl', line: 'Efekt motyla na żywo. Drobny ruch palca i ze świetlnego pyłu wyrasta inne stworzenie.',
+      about: 'Skrzydła rysuje dziwny atraktor, czyli wzór z teorii chaosu. O kształcie decydują cztery liczby, a każdy palec trzyma dwie z nich, więc nie da się dwa razy ułożyć tego samego motyla. Pasuje do nauki, technologii, kosmetyków i wydarzeń.',
+      move: 'Pył zbiega się do palca i owija wokół niego, a skrzydła powoli zmieniają kształt.', tap: 'Motyl trzepocze i zaczyna zamieniać się w inny gatunek.', idle: 'Skrzydła falują i same szukają nowych kształtów.',
+      fingers: 'Każdy palec zmienia inne liczby, więc pięć palców to pięć pokręteł jednocześnie.', hold: 'Skrzydła zwijają się w świetlny kokon. Gdy puścisz, rozsypują się i odrastają.',
+      sound: 'Spokojny, dryfujący ambient. Kolejne palce dokładają bas, szklane dzwonki, arpeggio i cichy puls. Dotknięcie to trzepot i dzwonek.'
+    },
+    en: {
+      name: 'Butterfly', line: 'The butterfly effect, live. Move a finger slightly and another creature grows from the glowing dust.',
+      about: 'The wings are drawn by a strange attractor, a formula from chaos theory. Four numbers decide the shape and each finger holds two of them, so nobody can make the same butterfly twice. It suits science, technology, beauty and events.',
+      move: 'The dust runs to your finger and winds around it while the wings slowly change shape.', tap: 'The butterfly flutters and starts turning into another species.', idle: 'The wings sway and look for new shapes on their own.',
+      fingers: 'Each finger changes different numbers, so five fingers are five dials at once.', hold: 'The wings fold into a cocoon of light. Let go and they scatter, then grow back.',
+      sound: 'Calm, drifting ambient. More fingers add bass, glass bells, an arpeggio and a quiet pulse. A tap is a flutter and a bell.'
+    }
+  },
+  {
+    id: 'pendula',
+    pl: {
+      name: 'Wahadła', line: 'Pięć podwójnych wahadeł wisi na pięciu palcach i maluje obraz, którego nikt nie przewidzi.',
+      about: 'Podwójne wahadło to najprostsza maszyna, której ruchu nie da się przewidzieć. Tutaj każde ma na końcu pędzel i zostawia ślad na papierze. Farba powoli blaknie, więc obraz nigdy nie jest skończony. Pasuje do galerii, szkół, designu i warsztatów.',
+      move: 'Wahadło wisi na Twoim palcu. Szarpnij, a zacznie wirować.', tap: 'Na papier leci kleks, a wahadła dostają pchnięcie.', idle: 'Wahadła malują same i nigdy się nie zatrzymują.',
+      fingers: 'Każdy palec trzyma własne wahadło z własnym kolorem.', hold: 'Ramiona się skracają i wirują coraz szybciej. Gdy puścisz, farba pryska na wszystkie strony.',
+      sound: 'Ciepły, drewniany ambient. Na kalimbie grają same wahadła, za każdym razem w innej kolejności. Dotknięcie to mokry plask farby.'
+    },
+    en: {
+      name: 'Pendula', line: 'Five double pendulums hang from five fingers and paint a picture nobody can predict.',
+      about: 'A double pendulum is the simplest machine whose movement cannot be predicted. Here each one carries a brush and leaves a trail on paper. The paint slowly fades, so the picture is never finished. It suits galleries, schools, design and workshops.',
+      move: 'A pendulum hangs from your finger. Jerk it and it starts to whirl.', tap: 'A blot lands on the paper and the pendulums get a shove.', idle: 'The pendulums paint by themselves and never stop.',
+      fingers: 'Each finger holds its own pendulum with its own colour.', hold: 'The arms shorten and spin faster and faster. Let go and paint flies everywhere.',
+      sound: 'Warm, wooden ambient. The pendulums play the kalimba themselves, in a different order every time. A tap is a wet slap of paint.'
+    }
+  },
+  {
+    id: 'silk',
+    pl: {
+      name: 'Jedwab', line: 'Tkanina na wietrze, którą można złapać, naciągnąć i rozedrzeć pięcioma palcami.',
+      about: 'Płachta jedwabiu utkana z tysięcy nitek, które ciągną się nawzajem jak w prawdziwej tkaninie. Światło ślizga się po fałdach, a rozdarcia po chwili się zrastają. Pasuje do mody, wnętrz, perfum i premier.',
+      move: 'Palec chwyta materiał i ciągnie go za sobą. Pociągnij za mocno, a pęknie.', tap: 'Po tkaninie rozchodzi się fala.', idle: 'Wiatr porusza materiałem, a niewidzialna dłoń czasem go szarpie.',
+      fingers: 'Każdy palec trzyma swój kawałek. Rozsuń je szybko, żeby rozedrzeć jedwab.', hold: 'Materiał zbiera się w węzeł. Gdy puścisz, wybucha i drze się w strzępy.',
+      sound: 'Powolny ambient z szerokimi akordami. Naciąganie jedwabiu otwiera brzmienie, a każda pękająca nitka trzeszczy.'
+    },
+    en: {
+      name: 'Silk', line: 'Cloth in the wind that you can grab, stretch and tear with five fingers.',
+      about: 'A sheet of silk woven from thousands of threads that pull on one another as they do in real cloth. Light slides along the folds, and the tears mend after a moment. It suits fashion, interiors, perfume and launches.',
+      move: 'Your finger catches the cloth and drags it along. Pull too hard and it rips.', tap: 'A wave runs through the fabric.', idle: 'The wind moves the cloth, and an invisible hand tugs at it now and then.',
+      fingers: 'Each finger holds its own piece. Spread them quickly to tear the silk.', hold: 'The cloth gathers into a knot. Let go and it bursts into shreds.',
+      sound: 'Slow ambient with wide chords. Stretching the silk opens up the sound, and every snapping thread crackles.'
+    }
+  },
+  {
+    id: 'ferro',
+    pl: {
+      name: 'Ferro', line: 'Czarna ciecz magnetyczna. Każdy palec to magnes, a pod nim rosną lśniące kolce.',
+      about: 'Ferrofluid to ciecz, która jeży się w polu magnetycznym. Tutaj czarne lustro pełznie po stole laboratoryjnym, dzieli się, zlewa i odbija kolorowe światła studia. Pasuje do technologii, motoryzacji, zegarków i muzyki.',
+      move: 'Ciecz goni magnes i stawia kolce tuż pod nim.', tap: 'Uderzenie odpycha krople i jeży całą powierzchnię.', idle: 'Magnesy krążą pod stołem, a krople nie mogą się zdecydować, za którym iść.',
+      fingers: 'Pięć magnesów rozrywa plamę na pięć części, które walczą o krople.', hold: 'Wszystko zlewa się w jedną najeżoną kulę. Gdy puścisz, rozpryskuje się po stole.',
+      sound: 'Mroczny ambient: głęboki bas i metal pocierany smyczkiem. Dotknięcie to gęsta kropla i dźwięk stali.'
+    },
+    en: {
+      name: 'Ferro', line: 'Black magnetic liquid. Every finger is a magnet, and shiny spikes grow beneath it.',
+      about: 'Ferrofluid is a liquid that bristles in a magnetic field. Here a black mirror creeps across a lab table, splits, merges and reflects the coloured lights of a studio. It suits technology, cars, watches and music.',
+      move: 'The liquid chases the magnet and raises its spikes right under it.', tap: 'The blow pushes the drops away and makes the whole surface bristle.', idle: 'Magnets circle under the table and the drops cannot decide which one to follow.',
+      fingers: 'Five magnets tear the pool into five parts that fight over the drops.', hold: 'Everything flows into one spiked ball. Let go and it splashes across the table.',
+      sound: 'Dark ambient: a deep bass and bowed metal. A tap is a thick drop and the ring of steel.'
+    }
+  },
+  {
+    id: 'twister',
+    pl: {
+      name: 'Tornado', line: 'Każdy palec to trąba powietrzna. Porywa krowy, domy, samochody i jednego krasnala.',
+      about: 'Spokojna wieś, dopóki nie dotkniesz ekranu. Trąby powietrzne wciągają wszystko, co stoi na ziemi, kręcą tym w powietrzu i wyrzucają z chmur. Krowy wracają na pastwisko całe i zdrowe. Pasuje do gier, kampanii z humorem i stron 404.',
+      move: 'Tornado idzie za palcem, a im wyżej palec, tym jest większe.', tap: 'Uderza piorun i podrzuca wszystko wokół.', idle: 'Trąby same wędrują po polu i zbierają, co popadnie.',
+      fingers: 'Pięć palców to pięć tornad, które wyrywają sobie zdobycz.', hold: 'Trąby łączą się w jedną ogromną. Gdy puścisz, wszystko leci prosto na Ciebie.',
+      sound: 'Burzowy ambient: niskie smyczki, wiatr i odległy dzwon. Do tego grzmoty, łomot spadających rzeczy i oburzone krowy.'
+    },
+    en: {
+      name: 'Twister', line: 'Every finger is a tornado. It takes cows, houses, cars and one garden gnome.',
+      about: 'A quiet stretch of countryside until you touch the screen. The tornadoes pull in everything that stands on the ground, whirl it around and throw it out of the clouds. The cows return to the field safe and sound. It suits games, campaigns with a sense of humour and 404 pages.',
+      move: 'The tornado follows your finger, and the higher the finger, the bigger it gets.', tap: 'Lightning strikes and tosses up everything around it.', idle: 'The tornadoes roam the field on their own and collect whatever they meet.',
+      fingers: 'Five fingers are five tornadoes stealing from one another.', hold: 'The funnels join into one giant. Let go and everything flies straight at you.',
+      sound: 'Stormy ambient: low strings, wind and a distant bell. On top of it thunder, the thud of falling things and indignant cows.'
+    }
+  },
+  {
+    id: 'fireworks',
+    pl: {
+      name: 'Fajerwerki', line: 'Północ nad jeziorem. Palce sypią iskrami, a każde dotknięcie wystrzeliwuje rakietę.',
+      about: 'Dziewięć rodzajów fajerwerków nad małym miasteczkiem, odbitych w falującej wodzie. Bez huku pod oknami i bez wystraszonych psów. Pasuje do Nowego Roku, urodzin firmy, premier i podziękowań za zakup.',
+      move: 'Palec jest zimnym ogniem i zostawia ślad z iskier.', tap: 'Rakieta leci dokładnie w to miejsce i wybucha.', idle: 'Pokaz trwa sam, w nieskończoność.',
+      fingers: 'Pięć zimnych ogni w pięciu kolorach. Dotknij całą dłonią, a poleci pięć rakiet.', hold: 'Iskry zbiegają się w ognistą kulę. Gdy puścisz, zaczyna się wielki finał.',
+      sound: 'Filmowy ambient z pozytywką nad wodą. Każda rakieta ma swój świst, huk i trzask.'
+    },
+    en: {
+      name: 'Fireworks', line: 'Midnight over a lake. Your fingers shed sparks and every tap launches a rocket.',
+      about: 'Nine kinds of firework above a small town, reflected in rippling water. No bangs under the window and no frightened dogs. It suits New Year, company birthdays, launches and thank-you pages.',
+      move: 'Your finger is a sparkler and leaves a trail of sparks.', tap: 'A rocket flies to that exact spot and bursts.', idle: 'The show goes on by itself, without end.',
+      fingers: 'Five sparklers in five colours. Tap with the whole hand and five rockets go up.', hold: 'The sparks rush into a ball of fire. Let go and the grand finale begins.',
+      sound: 'Cinematic ambient with a music box over the water. Every rocket has its own whistle, boom and crackle.'
+    }
+  },
+  {
+    id: 'feedback',
+    pl: {
+      name: 'Sprzężenie', line: 'Kamera patrzy we własny ekran. Każdy palec to wir w obrazie, który połyka sam siebie.',
+      about: 'Każda klatka powstaje z poprzedniej: obróconej, rozciągniętej i wyostrzonej. Z takiej pętli same wyrastają paski, spirale i labirynty, a mały ruch zmienia cały obraz. Pasuje do klubów, festiwali, okładek i odważnych marek.',
+      move: 'Palec wkręca obraz wokół siebie. Im szybszy ruch, tym mocniejszy wir.', tap: 'Od palca biegnie pierścień, który zagina wzór.', idle: 'Obraz sam się miesza i nigdy się nie powtarza.',
+      fingers: 'Pięć wirów kręci się w przeciwne strony i rozrywa wzór między sobą.', hold: 'Wiry zasysają obraz do środka. Gdy puścisz, wybucha na zewnątrz.',
+      sound: 'Elektronika w stylu szkoły berlińskiej: sekwencer, który powoli zapomina własną melodię. Kolejne palce dokładają bas, drugi głos i rytm.'
+    },
+    en: {
+      name: 'Feedback', line: 'A camera looks into its own screen. Every finger is a whirlpool in a picture that swallows itself.',
+      about: 'Every frame is made from the last one, turned, stretched and sharpened. Stripes, spirals and mazes grow out of this loop on their own, and a small move changes the whole picture. It suits clubs, festivals, cover art and bold brands.',
+      move: 'Your finger winds the picture around itself. The faster you move, the stronger the whirl.', tap: 'A ring runs out from your finger and bends the pattern.', idle: 'The picture stirs itself and never repeats.',
+      fingers: 'Five whirlpools turn in opposite directions and tear the pattern between them.', hold: 'The whirlpools suck the picture in. Let go and it bursts outwards.',
+      sound: 'Electronics in the Berlin school style: a sequencer that slowly forgets its own tune. More fingers add bass, a second voice and a beat.'
+    }
+  },
   {
     id: 'hive',
     pl: {
@@ -453,10 +573,10 @@ export const ui = {
     lang: 'pl', other: 'en', otherLabel: 'English', otherShort: 'EN',
     title: 'SI Space: darmowe interaktywne animacje na stronę WWW', locale: 'pl_PL',
     titleTail: 'darmowa animacja na stronę WWW', metaTail: 'Darmowa interaktywna animacja z dźwiękiem na stronę: jeden plik JavaScript, licencja MIT.', shareAlt: 'interaktywna animacja z SI Space', homeAlt: 'Mozaika kolorowych animacji z SI Space',
-    description: 'Dwadzieścia dziewięć darmowych, interaktywnych animacji z dźwiękiem na stronę WWW. Reagują na mysz i dotyk. Jeden plik JavaScript, licencja MIT.',
+    description: 'Trzydzieści sześć darmowych, interaktywnych animacji z dźwiękiem na stronę WWW. Reagują na mysz i dotyk. Jeden plik JavaScript, licencja MIT.',
     skip: 'Przejdź do treści', all: 'Wszystkie wizualizacje',
     h1: 'Neonowe tła, które reagują na każdy ruch',
-    intro: 'Dwadzieścia dziewięć animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
+    intro: 'Trzydzieści sześć animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
     cta: 'Zobacz wizualizacje', pause: 'Zatrzymaj animacje', resume: 'Wznów animacje', pauseOne: 'Zatrzymaj', resumeOne: 'Wznów',
     pauseShort: 'Stop', resumeShort: 'Start', handShort: 'Ręka', addShort: 'Kod', down: 'Opis i kod',
     what: 'Co to jest', whatText: 'Zestaw gotowych wizualizacji rysowanych na żywo w przeglądarce. To nie są filmy, więc każdy odwiedzający widzi trochę inny obraz i sam na niego wpływa.',
@@ -466,6 +586,9 @@ export const ui = {
     download: 'Pobierz', downloadHtml: 'Pobierz stronę HTML', downloadJs: 'Pobierz skrypt JS', addLink: 'Jak dodać do strony',
     sound: 'Dźwięk', soundOn: 'Włącz dźwięk', soundOff: 'Wyłącz dźwięk',
     handOn: 'Steruj ręką', handOff: 'Wyłącz kamerę', hand: 'Dłoń przed kamerą',
+    fingers: 'Pięć palców', hold: 'Przytrzymanie, szczypnięcie wszystkimi palcami lub pięść',
+    handMany: 'Włącz „Steruj ręką” u góry strony i pokaż dłoń. Każdy podniesiony palec działa jak palec na ekranie. Zaciśnij pięść, żeby wszystko zebrać, i otwórz dłoń, żeby puścić. Zetknięcie kciuka z palcem wskazującym to kliknięcie. Obraz z kamery jest analizowany tylko w Twojej przeglądarce. Nigdzie go nie wysyłamy ani nie zapisujemy.',
+    handManyOn: 'Podnieś od jednego do pięciu palców. Zaciśnij pięść i otwórz dłoń.',
     handText: 'Włącz „Steruj ręką” na górze strony. Dłoń zastępuje kursor, a złączenie kciuka z palcem wskazującym to kliknięcie. Obraz z kamery jest analizowany tylko w Twojej przeglądarce, nigdzie nie jest wysyłany ani zapisywany.',
     handSay: {
       ask: 'Pozwól przeglądarce użyć kamery. Obraz nie opuszcza Twojego urządzenia.', load: 'Wczytuję rozpoznawanie dłoni. Za pierwszym razem to około 22 MB.', show: 'Pokaż dłoń do kamery.',
@@ -484,7 +607,7 @@ export const ui = {
     orderButton: 'Napisz do nas', orderMail: 'Albo wyślij wiadomość na adres', orderSubject: 'Własna wizualizacja', mail: 'info@silabsdigital.com',
     questions: 'Pytania i odpowiedzi', code: 'Kod na GitHubie',
     faq: [
-      ['Czym jest SI Space?', 'SI Space to zestaw 29 darmowych, interaktywnych animacji na strony WWW, przygotowany przez SI Labs Digital. Każda reaguje na mysz, dotyk i kliknięcie, ma własny dźwięk i jest jednym plikiem JavaScript bez dodatkowych bibliotek.'],
+      ['Czym jest SI Space?', 'SI Space to zestaw 36 darmowych, interaktywnych animacji na strony WWW, przygotowany przez SI Labs Digital. Każda reaguje na mysz, dotyk i kliknięcie, ma własny dźwięk i jest jednym plikiem JavaScript bez dodatkowych bibliotek.'],
       ['Jak dodać interaktywną animację do strony?', 'Pobierz plik JavaScript wybranej animacji, wgraj go na swój serwer i wklej dwie linie HTML tam, gdzie ma się pojawić. Gotowy kod jest na stronie każdej wizualizacji. Możesz też pobrać stronę HTML i osadzić ją w ramce iframe.'],
       ['Czy mogę użyć tych animacji na stronie firmowej?', 'Tak. Animacje są darmowe na licencji MIT, także na stronach firmowych i w projektach dla klientów. Trzeba tylko zostawić informację o autorze i licencji na początku pliku.'],
       ['Czy działają w WordPressie i innych kreatorach stron?', 'Tak, jeśli możesz wgrać plik i wkleić własny HTML. W WordPressie służy do tego blok „Własny HTML”. Gdy kreator blokuje skrypty, użyj wersji w ramce iframe.'],
@@ -498,10 +621,10 @@ export const ui = {
     lang: 'en', other: 'pl', otherLabel: 'Polski', otherShort: 'PL',
     title: 'SI Space: free interactive animations for websites', locale: 'en_GB',
     titleTail: 'free interactive website animation', metaTail: 'A free interactive website animation with sound: one JavaScript file, MIT licence.', shareAlt: 'interactive animation from SI Space', homeAlt: 'A mosaic of colourful animations from SI Space',
-    description: 'Twenty-nine free interactive animations with sound for websites. They react to mouse and touch. One JavaScript file each, no dependencies, MIT licence.',
+    description: 'Thirty-six free interactive animations with sound for websites. They react to mouse and touch. One JavaScript file each, no dependencies, MIT licence.',
     skip: 'Skip to content', all: 'All visualisations',
     h1: 'Neon backgrounds that react to every move',
-    intro: 'Twenty-nine animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
+    intro: 'Thirty-six animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
     cta: 'See the visualisations', pause: 'Pause animations', resume: 'Resume animations', pauseOne: 'Pause', resumeOne: 'Resume',
     pauseShort: 'Pause', resumeShort: 'Play', handShort: 'Hand', addShort: 'Code', down: 'Description and code',
     what: 'What it is', whatText: 'A set of ready-made visualisations drawn live in the browser. They are not videos, so every visitor sees a slightly different picture and can change it.',
@@ -511,6 +634,9 @@ export const ui = {
     download: 'Download', downloadHtml: 'Download HTML page', downloadJs: 'Download JS script', addLink: 'How to add it',
     sound: 'Sound', soundOn: 'Turn sound on', soundOff: 'Turn sound off',
     handOn: 'Control by hand', handOff: 'Turn camera off', hand: 'Hand in front of the camera',
+    fingers: 'Five fingers', hold: 'Holding still, pinching all fingers together or a fist',
+    handMany: 'Press “Control by hand” at the top of the page and show your hand. Each raised finger works like a finger on the screen. Make a fist to gather everything and open your hand to let go. Touching your thumb with your index finger is a click. The camera picture is analysed only in your browser. It is never sent or saved.',
+    handManyOn: 'Raise one to five fingers. Make a fist, then open your hand.',
     handText: 'Press “Control by hand” at the top of the page. Your hand replaces the cursor, and touching your thumb with your index finger is a click. The camera picture is analysed only in your browser. It is never sent or saved.',
     handSay: {
       ask: 'Allow the browser to use your camera. The picture never leaves your device.', load: 'Loading hand recognition. The first time it is about 22 MB.', show: 'Show your hand to the camera.',
@@ -529,7 +655,7 @@ export const ui = {
     orderButton: 'Write to us', orderMail: 'Or send a message to', orderSubject: 'Custom visualisation', mail: 'info@silabsdigital.com',
     questions: 'Questions and answers', code: 'Code on GitHub',
     faq: [
-      ['What is SI Space?', 'SI Space is a set of 29 free interactive animations for websites, made by SI Labs Digital. Each one reacts to mouse, touch and clicks, has its own sound and is a single JavaScript file with no extra libraries.'],
+      ['What is SI Space?', 'SI Space is a set of 36 free interactive animations for websites, made by SI Labs Digital. Each one reacts to mouse, touch and clicks, has its own sound and is a single JavaScript file with no extra libraries.'],
       ['How do I add an interactive animation to my website?', 'Download the JavaScript file of the animation you like, upload it to your server and paste two lines of HTML where it should appear. The code is ready on the page of each visualisation. You can also download an HTML page and embed it in an iframe.'],
       ['Can I use these animations on a commercial website?', 'Yes. They are free under the MIT licence, also on company websites and in client projects. You only need to keep the author and licence notice at the top of the file.'],
       ['Do they work with WordPress and other site builders?', 'Yes, if you can upload a file and paste your own HTML. In WordPress, use the Custom HTML block. If your builder blocks scripts, use the iframe version.'],

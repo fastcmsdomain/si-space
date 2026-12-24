@@ -20,7 +20,7 @@ const css = `@font-face{font-family:Neon;src:url(/fonts/tilt-neon-latin.woff2)}@
 .words{position:absolute;inset:0 760px 0 0;padding:0 24px 0 48px;display:grid;align-content:center;gap:26px}.words b{font-weight:400;font-size:84px;line-height:.95;gap:22px}.words img{height:98px}.words span{font-size:35px;line-height:1.2;color:#c9c2e6}`;
 const page = body => `<!doctype html><meta charset="utf-8"><style>${css}</style>${body}`;
 const one = id => page(`<div data-si-viz="${id}"></div><div class="mark"><img src="/si-mark.svg">Space</div><script src="/download/si-${id}.js"></script>`);
-const mosaic = ['rave', 'noodles', 'kaleido', 'vinyl', 'eyes', 'storm', 'backrooms', 'cipher', 'metropolis', 'acid', 'ink', 'cranes'];
+const mosaic = ['rave', 'butterfly', 'kaleido', 'twister', 'eyes', 'silk', 'backrooms', 'pendula', 'fireworks', 'feedback', 'ferro', 'cranes'];
 const home = lang => page(`<div class="words"><b><img src="/si-mark.svg">Space</b><span>${ui[lang].h1}</span></div><div class="grid">${mosaic.map(id => `<img src="/og/${id}.jpg">`).join('')}</div>`);
 
 const server = createServer((req, res) => {
@@ -40,6 +40,7 @@ async function shoot(name) {
     // A visitor passing through: a few strokes and a click, so the picture is caught in action.
     for (let i = 0; i < 40; i++) { await p.mouse.move(600 + 330 * Math.sin(i / 6), 300 + 130 * Math.cos(i / 4)); await p.waitForTimeout(30); }
     if (name === 'backrooms') { await p.mouse.down(); await p.mouse.move(600, 60, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(6000); }
+    else if (name === 'fireworks') { for (const [x, y] of [[250, 170], [900, 130], [560, 250], [1040, 290], [380, 330]]) { await p.mouse.click(x, y); await p.waitForTimeout(170); } await p.waitForTimeout(450); }
     else if (name !== 'metropolis') {          // a click there cuts the power
       await p.mouse.move(690, 270); await p.mouse.down(); await p.mouse.up(); await p.waitForTimeout(500); }
   }
