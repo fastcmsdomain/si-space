@@ -343,6 +343,12 @@ var FRAGMENT = [
   ' gl_FragColor=vec4(c,1.);}'
 ].join('\n');
 
+/* The picture is gone: hand the graphics card back now instead of waiting for the browser to tidy up. */
+VIZ.end = function (S) {
+  var x = S.gl && S.gl.getExtension('WEBGL_lose_context');
+  if (x) x.loseContext();
+};
+
 function setup(S) {
   var c = S.view = document.createElement('canvas'), gl = S.gl = c.getContext('webgl', { antialias: false, alpha: false, depth: false, preserveDrawingBuffer: true });
   S.map = new Uint8Array(MAP * MAP * 4); S.lit = new Uint8Array(MAP * MAP * 4);

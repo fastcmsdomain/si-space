@@ -46,6 +46,11 @@ a{color:inherit}
 .hand-view canvas{position:absolute;inset:0;width:100%;height:100%}
 .hand-ring{position:absolute;z-index:2;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 22px var(--glow);pointer-events:none}
 .hand-ring[hidden]{display:none}
+h1:focus{outline:none}
+/* Between two pages: a short cross-fade, and a line along the top when the next one takes a while. */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+.going body::before{content:"";position:fixed;z-index:9;inset:0 0 auto;height:3px;background:var(--glow);transform-origin:left;animation:going 6s .25s cubic-bezier(.1,.7,.2,1) both}
+@keyframes going{from{transform:scaleX(0)}to{transform:scaleX(.92)}}
 .hand-ring.closed{background:color-mix(in srgb,var(--glow) 70%,transparent)}
 @media (max-width:760px){.hand-view{top:84px;bottom:auto}}
 .home h1{font-size:clamp(2.6rem,6.6vw,6rem);max-width:15ch}

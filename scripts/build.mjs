@@ -147,7 +147,8 @@ for (const t of [ui.pl, ui.en]) {
   <div class="stage-text">
     <h1>${t.h1}</h1>
     <p>${t.intro}</p>
-    <div class="row"><a class="btn" href="#content">${t.cta}</a>${soundButton(t)}${pauseButton(t, t.pause, t.resume)}</div>
+    <div class="row"><a class="btn" href="#content">${t.cta}</a>${soundButton(t)}${handButton(t)}${pauseButton(t, t.pause, t.resume)}</div>
+    ${handNote(t)}
   </div>
 </div>
 <main>

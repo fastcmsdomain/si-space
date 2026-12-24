@@ -368,6 +368,7 @@ function mount(host, options) {
       if (reduce.removeEventListener) reduce.removeEventListener('change', onReduce);
       listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2]); });
       canvas.remove();
+      if (VIZ.end) VIZ.end(S);
       delete host.__siViz;
     }
   };
@@ -979,6 +980,12 @@ var FRAGMENT = [
   ' if(Z>0.){float r=h1(vec2(floor(k.y*40.),floor(T*5.)));c=mix(c,c.brg*1.5,step(r,Z*.4));c+=Z*Z*.1*step(.93,r);}',
   ' gl_FragColor=vec4(c,1.);}'
 ].join('\n');
+
+/* The picture is gone: hand the graphics card back now instead of waiting for the browser to tidy up. */
+VIZ.end = function (S) {
+  var x = S.gl && S.gl.getExtension('WEBGL_lose_context');
+  if (x) x.loseContext();
+};
 
 function setup(S) {
   var c = S.view = document.createElement('canvas'), gl = S.gl = c.getContext('webgl', { antialias: false, alpha: false, depth: false, preserveDrawingBuffer: true });

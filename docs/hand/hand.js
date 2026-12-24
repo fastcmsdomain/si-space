@@ -34,18 +34,22 @@ async function load() {
   try { return await make('GPU'); } catch (e) { return make('CPU'); }
 }
 
-/* point(x, y, click) moves the picture, x and y from 0 to 1; point(null) lets go. say(key) reports the state. */
-export async function start({ stage, point, say, glow }) {
+/* view = { stage, glow, point } is the picture being played. point(x, y, click) moves it, x and y from 0 to 1; point(null) lets go.
+   Its fields may change at any time: when the visitor opens another visualisation, the same camera and recogniser carry on there.
+   say(key) reports the state. */
+export async function start(view, say) {
   const box = document.createElement('div'), video = document.createElement('video'), draw = document.createElement('canvas'), ring = document.createElement('div');
   let stream = null, off = false, frame = 0, last = -1, lost = 0, rest = 0, told = '';
   const tell = key => { if (key !== told) { told = key; say(key); } };
   const stop = () => {
     off = true; cancelAnimationFrame(frame);
     if (stream) stream.getTracks().forEach(t => t.stop());
-    box.remove(); ring.remove(); point(null);
+    box.remove(); ring.remove(); view.point(null);
     removeEventListener('pagehide', stop);
   };
   const fail = e => { stop(); throw e; };
+  // Moving a video in the page pauses it, so it is started again.
+  const place = () => { view.stage.append(box, ring); if (video.paused) video.play().catch(() => {}); };
   addEventListener('pagehide', stop);
 
   tell('ask');
@@ -56,36 +60,38 @@ export async function start({ stage, point, say, glow }) {
 
   video.muted = true; video.playsInline = true; video.srcObject = stream;
   box.className = 'hand-view'; ring.className = 'hand-ring'; ring.hidden = true; ring.setAttribute('aria-hidden', 'true'); box.setAttribute('aria-hidden', 'true');
-  box.append(video, draw); stage.append(box, ring);
+  box.append(video, draw); view.stage.append(box, ring);
   let hands;
-  try { await video.play(); tell('load'); hands = await model; } catch (e) { fail(e); }
+  // An interrupted start (the visitor has just moved to another page) is put right by place().
+  try { await video.play().catch(e => { if (e.name !== 'AbortError') throw e; }); tell('load'); hands = await model; } catch (e) { fail(e); }
   if (off) return stop;
-  draw.width = video.videoWidth / 2; draw.height = video.videoHeight / 2;
 
   const g = draw.getContext('2d'), read = gesture();
   tell('show');
   (function look() {
     if (off) return;
     frame = requestAnimationFrame(look);
+    if (box.parentNode !== view.stage) place();
     const now = performance.now();
     if (video.currentTime === last || video.readyState < 2 || now < rest) return;
     last = video.currentTime;
+    if (draw.width !== video.videoWidth >> 1) { draw.width = video.videoWidth >> 1; draw.height = video.videoHeight >> 1; }
     const found = hands.detectForVideo(video, now), flat = found.landmarks[0];
     // On a slow computer recognition takes turns with the picture instead of blocking it.
     const cost = performance.now() - now; rest = cost > 24 ? now + cost * 2 : 0;
     g.clearRect(0, 0, draw.width, draw.height);
     if (!flat) {
       // One missed frame is not a missing hand.
-      if (++lost === 8) { read.lost(); point(null); ring.hidden = true; tell('show'); }
+      if (++lost === 8) { read.lost(); view.point(null); ring.hidden = true; tell('show'); }
       return;
     }
     lost = 0; tell('on');
     const p = read.read(flat, found.worldLandmarks[0]);
-    point(p.x, p.y, p.click);
+    view.point(p.x, p.y, p.click);
     ring.hidden = false;
-    ring.style.transform = `translate(${p.x * stage.clientWidth}px,${p.y * stage.clientHeight}px) scale(${(0.45 + p.open * 0.9).toFixed(2)})`;
+    ring.style.transform = `translate(${p.x * view.stage.clientWidth}px,${p.y * view.stage.clientHeight}px) scale(${(0.45 + p.open * 0.9).toFixed(2)})`;
     ring.classList.toggle('closed', p.closed);
-    g.lineWidth = 3; g.lineCap = 'round'; g.strokeStyle = p.closed ? '#fff' : glow; g.beginPath();
+    g.lineWidth = 3; g.lineCap = 'round'; g.strokeStyle = p.closed ? '#fff' : view.glow; g.beginPath();
     BONES.forEach(([a, b]) => { g.moveTo(flat[a].x * draw.width, flat[a].y * draw.height); g.lineTo(flat[b].x * draw.width, flat[b].y * draw.height); });
     g.stroke();
     g.fillStyle = '#fff'; [4, 8].forEach(i => { g.beginPath(); g.arc(flat[i].x * draw.width, flat[i].y * draw.height, 5, 0, 7); g.fill(); });
