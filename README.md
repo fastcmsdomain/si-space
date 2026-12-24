@@ -62,7 +62,11 @@ From code, `SiViz.storm.mount(element, { colors, bg })` returns `{ sound, set, p
 
 ## Hand control
 
-On each visualisation's page, the hand control button turns on the camera (`src/hand/hand.js`). MediaPipe (`src/hand/vendor`, about 22 MB, loaded only after the click) recognises the hand entirely in the browser, and no image is sent anywhere. It needs HTTPS. The downloadable files do not include this feature.
+The hand control button turns on the camera (`src/hand/hand.js`). MediaPipe (`src/hand/vendor`, about 22 MB, loaded only after the click) recognises the hand entirely in the browser, and no image is sent anywhere. It needs HTTPS. The downloadable files do not include this feature.
+
+On a visualisation's page the picture keeps every swipe, so the page does not scroll while someone plays. The strip under the picture (`.down` in `src/site/style.css`) is the way down.
+
+The camera and the recogniser start once per visit. Links between pages of the site do not reload the browser page: `src/site/page.js` fetches the next page, puts it in place of the current one with a view transition, and points the running hand control at the new picture. If that fails, the link opens as an ordinary page. A new control on a page belongs in `wire()`, which runs for every page shown.
 
 ## Run it locally
 

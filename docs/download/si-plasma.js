@@ -367,6 +367,7 @@ function mount(host, options) {
       if (reduce.removeEventListener) reduce.removeEventListener('change', onReduce);
       listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2]); });
       canvas.remove();
+      if (VIZ.end) VIZ.end(S);
       delete host.__siViz;
     }
   };

@@ -147,7 +147,8 @@ for (const t of [ui.pl, ui.en]) {
   <div class="stage-text">
     <h1>${t.h1}</h1>
     <p>${t.intro}</p>
-    <div class="row"><a class="btn" href="#content">${t.cta}</a>${soundButton(t)}${pauseButton(t, t.pause, t.resume)}</div>
+    <div class="row"><a class="btn" href="#content">${t.cta}</a>${soundButton(t)}${handButton(t)}${pauseButton(t, t.pause, t.resume)}</div>
+    ${handNote(t)}
   </div>
 </div>
 <main>
@@ -188,13 +189,14 @@ ${visuals.map(v => `      <li><a class="card" href="${v.id}/" style="--glow:${v.
   <div class="viz" data-si-viz="${v.id}"><noscript>${t.noCanvas}</noscript></div>${c.info ? `
   <details class="info" id="info" data-scroll open><summary>${c.info.label}</summary>
     <div>${c.info.parts.map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join('')}<button class="btn" type="button">${c.info.close}</button></div></details>` : ''}
-  <div class="stage-text"${v.swipe ? ' data-scroll' : ''}>
+  <div class="stage-text">
     <h1>${c.name}</h1>
-    <p>${c.line}</p>
+    <p class="line-text">${c.line}</p>
     <div class="row">${html}${t.download}</a>${soundButton(t)}${handButton(t)}<a class="btn line" href="#add">${label(t.addLink, t.addShort)}</a>${pauseButton(t, t.pauseOne, t.resumeOne)}</div>
     ${handNote(t)}
   </div>
 </div>
+<a class="down" href="#content">${t.down}<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 5.500 8 11l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <main id="content">
   <section class="about">
     <div><h2>${t.what}</h2><p>${c.about}</p></div>
