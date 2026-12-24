@@ -63,6 +63,24 @@ function wire() {
     info.addEventListener('toggle', guard); guard();
   }
 
+  // The title steps aside while somebody plays and comes back when they stop. The home page keeps its headline.
+  var stage = document.querySelector('.one .stage'), began = 0, calm = 0;
+  function playing() {
+    stage.classList.add('playing');
+    clearTimeout(calm);
+    calm = setTimeout(function () { stage.classList.remove('playing'); began = 0; }, 1800);
+  }
+  if (stage) {
+    stage.addEventListener('pointerdown', function (e) { if (!e.target.closest('a,button,.info')) playing(); });
+    stage.addEventListener('pointermove', function (e) {
+      if (e.target.closest('a,button,.info')) { began = 0; return; }
+      // A mouse only passing by, on its way to a button, hides nothing.
+      var now = performance.now();
+      if (!began || now - began > 1800 && !stage.classList.contains('playing')) began = now;
+      if (e.pointerType !== 'mouse' || now - began > 700) playing();
+    });
+  }
+
   // Hand control: one camera and one recogniser for the whole visit. Here they are only pointed at this page's picture.
   var button = document.getElementById('hand');
   if (button && hand.able) {
@@ -71,6 +89,7 @@ function wire() {
     hand.view.glow = getComputedStyle(document.body).getPropertyValue('--glow').trim();
     hand.view.point = function (x, y, click) {
       if (x !== null && info && info.open) return;   // a pinch must not set anything off before the warning is closed
+      if (x !== null && stage) playing();
       if (el.__siViz) el.__siViz.point(x, y, click);
     };
     button.hidden = false;
@@ -93,8 +112,8 @@ function wire() {
 
   var form = document.getElementById('colours');
   if (!form) return;
-  var stage = document.querySelector('.stage .viz'), code = document.getElementById('snippet');
-  var id = stage.dataset.siViz, plain = code.textContent, attrs = '';
+  var picked = document.querySelector('.stage .viz'), code = document.getElementById('snippet');
+  var id = picked.dataset.siViz, plain = code.textContent, attrs = '';
   var inputs = Array.prototype.slice.call(form.querySelectorAll('input[data-tone]')), back = form.querySelector('input[data-back]');
 
   function apply() {
@@ -102,7 +121,7 @@ function wire() {
     var changed = inputs.some(function (i) { return i.value !== i.defaultValue.toLowerCase(); });
     attrs = (changed ? ' data-colors="' + colors + '"' : '') + (back.value !== back.defaultValue.toLowerCase() ? ' data-bg="' + back.value + '"' : '');
     code.textContent = plain.replace('data-si-viz="' + id + '"', '$&' + attrs);
-    stage.__siViz.set({ colors: colors, bg: back.value });
+    picked.__siViz.set({ colors: colors, bg: back.value });
   }
   form.addEventListener('input', apply);
   form.addEventListener('reset', function () { setTimeout(apply, 0); });
