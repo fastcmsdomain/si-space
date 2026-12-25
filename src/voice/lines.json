@@ -1,0 +1,26 @@
+{
+  "supercell": {
+    "pl": [[0.1, 3.13, "Lej dotknął ziemi. Skręca w naszą stronę."], [3.53, 3.12, "Wiatr przekracza trzysta kilometrów na godzinę."], [6.95, 3.64, "Nie uciekniesz przed nim. Możesz tylko zejść mu z drogi."]],
+    "en": [[0.1, 3.64, "The funnel has touched the ground. It is turning towards us."], [4.04, 3.29, "The wind is over three hundred kilometres an hour."], [7.62, 3.71, "You cannot outrun it. You can only get out of its way."]]
+  },
+  "wildfire": {
+    "pl": [[0.1, 3.44, "Ogień przeskoczył rzekę. Las płonie z obu stron."], [3.84, 3.02, "Wiatr niesie iskry na kilometr przed frontem."], [7.15, 2.89, "Tak pachnie noc, w której nie ma już ptaków."]],
+    "en": [[0.1, 4.26, "The fire has jumped the river. The forest is burning on both sides."], [4.66, 3.28, "The wind carries embers a kilometre ahead of the flames."], [8.24, 1.79, "This is a night without birds."]]
+  },
+  "tsunami": {
+    "pl": [[0.1, 3.5, "Morze się cofnęło. To znak, że zaraz wróci."], [3.9, 2.89, "Fala ma trzydzieści metrów i nie zwalnia."], [7.09, 1.99, "Woda pamięta każdy brzeg."]],
+    "en": [[0.1, 3.54, "The sea has pulled back. That means it is coming."], [3.94, 3.72, "The wave is thirty metres high, and it is not slowing down."], [7.96, 2.2, "Water remembers every shore."]]
+  },
+  "volcano": {
+    "pl": [[0.1, 3.05, "Góra spała czterysta lat. Dziś się obudziła."], [3.45, 2.23, "Słup popiołu sięga stratosfery."], [5.98, 2.4, "Pod naszymi stopami płynie ogień."]],
+    "en": [[0.1, 4.44, "The mountain slept for four hundred years. Today it woke up."], [4.84, 2.74, "The ash column has reached the stratosphere."], [7.88, 2.6, "There is fire flowing beneath our feet."]]
+  },
+  "avalanche": {
+    "pl": [[0.1, 2.56, "Cisza. A potem pęka cały stok."], [2.96, 2.19, "Śnieg pędzi szybciej niż pociąg."], [5.45, 2.1, "Za chwilę wszystko będzie białe."]],
+    "en": [[0.1, 3.06, "Silence. And then the whole slope breaks."], [3.46, 2.4, "The snow is moving faster than a train."], [6.16, 3.01, "The mountain breathes out, and everything turns white."]]
+  },
+  "meteor": {
+    "pl": [[0.1, 2.46, "Jest większy, niż mówiły obliczenia."], [2.86, 2.51, "Za chwilę na niebie będą dwa słońca."], [5.67, 2.74, "Najpierw światło. Dopiero potem dźwięk."]],
+    "en": [[0.1, 2.09, "It is larger than we calculated."], [2.49, 2.63, "In a moment there will be two suns in the sky."], [5.42, 3.42, "First comes the light. Only then, the sound."]]
+  }
+}

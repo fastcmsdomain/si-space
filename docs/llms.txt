@@ -1,6 +1,6 @@
 # SI Space
 
-> SI Space is a set of 36 free interactive animations for websites, made by SI Labs Digital. Each one reacts to mouse, touch and clicks, has its own sound and is a single JavaScript file with no extra libraries.
+> SI Space is a set of 42 free interactive animations for websites, made by SI Labs Digital. Each one reacts to mouse, touch and clicks, has its own sound and is a single JavaScript file with no extra libraries.
 
 - Website: https://space.silabsdigital.com/en/ (English), https://space.silabsdigital.com/ (Polish)
 - Source code: https://github.com/fastcmsdomain/si-space
@@ -21,6 +21,12 @@ NAME is the last part of a visualisation's address below. Attributes: `data-colo
 ## Visualisations
 
 - [Storm](https://space.silabsdigital.com/en/storm/): Lightning jumps to the cursor, and a tap brings a strike down from the sky. A field of small conductors waits for a charge. The nearest ones send crackling arcs towards the cursor, and some of those arcs hop on to their neighbours. It works well behind a short, strong headline.
+- [Supercell](https://space.silabsdigital.com/en/supercell/): Wind. A turning storm cloud lowers a tornado onto the plain, and it follows your hand. An empty road, a line of poles and a cloud the size of a city turning overhead. The funnel pulls in dust and debris while the cloud flickers inside. The scene is calculated live, so the tornado never passes the same way twice. It may contain flashes of light.
+- [Wildfire](https://space.silabsdigital.com/en/wildfire/): Fire. A forest burns by a lake at night, and the wind from your hand carries embers over the water. Black pines stand against a wall of fire, and all of it is mirrored in still water. The flames, the smoke and the reflection are calculated live. A moody background for a film, a game, music or a forest protection campaign.
+- [Tsunami](https://space.silabsdigital.com/en/tsunami/): Water. A wall of water rises behind a lighthouse, and you decide how high. A rough sea, a small lighthouse and a wave with sunset light shining through it. Foam runs down its face and the wind tears spray from the crest. It shows the scale of nature better than a photograph.
+- [Volcano](https://space.silabsdigital.com/en/volcano/): Earth. Rivers of lava run down the slope while a column of ash pours from the crater. The mountain opens at dusk. Lava glows in the cracked ground, ash hides the stars, and lightning jumps inside it. A powerful first screen for a launch, an event or a game. It may contain flashes of light.
+- [Avalanche](https://space.silabsdigital.com/en/avalanche/): Ice. Silence in the high mountains, one tap, and the whole slope moves towards you. A sunny winter day, rock, spruces on the slope and a cloud of powder snow that grows until it hides everything. Then the white settles, the mountain is quiet again and it all starts over. It suits sport, travel and winter campaigns.
+- [Meteor](https://space.silabsdigital.com/en/meteor/): Space. A rock from space cuts across the Milky Way and falls behind the mountains by a lake. First the fire lights up the clouds and the slopes, then a second sun rises behind the ridge and a shock wave runs across the sky. The lake reflects every second of it. A good background for a launch, astronomy, games and music. It may contain flashes of light.
 - [Butterfly](https://space.silabsdigital.com/en/butterfly/): The butterfly effect, live. Move a finger slightly and another creature grows from the glowing dust. The wings are drawn by a strange attractor, a formula from chaos theory. Four numbers decide the shape and each finger holds two of them, so nobody can make the same butterfly twice. It suits science, technology, beauty and events.
 - [Pendula](https://space.silabsdigital.com/en/pendula/): Five double pendulums hang from five fingers and paint a picture nobody can predict. A double pendulum is the simplest machine whose movement cannot be predicted. Here each one carries a brush and leaves a trail on paper. The paint slowly fades, so the picture is never finished. It suits galleries, schools, design and workshops.
 - [Silk](https://space.silabsdigital.com/en/silk/): Cloth in the wind that you can grab, stretch and tear with five fingers. A sheet of silk woven from thousands of threads that pull on one another as they do in real cloth. Light slides along the folds, and the tears mend after a moment. It suits fashion, interiors, perfume and launches.
@@ -73,7 +79,7 @@ Yes, if you can upload a file and paste your own HTML. In WordPress, use the Cus
 
 ### Will an animation slow my website down?
 
-The script is 13 to 23 kB when compressed and loads nothing else. The animation stops when it is off screen, and it lowers its own resolution on slower devices.
+The script is usually 13 to 23 kB when compressed and loads nothing else. The six forces of nature carry a recorded voice and weigh up to 105 kB. The animation stops when it is off screen, and it lowers its own resolution on slower devices.
 
 ### Do the animations work on phones?
 
