@@ -12,33 +12,40 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const SITE = 'https://space.silabsdigital.com/', REPO = 'https://github.com/fastcmsdomain/si-space';
 
 rmSync(join(root, 'docs'), { recursive: true, force: true });
-const core = ['core', 'sound', 'space'].map(f => read(`src/${f}.js`)).join('\n'), many = read('src/many.js'), gl = read('src/gl.js');
+const core = ['core', 'sound', 'space'].map(f => read(`src/${f}.js`)).join('\n'), many = read('src/many.js'), gl = read('src/gl.js'), nature = read('src/nature.js'), lines = JSON.parse(read('src/voice/lines.json'));
 
 /* ---- one self-contained script and one self-contained page per visualisation ---- */
 for (const v of visuals) {
-  const source = read(`src/viz/${v.id}.js`);
+  let source = read(`src/viz/${v.id}.js`);
+  const scene = /\bscene: true/.test(source);
+  if (scene) source = nature + source;
   const { colors, bg, swipe, multi, gl: webgl } = new Function(`${source}; return VIZ;`)();
-  Object.assign(v, { colors, bg, swipe, multi, glow: colors[Math.min(1, colors.length - 1)] });
-  const script = `/*! SI Space: ${v.en.name}. https://space.silabsdigital.com
+  Object.assign(v, { colors, bg, swipe, multi, scene, glow: colors[Math.min(1, colors.length - 1)] });
+  // The spoken lines of a realistic scene travel inside its script: where each one starts, how long it is, its words.
+  const voice = scene ? Object.fromEntries(['pl', 'en'].map(l => [l, { at: lines[v.id][l], data: readFileSync(join(root, `src/voice/${v.id}-${l}.mp3`)).toString('base64') }])) : null;
+  const make = lite => `/*! SI Space: ${v.en.name}. https://space.silabsdigital.com
    Copyright (c) 2026 SI Labs Digital. MIT License: https://space.silabsdigital.com/LICENSE.txt
    <div data-si-viz="${v.id}" style="height:100vh"></div>
    <script src="si-${v.id}.js"></script>
    Options on the div: data-colors="#hex,#hex", data-bg="#hex" or data-bg="transparent",
-   data-sound for a sound button, data-space="off" for no galaxy behind it.${swipe ? '\n   data-swipe="off" lets vertical swipes scroll the page as well.' : ''}${multi ? '\n   Up to five fingers play it. One finger swiping up or down still scrolls the page, unless you set touch-action: none.' : ''}
+   data-sound for a sound button, data-space="off" for no galaxy behind it.${scene ? '\n   With sound on it speaks after a tap: Polish on pages with lang="pl", English on all others.' : ''}${swipe ? '\n   data-swipe="off" lets vertical swipes scroll the page as well.' : ''}${multi ? '\n   Up to five fingers play it. One finger swiping up or down still scrolls the page, unless you set touch-action: none.' : ''}
    From code: SiViz.${v.id}.mount(element, { colors, bg }) returns { sound, set, point, pause, play, destroy }. */
 (function () {
 'use strict';
 ${core}
-${multi ? many : ''}${webgl ? gl : ''}${source}
+${scene ? `var VOICE = ${lite ? 'null' : JSON.stringify(voice)};\n` : ''}${multi ? many : ''}${webgl ? gl : ''}${source}
 function start() {
   document.querySelectorAll('[data-si-viz="${v.id}"]').forEach(function (el) { mount(el); });
 }
 window.SiViz = window.SiViz || {};
-window.SiViz.${v.id} = { mount: mount };
+${lite ? `window.SiViz.${v.id} = window.SiViz.${v.id} || { mount: mount };` : `window.SiViz.${v.id} = { mount: mount };`}
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 `;
+  const script = make(false);
   write(`download/si-${v.id}.js`, script);
+  // The cards on the home page never speak, so they get the same scene without the recordings.
+  if (scene) write(`lite/si-${v.id}.js`, make(true));
   write(`download/si-${v.id}.html`, `<!doctype html>
 <html lang="en">
 <head>
@@ -140,7 +147,7 @@ for (const t of [ui.pl, ui.en]) {
         mainEntity: { '@type': 'ItemList', numberOfItems: visuals.length, itemListElement: visuals.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v[L].name, url: address(L, `${v.id}/`) })) } },
       { '@type': 'FAQPage', '@id': `${address(L, '')}#faq`, inLanguage: L, mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
-    scripts: [...visuals.map(v => `download/si-${v.id}.js`), 'page.js'],
+    scripts: [...visuals.map(v => `${v.scene ? 'lite' : 'download'}/si-${v.id}.js`), 'page.js'],
     body: `<header class="top"><a class="brand" href="./">${mark(up)}</a><nav><a href="${up}${otherBase}" lang="${t.other}" hreflang="${t.other}">${t.otherLabel}</a></nav></header>
 <div class="stage" style="--bg:${hero.bg}">
   <div class="viz" data-si-viz="${hero.id}"></div>

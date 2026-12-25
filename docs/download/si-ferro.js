@@ -417,7 +417,7 @@ function mount(host, options) {
   return api;
 }
 
-/* Sound: everything is synthesised here, there are no audio files. Silent until the visitor turns it on.
+/* Sound: everything is synthesised here, except the voice in the realistic scenes. Silent until the visitor turns it on.
    Every visualisation on a page shares one audio context and one hall, kept on window.SiViz. */
 
 function audioHub() {
@@ -462,13 +462,17 @@ function audioHub() {
 function makeSound(spec) {
   var hub = audioHub();
   if (!hub) return null;
-  var ctx = hub.ctx, live = 0, nodes = [];
+  var ctx = hub.ctx, live = 0, nodes = [], duckHall = null;
   var bus = ctx.createGain(), send = ctx.createGain(), repeat = ctx.createGain();
   bus.gain.value = send.gain.value = repeat.gain.value = 0;
   // Everything that should breathe with the kick drum goes through here.
-  var pump = ctx.createGain(), most = VIZ.multi ? 64 : spec.step ? 46 : 28;
+  var pump = ctx.createGain(), most = VIZ.multi || VIZ.scene ? 64 : spec.step ? 46 : 28;
   pump.connect(bus);
   bus.connect(hub.out); send.connect(hub.hall); repeat.connect(hub.echo);
+  // A voice has its own way out, so that music and thunder can step back while it speaks.
+  var talk = ctx.createGain(), duck = ctx.createGain();
+  talk.gain.value = 0; duck.gain.value = 0.82; talk.connect(hub.out);
+  if (VIZ.scene) { bus.disconnect(); send.disconnect(); bus.connect(duck); duck.connect(hub.out); send.connect(duckHall = ctx.createGain()); duckHall.gain.value = 0.82; duckHall.connect(hub.hall); }
 
   function chain(src, o, end) {
     var f = ctx.createBiquadFilter(), g = ctx.createGain(), now = ctx.currentTime + (o.wait || 0);
@@ -556,15 +560,31 @@ function makeSound(spec) {
     /* How loud the drone is, driven by the visitor's hand. */
     swell: function (v) { bed.gain.setTargetAtTime(spec.drone.gain * v, ctx.currentTime, 0.1); },
     now: function () { return ctx.currentTime; },
+    /* A recording kept in the script as base64. The result has a "buffer" once the browser has unpacked it. */
+    read: function (text) {
+      var raw = atob(text), bytes = new Uint8Array(raw.length), out = {}, i;
+      for (i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      ctx.decodeAudioData(bytes.buffer, function (b) { out.buffer = b; }, function () {});
+      return out;
+    },
+    /* Speaks a part of it, close to the ear, with a little of the hall behind. */
+    say: function (buffer, from, long) {
+      var src = ctx.createBufferSource(), low = ctx.createBiquadFilter(), near = ctx.createGain(), far = ctx.createGain(), now = ctx.currentTime;
+      src.buffer = buffer; low.type = 'highpass'; low.frequency.value = 110; near.gain.value = 1.5; far.gain.value = 0.22;
+      src.connect(low); low.connect(near); near.connect(talk); low.connect(far); far.connect(send);
+      src.onended = function () { low.disconnect(); near.disconnect(); far.disconnect(); };
+      src.start(now + 0.35, from, long);
+      [duck, duckHall].forEach(function (g) { g.gain.cancelScheduledValues(now); g.gain.setTargetAtTime(0.34, now, 0.12); g.gain.setTargetAtTime(0.82, now + long + 0.35, 0.5); });
+    },
     volume: function (v, time) {
-      [bus, send, repeat].forEach(function (g) { g.gain.setTargetAtTime(v, ctx.currentTime, time || 0.25); });
+      [bus, send, repeat, talk].forEach(function (g) { g.gain.setTargetAtTime(v, ctx.currentTime, time || 0.25); });
       if (v > 0 && ctx.state !== 'running') ctx.resume();
     },
     stop: function () {
       A.volume(0, 0.08);
       setTimeout(function () {
         nodes.forEach(function (n) { n.osc.stop(); });
-        [bus, send, repeat, filter, pump].forEach(function (n) { n.disconnect(); });
+        [bus, send, repeat, filter, pump, talk, duck].forEach(function (n) { n.disconnect(); }); if (duckHall) duckHall.disconnect();
       }, 700);
     }
   };

@@ -15,6 +15,97 @@ export const visuals = [
       sound: 'Moving sets off static and lifts the wind. A click is a crack with thunder rolling away.'
     }
   },
+  // Six forces of nature: realistic scenes ("scene" in their files) with film music and a voice (src/voice).
+  {
+    id: 'supercell',
+    pl: {
+      name: 'Superkomórka', line: 'Wiatr. Obracająca się chmura burzowa opuszcza na równinę tornado, które idzie za Twoją ręką.',
+      about: 'Pusta droga, linia słupów i chmura wielkości miasta, która kręci się nad głową. Lej wciąga kurz i szczątki, a w środku chmury błyska. Scena jest liczona na żywo, więc każde przejście trąby wygląda inaczej. Mogą wystąpić błyski światła.',
+      move: 'Trąba powietrzna sunie w stronę kursora, a szybki ruch rozkręca wiatr.', tap: 'Piorun uderza w ziemię i rozświetla całą chmurę.', idle: 'Tornado wędruje po równinie, a w chmurze co jakiś czas błyska.',
+      sound: 'Wycie wiatru, grzmoty i muzyka filmowa. Im mocniej się bawisz, tym więcej bębnów. Po dotknięciu odzywa się głos obserwatora burz.'
+    },
+    en: {
+      name: 'Supercell', line: 'Wind. A turning storm cloud lowers a tornado onto the plain, and it follows your hand.',
+      about: 'An empty road, a line of poles and a cloud the size of a city turning overhead. The funnel pulls in dust and debris while the cloud flickers inside. The scene is calculated live, so the tornado never passes the same way twice. It may contain flashes of light.',
+      move: 'The tornado moves towards the cursor, and fast movement whips up the wind.', tap: 'Lightning strikes the ground and lights up the whole cloud.', idle: 'The tornado wanders across the plain and the cloud flickers now and then.',
+      sound: 'Howling wind, thunder and film music. The harder you play, the more drums join in. After a tap you hear the voice of a storm spotter.'
+    }
+  },
+  {
+    id: 'wildfire',
+    pl: {
+      name: 'Pożar', line: 'Ogień. Nocą płonie las nad jeziorem, a wiatr z Twojej ręki niesie iskry nad wodą.',
+      about: 'Czarne sosny stoją na tle ściany ognia, a wszystko odbija się w spokojnej wodzie. Płomienie, dym i odbicie są liczone na żywo. Nastrojowe tło dla filmu, gry, muzyki albo kampanii o ochronie lasów.',
+      move: 'Ręka jest wiatrem. Pochyla płomienie i niesie iskry w swoją stronę.', tap: 'Ogień wybucha w dotkniętym miejscu i wyrzuca snop iskier.', idle: 'Las płonie powoli, a iskry unoszą się nad jeziorem.',
+      sound: 'Trzask gałęzi, huk ognia i smyczki. Dotknięcie to podmuch płomieni, a po nim spokojny głos opowiada, co się dzieje.'
+    },
+    en: {
+      name: 'Wildfire', line: 'Fire. A forest burns by a lake at night, and the wind from your hand carries embers over the water.',
+      about: 'Black pines stand against a wall of fire, and all of it is mirrored in still water. The flames, the smoke and the reflection are calculated live. A moody background for a film, a game, music or a forest protection campaign.',
+      move: 'Your hand is the wind. It bends the flames and carries the embers with it.', tap: 'Fire bursts out where you tap and throws up a sheaf of sparks.', idle: 'The forest burns slowly and embers drift over the lake.',
+      sound: 'Cracking branches, the roar of fire and strings. A tap is a rush of flame, and then a calm voice tells you what is happening.'
+    }
+  },
+  {
+    id: 'tsunami',
+    pl: {
+      name: 'Tsunami', line: 'Woda. Za latarnią morską rośnie ściana wody, a Ty decydujesz, jak wysoko.',
+      about: 'Wzburzone morze, mała latarnia i fala, przez którą prześwieca światło zachodu. Piana spływa po jej ścianie, a wiatr zrywa z grzbietu wodny pył. Pokazuje skalę żywiołu lepiej niż zdjęcie.',
+      move: 'Kamera podąża za ręką, a szybki ruch podnosi falę.', tap: 'Fala uderza, rośnie i wyrzuca w niebo fontannę piany.', idle: 'Fala stoi nad latarnią i oddycha, a morze faluje.',
+      sound: 'Głęboki szum oceanu, uderzenia wody i muzyka filmowa, która narasta razem z falą. Po dotknięciu mówi głos z brzegu.'
+    },
+    en: {
+      name: 'Tsunami', line: 'Water. A wall of water rises behind a lighthouse, and you decide how high.',
+      about: 'A rough sea, a small lighthouse and a wave with sunset light shining through it. Foam runs down its face and the wind tears spray from the crest. It shows the scale of nature better than a photograph.',
+      move: 'The camera follows your hand, and fast movement lifts the wave.', tap: 'The wave surges, grows and throws a fountain of foam into the sky.', idle: 'The wave hangs over the lighthouse and breathes while the sea rolls.',
+      sound: 'The deep rush of the ocean, breaking water and film music that grows with the wave. After a tap, a voice speaks from the shore.'
+    }
+  },
+  {
+    id: 'volcano',
+    pl: {
+      name: 'Wulkan', line: 'Ziemia. Rzeki lawy spływają po zboczu, a z krateru bije słup popiołu.',
+      about: 'Góra otwiera się o zmierzchu. Lawa świeci w pęknięciach gruntu, popiół zasłania gwiazdy, a w jego wnętrzu przeskakują błyskawice. Mocny pierwszy ekran dla premiery, wydarzenia albo gry. Mogą wystąpić błyski światła.',
+      move: 'Ręka obraca widok i przechyla słup popiołu.', tap: 'Erupcja. Krater wyrzuca bomby lawowe i piorun przebija popiół.', idle: 'Lawa płynie, a wulkan co jakiś czas pluje ogniem.',
+      sound: 'Pomruk z głębi ziemi, wybuchy, spadające kamienie i ciężkie bębny. Po erupcji odzywa się głos narratora.'
+    },
+    en: {
+      name: 'Volcano', line: 'Earth. Rivers of lava run down the slope while a column of ash pours from the crater.',
+      about: 'The mountain opens at dusk. Lava glows in the cracked ground, ash hides the stars, and lightning jumps inside it. A powerful first screen for a launch, an event or a game. It may contain flashes of light.',
+      move: 'Your hand turns the view and tilts the column of ash.', tap: 'An eruption. The crater throws out lava bombs and lightning cuts through the ash.', idle: 'The lava flows and the volcano spits fire now and then.',
+      sound: 'A rumble from deep in the ground, explosions, falling rocks and heavy drums. After an eruption you hear the narrator.'
+    }
+  },
+  {
+    id: 'avalanche',
+    pl: {
+      name: 'Lawina', line: 'Lód. Cisza w wysokich górach, jedno dotknięcie i cały stok rusza w Twoją stronę.',
+      about: 'Słoneczny zimowy dzień, skały, świerki na zboczu i chmura śnieżnego pyłu, która rośnie, aż zasłoni wszystko. Potem biel opada, góra znów jest cicha i wszystko zaczyna się od nowa. Pasuje do sportu, turystyki i zimowych kampanii.',
+      move: 'Ręka kieruje lawiną i wiatrem, który niesie płatki śniegu.', tap: 'Stok pęka. Jeśli lawina już schodzi, robi się jeszcze większa.', idle: 'Lawiny schodzą same, jedna po drugiej, z chwilą ciszy pomiędzy.',
+      sound: 'Wiatr na grani, suchy trzask pękającego śniegu i narastający huk. Spokojny głos mówi krótko, a potem znów jest cisza.'
+    },
+    en: {
+      name: 'Avalanche', line: 'Ice. Silence in the high mountains, one tap, and the whole slope moves towards you.',
+      about: 'A sunny winter day, rock, spruces on the slope and a cloud of powder snow that grows until it hides everything. Then the white settles, the mountain is quiet again and it all starts over. It suits sport, travel and winter campaigns.',
+      move: 'Your hand steers the avalanche and the wind that carries the snowflakes.', tap: 'The slope breaks. If an avalanche is already on its way, it gets even bigger.', idle: 'Avalanches come down on their own, one after another, with a moment of silence between them.',
+      sound: 'Wind on the ridge, the dry crack of breaking snow and a roar that keeps growing. A calm voice says a few words, and then it is quiet again.'
+    }
+  },
+  {
+    id: 'meteor',
+    pl: {
+      name: 'Meteoryt', line: 'Kosmos. Skała z kosmosu przecina Drogę Mleczną i spada za góry nad jeziorem.',
+      about: 'Najpierw ogień rozświetla chmury i zbocza, potem za grzbietem wschodzi drugie słońce, a po niebie biegnie fala uderzeniowa. Jezioro odbija każdą sekundę. Dobre tło dla premiery, astronomii, gier i muzyki. Mogą wystąpić błyski światła.',
+      move: 'Ręka porusza niebem i górami, a szybki ruch sprowadza deszcz spadających gwiazd.', tap: 'Meteoryt leci tam, gdzie dotkniesz, i uderza za górami.', idle: 'Co kilka sekund niebo przecina kolejna kula ognia.',
+      sound: 'Nocna cisza, rozdzierane powietrze i uderzenie, które wraca echem od gór. Do tego orkiestra i głos obserwatora.'
+    },
+    en: {
+      name: 'Meteor', line: 'Space. A rock from space cuts across the Milky Way and falls behind the mountains by a lake.',
+      about: 'First the fire lights up the clouds and the slopes, then a second sun rises behind the ridge and a shock wave runs across the sky. The lake reflects every second of it. A good background for a launch, astronomy, games and music. It may contain flashes of light.',
+      move: 'Your hand moves the sky and the mountains, and fast movement brings a shower of shooting stars.', tap: 'The meteor flies to where you tap and strikes behind the mountains.', idle: 'Another ball of fire crosses the sky every few seconds.',
+      sound: 'Night silence, tearing air and an impact that echoes back from the mountains, with an orchestra and the voice of an observer.'
+    }
+  },
   // Seven for five fingers ("multi" in their files): "fingers" and "hold" describe what a whole hand does.
   {
     id: 'butterfly',
@@ -573,10 +664,10 @@ export const ui = {
     lang: 'pl', other: 'en', otherLabel: 'English', otherShort: 'EN',
     title: 'SI Space: darmowe interaktywne animacje na stronę WWW', locale: 'pl_PL',
     titleTail: 'darmowa animacja na stronę WWW', metaTail: 'Darmowa interaktywna animacja z dźwiękiem na stronę: jeden plik JavaScript, licencja MIT.', shareAlt: 'interaktywna animacja z SI Space', homeAlt: 'Mozaika kolorowych animacji z SI Space',
-    description: 'Trzydzieści sześć darmowych, interaktywnych animacji z dźwiękiem na stronę WWW. Reagują na mysz i dotyk. Jeden plik JavaScript, licencja MIT.',
+    description: 'Czterdzieści dwie darmowe, interaktywne animacje z dźwiękiem na stronę WWW. Reagują na mysz i dotyk. Jeden plik JavaScript, licencja MIT.',
     skip: 'Przejdź do treści', all: 'Wszystkie wizualizacje',
     h1: 'Neonowe tła, które reagują na każdy ruch',
-    intro: 'Trzydzieści sześć animacji z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
+    intro: 'Czterdzieści dwie animacje z dźwiękiem do Twojej strony. Włącz dźwięk, porusz kursorem albo dotknij ekranu.',
     cta: 'Zobacz wizualizacje', pause: 'Zatrzymaj animacje', resume: 'Wznów animacje', pauseOne: 'Zatrzymaj', resumeOne: 'Wznów',
     pauseShort: 'Stop', resumeShort: 'Start', handShort: 'Ręka', addShort: 'Kod', down: 'Opis i kod',
     what: 'Co to jest', whatText: 'Zestaw gotowych wizualizacji rysowanych na żywo w przeglądarce. To nie są filmy, więc każdy odwiedzający widzi trochę inny obraz i sam na niego wpływa.',
@@ -607,11 +698,11 @@ export const ui = {
     orderButton: 'Napisz do nas', orderMail: 'Albo wyślij wiadomość na adres', orderSubject: 'Własna wizualizacja', mail: 'info@silabsdigital.com',
     questions: 'Pytania i odpowiedzi', code: 'Kod na GitHubie',
     faq: [
-      ['Czym jest SI Space?', 'SI Space to zestaw 36 darmowych, interaktywnych animacji na strony WWW, przygotowany przez SI Labs Digital. Każda reaguje na mysz, dotyk i kliknięcie, ma własny dźwięk i jest jednym plikiem JavaScript bez dodatkowych bibliotek.'],
+      ['Czym jest SI Space?', 'SI Space to zestaw 42 darmowych, interaktywnych animacji na strony WWW, przygotowany przez SI Labs Digital. Każda reaguje na mysz, dotyk i kliknięcie, ma własny dźwięk i jest jednym plikiem JavaScript bez dodatkowych bibliotek.'],
       ['Jak dodać interaktywną animację do strony?', 'Pobierz plik JavaScript wybranej animacji, wgraj go na swój serwer i wklej dwie linie HTML tam, gdzie ma się pojawić. Gotowy kod jest na stronie każdej wizualizacji. Możesz też pobrać stronę HTML i osadzić ją w ramce iframe.'],
       ['Czy mogę użyć tych animacji na stronie firmowej?', 'Tak. Animacje są darmowe na licencji MIT, także na stronach firmowych i w projektach dla klientów. Trzeba tylko zostawić informację o autorze i licencji na początku pliku.'],
       ['Czy działają w WordPressie i innych kreatorach stron?', 'Tak, jeśli możesz wgrać plik i wkleić własny HTML. W WordPressie służy do tego blok „Własny HTML”. Gdy kreator blokuje skrypty, użyj wersji w ramce iframe.'],
-      ['Czy animacja spowolni moją stronę?', 'Skrypt waży od 13 do 23 kB po kompresji i nie pobiera nic więcej. Animacja zatrzymuje się, gdy nie widać jej na ekranie, a na wolniejszych urządzeniach sama obniża rozdzielczość.'],
+      ['Czy animacja spowolni moją stronę?', 'Skrypt waży zwykle od 13 do 23 kB po kompresji i nie pobiera nic więcej. Sześć scen z żywiołami ma w środku nagrany głos i waży do 105 kB. Animacja zatrzymuje się, gdy nie widać jej na ekranie, a na wolniejszych urządzeniach sama obniża rozdzielczość.'],
       ['Czy animacje działają na telefonie?', 'Tak, na telefonach i tabletach reagują na dotyk. Dźwięk jest wyłączony, dopóki odwiedzający go nie włączy, a osoby, które ograniczyły ruch w systemie, widzą spokojniejszą wersję.'],
       ['Czy mogę zamówić animację dla swojej marki?', 'Tak. SI Labs Digital projektuje animacje na zamówienie: w Twoich kolorach, z Twoim logo i dźwiękiem. Napisz na info@silabsdigital.com.'],
     ],
@@ -621,10 +712,10 @@ export const ui = {
     lang: 'en', other: 'pl', otherLabel: 'Polski', otherShort: 'PL',
     title: 'SI Space: free interactive animations for websites', locale: 'en_GB',
     titleTail: 'free interactive website animation', metaTail: 'A free interactive website animation with sound: one JavaScript file, MIT licence.', shareAlt: 'interactive animation from SI Space', homeAlt: 'A mosaic of colourful animations from SI Space',
-    description: 'Thirty-six free interactive animations with sound for websites. They react to mouse and touch. One JavaScript file each, no dependencies, MIT licence.',
+    description: 'Forty-two free interactive animations with sound for websites. They react to mouse and touch. One JavaScript file each, no dependencies, MIT licence.',
     skip: 'Skip to content', all: 'All visualisations',
     h1: 'Neon backgrounds that react to every move',
-    intro: 'Thirty-six animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
+    intro: 'Forty-two animations with sound for your website. Turn the sound on, then move the cursor or touch the screen.',
     cta: 'See the visualisations', pause: 'Pause animations', resume: 'Resume animations', pauseOne: 'Pause', resumeOne: 'Resume',
     pauseShort: 'Pause', resumeShort: 'Play', handShort: 'Hand', addShort: 'Code', down: 'Description and code',
     what: 'What it is', whatText: 'A set of ready-made visualisations drawn live in the browser. They are not videos, so every visitor sees a slightly different picture and can change it.',
@@ -655,11 +746,11 @@ export const ui = {
     orderButton: 'Write to us', orderMail: 'Or send a message to', orderSubject: 'Custom visualisation', mail: 'info@silabsdigital.com',
     questions: 'Questions and answers', code: 'Code on GitHub',
     faq: [
-      ['What is SI Space?', 'SI Space is a set of 36 free interactive animations for websites, made by SI Labs Digital. Each one reacts to mouse, touch and clicks, has its own sound and is a single JavaScript file with no extra libraries.'],
+      ['What is SI Space?', 'SI Space is a set of 42 free interactive animations for websites, made by SI Labs Digital. Each one reacts to mouse, touch and clicks, has its own sound and is a single JavaScript file with no extra libraries.'],
       ['How do I add an interactive animation to my website?', 'Download the JavaScript file of the animation you like, upload it to your server and paste two lines of HTML where it should appear. The code is ready on the page of each visualisation. You can also download an HTML page and embed it in an iframe.'],
       ['Can I use these animations on a commercial website?', 'Yes. They are free under the MIT licence, also on company websites and in client projects. You only need to keep the author and licence notice at the top of the file.'],
       ['Do they work with WordPress and other site builders?', 'Yes, if you can upload a file and paste your own HTML. In WordPress, use the Custom HTML block. If your builder blocks scripts, use the iframe version.'],
-      ['Will an animation slow my website down?', 'The script is 13 to 23 kB when compressed and loads nothing else. The animation stops when it is off screen, and it lowers its own resolution on slower devices.'],
+      ['Will an animation slow my website down?', 'The script is usually 13 to 23 kB when compressed and loads nothing else. The six forces of nature carry a recorded voice and weigh up to 105 kB. The animation stops when it is off screen, and it lowers its own resolution on slower devices.'],
       ['Do the animations work on phones?', 'Yes, they react to touch on phones and tablets. Sound stays off until the visitor turns it on, and people who have reduced motion turned on see a calmer version.'],
       ['Can I order an animation for my brand?', 'Yes. SI Labs Digital designs custom animations with your colours, your logo and your sound. Write to info@silabsdigital.com.'],
     ],

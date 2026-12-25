@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superkomórka: darmowa animacja na stronę WWW | SI Space</title>
+<meta name="description" content="Wiatr. Obracająca się chmura burzowa opuszcza na równinę tornado, które idzie za Twoją ręką. Darmowa interaktywna animacja z dźwiękiem na stronę: jeden plik JavaScript, licencja MIT.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="SI Labs Digital">
+<link rel="canonical" href="https://space.silabsdigital.com/supercell/">
+<link rel="alternate" hreflang="pl" href="https://space.silabsdigital.com/supercell/">
+<link rel="alternate" hreflang="en" href="https://space.silabsdigital.com/en/supercell/">
+<link rel="alternate" hreflang="x-default" href="https://space.silabsdigital.com/en/supercell/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SI Space">
+<meta property="og:title" content="Superkomórka: darmowa animacja na stronę WWW">
+<meta property="og:description" content="Wiatr. Obracająca się chmura burzowa opuszcza na równinę tornado, które idzie za Twoją ręką. Darmowa interaktywna animacja z dźwiękiem na stronę: jeden plik JavaScript, licencja MIT.">
+<meta property="og:url" content="https://space.silabsdigital.com/supercell/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://space.silabsdigital.com/og/supercell.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Superkomórka, interaktywna animacja z SI Space">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Superkomórka: darmowa animacja na stronę WWW">
+<meta name="twitter:description" content="Wiatr. Obracająca się chmura burzowa opuszcza na równinę tornado, które idzie za Twoją ręką. Darmowa interaktywna animacja z dźwiękiem na stronę: jeden plik JavaScript, licencja MIT.">
+<meta name="twitter:image" content="https://space.silabsdigital.com/og/supercell.jpg">
+<meta name="twitter:image:alt" content="Superkomórka, interaktywna animacja z SI Space">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://silabsdigital.com/#organization","name":"SI Labs Digital","url":"https://silabsdigital.com/","email":"info@silabsdigital.com"},{"@type":"SoftwareSourceCode","@id":"https://space.silabsdigital.com/supercell/#code","name":"Superkomórka","headline":"Wiatr. Obracająca się chmura burzowa opuszcza na równinę tornado, które idzie za Twoją ręką.","description":"Pusta droga, linia słupów i chmura wielkości miasta, która kręci się nad głową. Lej wciąga kurz i szczątki, a w środku chmury błyska. Scena jest liczona na żywo, więc każde przejście trąby wygląda inaczej. Mogą wystąpić błyski światła.","url":"https://space.silabsdigital.com/supercell/","image":"https://space.silabsdigital.com/og/supercell.jpg","inLanguage":"pl","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","codeRepository":"https://github.com/fastcmsdomain/si-space","license":"https://space.silabsdigital.com/LICENSE.txt","isAccessibleForFree":true,"encoding":{"@type":"MediaObject","contentUrl":"https://space.silabsdigital.com/download/si-supercell.js","encodingFormat":"text/javascript"},"author":{"@id":"https://silabsdigital.com/#organization"},"publisher":{"@id":"https://silabsdigital.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SI Space","item":"https://space.silabsdigital.com/"},{"@type":"ListItem","position":2,"name":"Superkomórka","item":"https://space.silabsdigital.com/supercell/"}]}]}</script>
+<meta name="theme-color" content="#070512">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="one" style="--glow:#8E9A97">
+<a class="skip" href="#content">Przejdź do treści</a>
+<header class="top"><a class="brand" href="../"><img src="../si-mark.svg" alt="SI" width="36" height="38"> Space</a><nav><a href="../#content">Wszystkie wizualizacje</a><a href="../en/supercell/" lang="en" hreflang="en" aria-label="English">EN</a></nav></header>
+<div class="stage" style="--bg:#12181a">
+  <div class="viz" data-si-viz="supercell"><noscript>Ta wizualizacja wymaga włączonego JavaScriptu.</noscript></div>
+  <div class="stage-text">
+    <h1>Superkomórka</h1>
+    <p class="line-text">Wiatr. Obracająca się chmura burzowa opuszcza na równinę tornado, które idzie za Twoją ręką.</p>
+    <div class="row"><a class="btn" href="../download/si-supercell.html" download="si-supercell.html" data-html>Pobierz</a><button class="btn line" type="button" id="sound" aria-pressed="false" data-on="Wyłącz dźwięk" data-off="Włącz dźwięk"><span class="long">Włącz dźwięk</span><span class="short">Dźwięk</span></button><button class="btn line" type="button" id="hand" aria-pressed="false" data-on="Wyłącz kamerę" data-off="Steruj ręką" hidden><span class="long">Steruj ręką</span><span class="short">Ręka</span></button><a class="btn line" href="#add"><span class="long">Jak dodać do strony</span><span class="short">Kod</span></a><button class="btn line" type="button" id="pause" data-pause="Zatrzymaj" data-resume="Wznów" data-pause-short="Stop" data-resume-short="Start"><span class="long">Zatrzymaj</span><span class="short">Stop</span></button></div>
+    <p class="hand-note" id="hand-note" role="status" data-ask="Pozwól przeglądarce użyć kamery. Obraz nie opuszcza Twojego urządzenia." data-load="Wczytuję rozpoznawanie dłoni. Za pierwszym razem to około 22 MB." data-show="Pokaż dłoń do kamery." data-on="Poruszaj dłonią. Złącz kciuk z palcem wskazującym, żeby kliknąć." data-denied="Kamera jest zablokowana. Zezwól na nią w ustawieniach strony obok adresu i spróbuj ponownie." data-none="Nie widzę kamery albo używa jej inny program." data-fail="Nie udało się uruchomić rozpoznawania dłoni w tej przeglądarce." data-ended="Kamera została wyłączona."></p>
+  </div>
+</div>
+<a class="down" href="#content">Opis i kod<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 5.500 8 11l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<main id="content">
+  <section class="about">
+    <div><h2>Co to jest</h2><p>Pusta droga, linia słupów i chmura wielkości miasta, która kręci się nad głową. Lej wciąga kurz i szczątki, a w środku chmury błyska. Scena jest liczona na żywo, więc każde przejście trąby wygląda inaczej. Mogą wystąpić błyski światła.</p></div>
+    <div><h2>Jak reaguje</h2>
+      <dl><dt>Ruch myszy lub palca</dt><dd>Trąba powietrzna sunie w stronę kursora, a szybki ruch rozkręca wiatr.</dd><dt>Kliknięcie lub dotknięcie</dt><dd>Piorun uderza w ziemię i rozświetla całą chmurę.</dd><dt>Dłoń przed kamerą</dt><dd>Włącz „Steruj ręką” na górze strony. Dłoń zastępuje kursor, a złączenie kciuka z palcem wskazującym to kliknięcie. Obraz z kamery jest analizowany tylko w Twojej przeglądarce, nigdzie nie jest wysyłany ani zapisywany.</dd><dt>Gdy nikt nie dotyka</dt><dd>Tornado wędruje po równinie, a w chmurze co jakiś czas błyska.</dd><dt>Dźwięk</dt><dd>Wycie wiatru, grzmoty i muzyka filmowa. Im mocniej się bawisz, tym więcej bębnów. Po dotknięciu odzywa się głos obserwatora burz.</dd></dl></div>
+  </section>
+  <section class="tune">
+    <h2>Dopasuj kolory</h2>
+    <p>Zmianę od razu widać na górze strony i w kodzie do wklejenia. Pobrana strona HTML też będzie miała Twoje kolory.</p>
+    <form class="swatches" id="colours" autocomplete="off">
+      <label>Kolor 1<input type="color" data-tone value="#1b2326"></label>
+      <label>Kolor 2<input type="color" data-tone value="#8e9a97"></label>
+      <label>Kolor 3<input type="color" data-tone value="#e8c27a"></label>
+      <label>Kolor 4<input type="color" data-tone value="#7a5b3c"></label>
+      <label>Kolor 5<input type="color" data-tone value="#8a7a3e"></label>
+      <label>Tło<input type="color" data-back value="#12181a"></label>
+      <button class="btn line" type="reset">Przywróć kolory</button>
+    </form>
+  </section>
+  <section id="add">
+    <h2>Dodaj do swojej strony</h2>
+    <ol class="steps">
+      <li>Pobierz skrypt i wgraj go na swój serwer.<br><a class="btn" href="../download/si-supercell.js" download="si-supercell.js">Pobierz skrypt JS</a></li>
+      <li>Wklej ten kod tam, gdzie ma być animacja. Popraw ścieżkę do pliku, jeśli leży w innym folderze.
+        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;supercell&quot; data-sound style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;si-supercell.js&quot;&gt;&lt;/script&gt;</code></pre><button type="button" data-copy="snippet" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div></li>
+      <li>Ustaw wysokość elementu. Animacja sama wypełni całe miejsce. Jeśli nie chcesz przycisku dźwięku, usuń z kodu data-sound.</li>
+    </ol>
+    <div class="frame"><p>Twój kreator stron nie przyjmuje skryptów? Pobierz stronę HTML, wgraj ją na serwer i osadź w ramce:</p>
+      <div class="code"><pre tabindex="0"><code id="frame">&lt;iframe src=&quot;si-supercell.html&quot; title=&quot;Superkomórka&quot; style=&quot;width:100%;height:100vh;border:0&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="frame" data-done="Skopiowano" data-fail="Zaznacz kod i skopiuj go ręcznie">Kopiuj kod</button></div>
+      <a class="btn line" href="../download/si-supercell.html" download="si-supercell.html" data-html>Pobierz stronę HTML</a></div>
+    <p class="notes">Dźwięk jest zawsze wyłączony, dopóki odwiedzający sam go nie włączy. Animacja zatrzymuje się, gdy nie widać jej na ekranie. U osób, które w systemie ograniczyły ruch, pokazuje nieruchomy obraz i porusza się tylko w odpowiedzi na dotyk. Tekst i przyciski możesz umieścić nad animacją, nadal będą działać.</p>
+    <p class="notes">Wizualizacja jest darmowa, także na stronach firmowych i w projektach dla klientów. Zostaw tylko informację o autorze na początku pliku. <a href="../LICENSE.txt">Licencja MIT</a></p>
+  </section>
+  <section class="order">
+    <h2>Zamów własną wizualizację</h2>
+    <p>Zrobimy animację tylko dla Twojej marki: w Twoich kolorach, z Twoim logo i dźwiękiem, na stronę główną, premierę produktu albo wydarzenie. Możemy też wstawić ją na Twoją stronę.</p>
+    <div class="row"><a class="btn" href="mailto:info@silabsdigital.com?subject=W%C5%82asna%20wizualizacja%3A%20Superkom%C3%B3rka">Napisz do nas</a></div>
+    <p>Albo wyślij wiadomość na adres <a href="mailto:info@silabsdigital.com">info@silabsdigital.com</a></p>
+  </section>
+  <section class="others">
+    <h2>Zobacz pozostałe</h2>
+    <ul><li><a href="../storm/" style="--glow:#38C6FF">Burza</a></li><li><a href="../wildfire/" style="--glow:#4A2A22">Pożar</a></li><li><a href="../tsunami/" style="--glow:#1F8A86">Tsunami</a></li><li><a href="../volcano/" style="--glow:#6A5F63">Wulkan</a></li><li><a href="../avalanche/" style="--glow:#9CC6E6">Lawina</a></li><li><a href="../meteor/" style="--glow:#6B7FB8">Meteoryt</a></li><li><a href="../butterfly/" style="--glow:#00C8D7">Motyl</a></li><li><a href="../pendula/" style="--glow:#1746C7">Wahadła</a></li><li><a href="../silk/" style="--glow:#FF7A3D">Jedwab</a></li><li><a href="../ferro/" style="--glow:#FF2E9A">Ferro</a></li><li><a href="../twister/" style="--glow:#33564F">Tornado</a></li><li><a href="../fireworks/" style="--glow:#FF4668">Fajerwerki</a></li><li><a href="../feedback/" style="--glow:#FF2A6D">Sprzężenie</a></li><li><a href="../hive/" style="--glow:#5CFF3B">Ul</a></li><li><a href="../prism/" style="--glow:#C41BFF">Pryzmat</a></li><li><a href="../strings/" style="--glow:#FF8A1F">Struny</a></li><li><a href="../warp/" style="--glow:#FF5A1F">Tunel</a></li><li><a href="../orbit/" style="--glow:#1FFFE0">Orbita</a></li><li><a href="../medusa/" style="--glow:#FF5EA8">Meduza</a></li><li><a href="../horizon/" style="--glow:#8E5BFF">Horyzont</a></li><li><a href="../plasma/" style="--glow:#4D6BFF">Plazma</a></li><li><a href="../flora/" style="--glow:#FF4D9D">Flora</a></li><li><a href="../tesseract/" style="--glow:#FFD500">Tesserakt</a></li><li><a href="../tide/" style="--glow:#FF9BF5">Przypływ</a></li><li><a href="../metropolis/" style="--glow:#FF2FA0">Metropolia</a></li><li><a href="../cipher/" style="--glow:#7CC4FF">Szyfr</a></li><li><a href="../kaleido/" style="--glow:#FFB52D">Kalejdoskop</a></li><li><a href="../ink/" style="--glow:#1F6BFF">Atrament</a></li><li><a href="../cranes/" style="--glow:#A32C8F">Żurawie</a></li><li><a href="../marbles/" style="--glow:#FFB800">Kule</a></li><li><a href="../rave/" style="--glow:#00C2FF">Rave</a></li><li><a href="../glitch/" style="--glow:#FFE800">Usterka</a></li><li><a href="../acid/" style="--glow:#FF4FC3">Acid</a></li><li><a href="../vinyl/" style="--glow:#FFC52E">Winyl</a></li><li><a href="../riot/" style="--glow:#FFF6E5">Krzyk</a></li><li><a href="../collider/" style="--glow:#FF2B4E">Zderzacz</a></li><li><a href="../coral/" style="--glow:#C2185B">Koral</a></li><li><a href="../arcade/" style="--glow:#FFD23D">Automat</a></li><li><a href="../eyes/" style="--glow:#FFC145">Oczy</a></li><li><a href="../noodles/" style="--glow:#FF9F45">Makaron</a></li><li><a href="../backrooms/" style="--glow:#8D9A94">Backrooms</a></li></ul>
+  </section>
+</main>
+<footer><a class="maker" href="https://silabsdigital.com/"><img src="../logo-si-labs-digital.svg" alt="Projekt SI Labs Digital" width="198" height="40" loading="lazy"></a><a href="https://github.com/fastcmsdomain/si-space">Kod na GitHubie</a></footer>
+<script src="../download/si-supercell.js"></script>
+<script src="../page.js"></script>
+</body>
+</html>

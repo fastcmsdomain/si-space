@@ -2,7 +2,7 @@
 
 [![A mosaic of colourful animations from SI Space](src/og/home-en.jpg)](https://space.silabsdigital.com/en/)
 
-SI Space is a set of thirty-six free interactive animations with sound for any website. They react to mouse, touch and clicks, and each one is a single JavaScript file with no dependencies, under the MIT licence. Use them as an animated background, a hero section or a page of their own.
+SI Space is a set of forty-two free interactive animations with sound for any website. They react to mouse, touch and clicks, and each one is a single JavaScript file with no dependencies, under the MIT licence. Use them as an animated background, a hero section or a page of their own.
 
 **Live demo and downloads: https://space.silabsdigital.com/en/**
 
@@ -11,6 +11,12 @@ SI Space is a set of thirty-six free interactive animations with sound for any w
 | Name | What you see | `data-si-viz` |
 | --- | --- | --- |
 | [Storm](https://space.silabsdigital.com/en/storm/) | Lightning jumps to the cursor, and a tap brings a strike down from the sky. | `storm` |
+| [Supercell](https://space.silabsdigital.com/en/supercell/) | Wind. A turning storm cloud lowers a tornado onto the plain, and it follows your hand. | `supercell` |
+| [Wildfire](https://space.silabsdigital.com/en/wildfire/) | Fire. A forest burns by a lake at night, and the wind from your hand carries embers over the water. | `wildfire` |
+| [Tsunami](https://space.silabsdigital.com/en/tsunami/) | Water. A wall of water rises behind a lighthouse, and you decide how high. | `tsunami` |
+| [Volcano](https://space.silabsdigital.com/en/volcano/) | Earth. Rivers of lava run down the slope while a column of ash pours from the crater. | `volcano` |
+| [Avalanche](https://space.silabsdigital.com/en/avalanche/) | Ice. Silence in the high mountains, one tap, and the whole slope moves towards you. | `avalanche` |
+| [Meteor](https://space.silabsdigital.com/en/meteor/) | Space. A rock from space cuts across the Milky Way and falls behind the mountains by a lake. | `meteor` |
 | [Butterfly](https://space.silabsdigital.com/en/butterfly/) | The butterfly effect, live. Move a finger slightly and another creature grows from the glowing dust. | `butterfly` |
 | [Pendula](https://space.silabsdigital.com/en/pendula/) | Five double pendulums hang from five fingers and paint a picture nobody can predict. | `pendula` |
 | [Silk](https://space.silabsdigital.com/en/silk/) | Cloth in the wind that you can grab, stretch and tear with five fingers. | `silk` |
@@ -73,6 +79,12 @@ Butterfly, Pendula, Silk, Ferro, Twister, Fireworks and Feedback follow up to fi
 
 On your own page one finger swiping up or down still scrolls, and two or more play. For a full-screen piece, add `touch-action: none` to the element from your own script or stylesheet (with `!important`).
 
+## Forces of nature
+
+Supercell, Wildfire, Tsunami, Volcano, Avalanche and Meteor are realistic scenes: a landscape calculated in a WebGL shader, with sparks, debris and snow drawn in front of it. The film music grows fiercer with the visitor's movement. With the sound on, a tap may also bring one of three spoken lines, shown as subtitles. The voice speaks Polish on pages with `<html lang="pl">` and English on all others.
+
+The recordings are inside the script, so these six files weigh about 100 kB compressed. The home page loads copies without the voice from `docs/lite/`. The scenes contain flashes of light, softened for visitors who prefer reduced motion. They need a graphics card and lower their own resolution on slower devices.
+
 ## Hand control
 
 The hand control button turns on the camera (`src/hand/hand.js`). MediaPipe (`src/hand/vendor`, about 22 MB, loaded only after the click) recognises the hand entirely in the browser, and no image is sent anywhere. It needs HTTPS. The downloadable files do not include this feature.
@@ -95,10 +107,12 @@ python3 -m http.server 8000 -d docs         # preview: http://localhost:8000
 ## Structure
 
 - `src/core.js`: canvas, glow, mouse and touch, pausing off screen, `prefers-reduced-motion`
-- `src/sound.js`: sound synthesis (Web Audio), no audio files
+- `src/sound.js`: sound synthesis (Web Audio); the only recordings are the voices of the realistic scenes
 - `src/space.js`: nebulae, galaxy and stars in the background
 - `src/many.js`: five fingers, gathering and letting go; added to visualisations with `multi: true`, which also need `burst` and `sound.burst`
 - `src/gl.js`: a small WebGL helper, added to visualisations with `gl: true`
+- `src/nature.js`: light, film, camera, music, voice and subtitles of the realistic scenes, added to visualisations with `scene: true`, which bring `look` (a shader), `think`, `strike`, `over` and `music`
+- `src/voice/`: spoken lines (`lines.json`: start, length, words) and their recordings, one file per scene and language
 - `src/viz/*.js`: one file per visualisation (`init`, `tap`, `frame`, `sound`, `galaxy`)
 - `src/site/content.mjs`: all Polish and English texts, and the order of the cards
 - `src/site/`: site styles and script
@@ -136,3 +150,4 @@ Third-party parts keep their own licences:
 
 - Typefaces: Tilt Neon and Instrument Sans, SIL OFL licence (`src/fonts/`).
 - Hand recognition: MediaPipe, Apache License 2.0, with its licence and notice in `src/hand/vendor/`.
+- Voices of the realistic scenes are synthetic. Polish: Piper voices "darkman" and "gosia" (CC0 recordings). English: Kokoro (Apache License 2.0).

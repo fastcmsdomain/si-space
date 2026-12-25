@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildfire: free interactive website animation | SI Space</title>
+<meta name="description" content="Fire. A forest burns by a lake at night, and the wind from your hand carries embers over the water. A free interactive website animation with sound: one JavaScript file, MIT licence.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="SI Labs Digital">
+<link rel="canonical" href="https://space.silabsdigital.com/en/wildfire/">
+<link rel="alternate" hreflang="pl" href="https://space.silabsdigital.com/wildfire/">
+<link rel="alternate" hreflang="en" href="https://space.silabsdigital.com/en/wildfire/">
+<link rel="alternate" hreflang="x-default" href="https://space.silabsdigital.com/en/wildfire/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SI Space">
+<meta property="og:title" content="Wildfire: free interactive website animation">
+<meta property="og:description" content="Fire. A forest burns by a lake at night, and the wind from your hand carries embers over the water. A free interactive website animation with sound: one JavaScript file, MIT licence.">
+<meta property="og:url" content="https://space.silabsdigital.com/en/wildfire/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:image" content="https://space.silabsdigital.com/og/wildfire.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wildfire, interactive animation from SI Space">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wildfire: free interactive website animation">
+<meta name="twitter:description" content="Fire. A forest burns by a lake at night, and the wind from your hand carries embers over the water. A free interactive website animation with sound: one JavaScript file, MIT licence.">
+<meta name="twitter:image" content="https://space.silabsdigital.com/og/wildfire.jpg">
+<meta name="twitter:image:alt" content="Wildfire, interactive animation from SI Space">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://silabsdigital.com/#organization","name":"SI Labs Digital","url":"https://silabsdigital.com/","email":"info@silabsdigital.com"},{"@type":"SoftwareSourceCode","@id":"https://space.silabsdigital.com/en/wildfire/#code","name":"Wildfire","headline":"Fire. A forest burns by a lake at night, and the wind from your hand carries embers over the water.","description":"Black pines stand against a wall of fire, and all of it is mirrored in still water. The flames, the smoke and the reflection are calculated live. A moody background for a film, a game, music or a forest protection campaign.","url":"https://space.silabsdigital.com/en/wildfire/","image":"https://space.silabsdigital.com/og/wildfire.jpg","inLanguage":"en","programmingLanguage":"JavaScript","runtimePlatform":"Web browser","codeRepository":"https://github.com/fastcmsdomain/si-space","license":"https://space.silabsdigital.com/LICENSE.txt","isAccessibleForFree":true,"encoding":{"@type":"MediaObject","contentUrl":"https://space.silabsdigital.com/download/si-wildfire.js","encodingFormat":"text/javascript"},"author":{"@id":"https://silabsdigital.com/#organization"},"publisher":{"@id":"https://silabsdigital.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SI Space","item":"https://space.silabsdigital.com/en/"},{"@type":"ListItem","position":2,"name":"Wildfire","item":"https://space.silabsdigital.com/en/wildfire/"}]}]}</script>
+<meta name="theme-color" content="#070512">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="one" style="--glow:#4A2A22">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="../"><img src="../../si-mark.svg" alt="SI" width="36" height="38"> Space</a><nav><a href="../#content">All visualisations</a><a href="../../wildfire/" lang="pl" hreflang="pl" aria-label="Polski">PL</a></nav></header>
+<div class="stage" style="--bg:#0a0605">
+  <div class="viz" data-si-viz="wildfire"><noscript>This visualisation needs JavaScript turned on.</noscript></div>
+  <div class="stage-text">
+    <h1>Wildfire</h1>
+    <p class="line-text">Fire. A forest burns by a lake at night, and the wind from your hand carries embers over the water.</p>
+    <div class="row"><a class="btn" href="../../download/si-wildfire.html" download="si-wildfire.html" data-html>Download</a><button class="btn line" type="button" id="sound" aria-pressed="false" data-on="Turn sound off" data-off="Turn sound on"><span class="long">Turn sound on</span><span class="short">Sound</span></button><button class="btn line" type="button" id="hand" aria-pressed="false" data-on="Turn camera off" data-off="Control by hand" hidden><span class="long">Control by hand</span><span class="short">Hand</span></button><a class="btn line" href="#add"><span class="long">How to add it</span><span class="short">Code</span></a><button class="btn line" type="button" id="pause" data-pause="Pause" data-resume="Resume" data-pause-short="Pause" data-resume-short="Play"><span class="long">Pause</span><span class="short">Pause</span></button></div>
+    <p class="hand-note" id="hand-note" role="status" data-ask="Allow the browser to use your camera. The picture never leaves your device." data-load="Loading hand recognition. The first time it is about 22 MB." data-show="Show your hand to the camera." data-on="Move your hand. Touch thumb and index finger together to click." data-denied="The camera is blocked. Allow it in the site settings next to the address and try again." data-none="No camera found, or another program is using it." data-fail="Hand recognition could not start in this browser." data-ended="The camera was turned off."></p>
+  </div>
+</div>
+<a class="down" href="#content">Description and code<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 5.500 8 11l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<main id="content">
+  <section class="about">
+    <div><h2>What it is</h2><p>Black pines stand against a wall of fire, and all of it is mirrored in still water. The flames, the smoke and the reflection are calculated live. A moody background for a film, a game, music or a forest protection campaign.</p></div>
+    <div><h2>How it reacts</h2>
+      <dl><dt>Moving the mouse or a finger</dt><dd>Your hand is the wind. It bends the flames and carries the embers with it.</dd><dt>A click or a tap</dt><dd>Fire bursts out where you tap and throws up a sheaf of sparks.</dd><dt>Hand in front of the camera</dt><dd>Press “Control by hand” at the top of the page. Your hand replaces the cursor, and touching your thumb with your index finger is a click. The camera picture is analysed only in your browser. It is never sent or saved.</dd><dt>When nobody touches it</dt><dd>The forest burns slowly and embers drift over the lake.</dd><dt>Sound</dt><dd>Cracking branches, the roar of fire and strings. A tap is a rush of flame, and then a calm voice tells you what is happening.</dd></dl></div>
+  </section>
+  <section class="tune">
+    <h2>Match your colours</h2>
+    <p>Changes show at the top of this page and in the code below straight away. The HTML page you download will use your colours too.</p>
+    <form class="swatches" id="colours" autocomplete="off">
+      <label>Colour 1<input type="color" data-tone value="#0a0c14"></label>
+      <label>Colour 2<input type="color" data-tone value="#4a2a22"></label>
+      <label>Colour 3<input type="color" data-tone value="#d6310b"></label>
+      <label>Colour 4<input type="color" data-tone value="#ff7a14"></label>
+      <label>Colour 5<input type="color" data-tone value="#ffe2a0"></label>
+      <label>Background<input type="color" data-back value="#0a0605"></label>
+      <button class="btn line" type="reset">Reset colours</button>
+    </form>
+  </section>
+  <section id="add">
+    <h2>Add it to your website</h2>
+    <ol class="steps">
+      <li>Download the script and upload it to your server.<br><a class="btn" href="../../download/si-wildfire.js" download="si-wildfire.js">Download JS script</a></li>
+      <li>Paste this code where the animation should appear. Change the file path if it sits in another folder.
+        <div class="code"><pre tabindex="0"><code id="snippet">&lt;div data-si-viz=&quot;wildfire&quot; data-sound style=&quot;height:100vh&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;si-wildfire.js&quot;&gt;&lt;/script&gt;</code></pre><button type="button" data-copy="snippet" data-done="Copied" data-fail="Select the code and copy it by hand">Copy code</button></div></li>
+      <li>Set the height of the element. The animation fills all of it. If you do not want the sound button, remove data-sound from the code.</li>
+    </ol>
+    <div class="frame"><p>Does your site builder block scripts? Download the HTML page, upload it to your server and embed it in a frame:</p>
+      <div class="code"><pre tabindex="0"><code id="frame">&lt;iframe src=&quot;si-wildfire.html&quot; title=&quot;Wildfire&quot; style=&quot;width:100%;height:100vh;border:0&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="frame" data-done="Copied" data-fail="Select the code and copy it by hand">Copy code</button></div>
+      <a class="btn line" href="../../download/si-wildfire.html" download="si-wildfire.html" data-html>Download HTML page</a></div>
+    <p class="notes">Sound is always off until the visitor turns it on. The animation stops when it is off screen. For people who have reduced motion turned on, it shows a still picture and moves only in response to touch. You can place text and buttons over it and they will keep working.</p>
+    <p class="notes">This visualisation is free, also on company websites and in client projects. Just keep the author notice at the top of the file. <a href="../../LICENSE.txt">MIT licence</a></p>
+  </section>
+  <section class="order">
+    <h2>Order your own visualisation</h2>
+    <p>We will make an animation just for your brand: your colours, your logo and your sound, for a home page, a product launch or an event. We can also add it to your website.</p>
+    <div class="row"><a class="btn" href="mailto:info@silabsdigital.com?subject=Custom%20visualisation%3A%20Wildfire">Write to us</a></div>
+    <p>Or send a message to <a href="mailto:info@silabsdigital.com">info@silabsdigital.com</a></p>
+  </section>
+  <section class="others">
+    <h2>See the others</h2>
+    <ul><li><a href="../storm/" style="--glow:#38C6FF">Storm</a></li><li><a href="../supercell/" style="--glow:#8E9A97">Supercell</a></li><li><a href="../tsunami/" style="--glow:#1F8A86">Tsunami</a></li><li><a href="../volcano/" style="--glow:#6A5F63">Volcano</a></li><li><a href="../avalanche/" style="--glow:#9CC6E6">Avalanche</a></li><li><a href="../meteor/" style="--glow:#6B7FB8">Meteor</a></li><li><a href="../butterfly/" style="--glow:#00C8D7">Butterfly</a></li><li><a href="../pendula/" style="--glow:#1746C7">Pendula</a></li><li><a href="../silk/" style="--glow:#FF7A3D">Silk</a></li><li><a href="../ferro/" style="--glow:#FF2E9A">Ferro</a></li><li><a href="../twister/" style="--glow:#33564F">Twister</a></li><li><a href="../fireworks/" style="--glow:#FF4668">Fireworks</a></li><li><a href="../feedback/" style="--glow:#FF2A6D">Feedback</a></li><li><a href="../hive/" style="--glow:#5CFF3B">Hive</a></li><li><a href="../prism/" style="--glow:#C41BFF">Prism</a></li><li><a href="../strings/" style="--glow:#FF8A1F">Strings</a></li><li><a href="../warp/" style="--glow:#FF5A1F">Warp</a></li><li><a href="../orbit/" style="--glow:#1FFFE0">Orbit</a></li><li><a href="../medusa/" style="--glow:#FF5EA8">Medusa</a></li><li><a href="../horizon/" style="--glow:#8E5BFF">Horizon</a></li><li><a href="../plasma/" style="--glow:#4D6BFF">Plasma</a></li><li><a href="../flora/" style="--glow:#FF4D9D">Flora</a></li><li><a href="../tesseract/" style="--glow:#FFD500">Tesseract</a></li><li><a href="../tide/" style="--glow:#FF9BF5">Tide</a></li><li><a href="../metropolis/" style="--glow:#FF2FA0">Metropolis</a></li><li><a href="../cipher/" style="--glow:#7CC4FF">Cipher</a></li><li><a href="../kaleido/" style="--glow:#FFB52D">Kaleido</a></li><li><a href="../ink/" style="--glow:#1F6BFF">Ink</a></li><li><a href="../cranes/" style="--glow:#A32C8F">Cranes</a></li><li><a href="../marbles/" style="--glow:#FFB800">Marbles</a></li><li><a href="../rave/" style="--glow:#00C2FF">Rave</a></li><li><a href="../glitch/" style="--glow:#FFE800">Glitch</a></li><li><a href="../acid/" style="--glow:#FF4FC3">Acid</a></li><li><a href="../vinyl/" style="--glow:#FFC52E">Vinyl</a></li><li><a href="../riot/" style="--glow:#FFF6E5">Riot</a></li><li><a href="../collider/" style="--glow:#FF2B4E">Collider</a></li><li><a href="../coral/" style="--glow:#C2185B">Coral</a></li><li><a href="../arcade/" style="--glow:#FFD23D">Arcade</a></li><li><a href="../eyes/" style="--glow:#FFC145">Eyes</a></li><li><a href="../noodles/" style="--glow:#FF9F45">Noodles</a></li><li><a href="../backrooms/" style="--glow:#8D9A94">Backrooms</a></li></ul>
+  </section>
+</main>
+<footer><a class="maker" href="https://silabsdigital.com/"><img src="../../logo-si-labs-digital.svg" alt="Made by SI Labs Digital" width="198" height="40" loading="lazy"></a><a href="https://github.com/fastcmsdomain/si-space">Code on GitHub</a></footer>
+<script src="../../download/si-wildfire.js"></script>
+<script src="../../page.js"></script>
+</body>
+</html>
